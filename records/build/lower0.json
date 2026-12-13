@@ -1,0 +1,107 @@
+{
+  "case": 0,
+  "goal": 43044,
+  "all_verified": true,
+  "leaves": 4754157,
+  "sha256": {
+    "case020.inc": "85120ace25de16e105c2d57fa18e472c52cdc10cfb7eb3644c70f8f5a2ad70d5",
+    "case022.inc": "ac59d6c142f77e7358c0c32532eb3c2ab2d3668227e3a6c3cf34b169436f4405",
+    "inputs.py": "2e540bd9d3e3c2f25467573b78358940bf3f732356a20dd4f9d2442dbc4136e4",
+    "table.h": "f3ea9c1111cb9e4f99bd23347d6858e43ee02f1b8f926caa36d6b225f55472d6",
+    "cover.cpp": "2e63ae57ccf2cb20138817a5ea1753be127cccaff19f3a7d4bfb363c94fc870f",
+    "batch.py": "4ccf3a52f5308fae1c982add626852c5aec185bd6433eb1c9e01289dc1cb7102"
+  },
+  "runs": [
+    {
+      "args": [
+        0,
+        43044,
+        0,
+        0,
+        1
+      ],
+      "ok": true,
+      "exit": 0,
+      "stdout": "tiles 80x88 global_max_poly_error 8.915061327e-08\ncase 0 goal 43044 region 0 start 0 stop 1 limit 0.0539727758382547\nblock 0 cumulative 683576 depth 55\nPASS case=0 goal=43044 region=0 blocks=[0,1) leaves=683576 maxDepth=55 minGap=2.39787357e-12",
+      "stderr": ""
+    },
+    {
+      "args": [
+        0,
+        43044,
+        0,
+        1,
+        3
+      ],
+      "ok": true,
+      "exit": 0,
+      "stdout": "tiles 80x88 global_max_poly_error 8.915061327e-08\ncase 0 goal 43044 region 0 start 1 stop 3 limit 0.0539727758382547\nblock 1 cumulative 503145 depth 34\nblock 2 cumulative 980186 depth 34\nPASS case=0 goal=43044 region=0 blocks=[1,3) leaves=980186 maxDepth=34 minGap=4.64746228e-11",
+      "stderr": ""
+    },
+    {
+      "args": [
+        0,
+        43044,
+        0,
+        3,
+        6
+      ],
+      "ok": true,
+      "exit": 0,
+      "stdout": "tiles 80x88 global_max_poly_error 8.915061327e-08\ncase 0 goal 43044 region 0 start 3 stop 6 limit 0.0539727758382547\nblock 3 cumulative 460936 depth 30\nblock 4 cumulative 978535 depth 31\nblock 5 cumulative 1514877 depth 32\nPASS case=0 goal=43044 region=0 blocks=[3,6) leaves=1514877 maxDepth=32 minGap=9.82644521e-13",
+      "stderr": ""
+    },
+    {
+      "args": [
+        0,
+        43044,
+        0,
+        6,
+        10
+      ],
+      "ok": true,
+      "exit": 0,
+      "stdout": "tiles 80x88 global_max_poly_error 8.915061327e-08\ncase 0 goal 43044 region 0 start 6 stop 10 limit 0.0539727758382547\nblock 6 cumulative 495641 depth 28\nblock 7 cumulative 744577 depth 28\nblock 8 cumulative 791586 depth 28\nblock 9 cumulative 845142 depth 28\nPASS case=0 goal=43044 region=0 blocks=[6,10) leaves=845142 maxDepth=28 minGap=1.98045053e-11",
+      "stderr": ""
+    },
+    {
+      "args": [
+        0,
+        43044,
+        0,
+        10,
+        16
+      ],
+      "ok": true,
+      "exit": 0,
+      "stdout": "tiles 80x88 global_max_poly_error 8.915061327e-08\ncase 0 goal 43044 region 0 start 10 stop 16 limit 0.0539727758382547\nblock 10 cumulative 76637 depth 32\nblock 11 cumulative 153207 depth 32\nblock 12 cumulative 281114 depth 32\nblock 13 cumulative 409535 depth 32\nblock 14 cumulative 556938 depth 32\nblock 15 cumulative 600674 depth 32\nPASS case=0 goal=43044 region=0 blocks=[10,16) leaves=600674 maxDepth=32 minGap=1.94328165e-11",
+      "stderr": ""
+    },
+    {
+      "args": [
+        0,
+        43044,
+        1,
+        0,
+        16
+      ],
+      "ok": true,
+      "exit": 0,
+      "stdout": "tiles 80x88 global_max_poly_error 8.915061327e-08\ncase 0 goal 43044 region 1 start 0 stop 16 limit 0.0539727758382547\nblock 0 cumulative 14197 depth 33\nblock 1 cumulative 62987 depth 36\nblock 2 cumulative 113049 depth 36\nblock 3 cumulative 117015 depth 36\nblock 4 cumulative 118833 depth 36\nblock 5 cumulative 120525 depth 36\nblock 6 cumulative 122190 depth 36\nblock 7 cumulative 123835 depth 36\nblock 8 cumulative 124652 depth 36\nblock 9 cumulative 125371 depth 36\nblock 10 cumulative 126084 depth 36\nblock 11 cumulative 126786 depth 36\nblock 12 cumulative 127483 depth 36\nblock 13 cumulative 128175 depth 36\nblock 14 cumulative 128862 depth 36\nblock 15 cumulative 129546 depth 36\nPASS case=0 goal=43044 region=1 blocks=[0,16) leaves=129546 maxDepth=36 minGap=1.00378196e-08",
+      "stderr": ""
+    },
+    {
+      "args": [
+        0,
+        43044,
+        2,
+        0,
+        16
+      ],
+      "ok": true,
+      "exit": 0,
+      "stdout": "case 0 goal 43044 region 2 start 0 stop 16 limit 0.0539727758382547\nblock 0 cumulative 8 depth 3\nblock 1 cumulative 16 depth 3\nblock 2 cumulative 24 depth 3\nblock 3 cumulative 32 depth 3\nblock 4 cumulative 40 depth 3\nblock 5 cumulative 48 depth 3\nblock 6 cumulative 56 depth 3\nblock 7 cumulative 64 depth 3\nblock 8 cumulative 73 depth 4\nblock 9 cumulative 84 depth 4\nblock 10 cumulative 96 depth 4\nblock 11 cumulative 108 depth 4\nblock 12 cumulative 120 depth 4\nblock 13 cumulative 132 depth 4\nblock 14 cumulative 144 depth 4\nblock 15 cumulative 156 depth 4\nPASS case=0 goal=43044 region=2 blocks=[0,16) leaves=156 maxDepth=4 minGap=0.000365534144",
+      "stderr": ""
+    }
+  ]
+}

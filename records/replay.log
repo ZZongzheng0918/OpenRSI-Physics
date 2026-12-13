@@ -1,0 +1,45 @@
+running python.exe -I -B -u inputs.py
+020 f1d711747cd975f6c6543a274d4f7759b9fc58531b7ea02e48855a8f97f9781b 495
+022 870bee720725752b26b2f5aa4c141b54c6ab39852e4da32f3ddbb79d1fbfb70d 495
+running zig.exe cc -x c++ -std=c++17 -O2 -ffp-contract=off -fno-fast-math -fno-rtti -fno-exceptions -fno-threadsafe-statics -c cover.cpp -o cover.o
+
+running zig.exe cc cover.o -o cover.exe
+
+running python.exe -I -B -u batch.py 43044 41682 6
+True PASS case=0 goal=43044 region=1 blocks=[0,16) leaves=129546 maxDepth=36 minGap=1.00378196e-08 6.47
+True PASS case=0 goal=43044 region=2 blocks=[0,16) leaves=156 maxDepth=4 minGap=0.000365534144 0.06
+True PASS case=0 goal=43044 region=0 blocks=[10,16) leaves=600674 maxDepth=32 minGap=1.94328165e-11 8.05
+True PASS case=0 goal=43044 region=0 blocks=[0,1) leaves=683576 maxDepth=55 minGap=2.39787357e-12 8.33
+True PASS case=0 goal=43044 region=0 blocks=[6,10) leaves=845142 maxDepth=28 minGap=1.98045053e-11 9.0
+True PASS case=0 goal=43044 region=0 blocks=[1,3) leaves=980186 maxDepth=34 minGap=4.64746228e-11 9.53
+True PASS case=0 goal=43044 region=0 blocks=[3,6) leaves=1514877 maxDepth=32 minGap=9.82644521e-13 11.42
+True PASS case=1 goal=41682 region=0 blocks=[1,3) leaves=793068 maxDepth=33 minGap=8.27757307e-12 8.34
+True PASS case=1 goal=41682 region=2 blocks=[0,16) leaves=155 maxDepth=4 minGap=0.000952659471 0.03
+True PASS case=1 goal=41682 region=0 blocks=[10,16) leaves=466962 maxDepth=29 minGap=2.86935128e-11 7.11
+True PASS case=1 goal=41682 region=1 blocks=[0,16) leaves=108315 maxDepth=34 minGap=8.554216e-08 5.7
+True PASS case=1 goal=41682 region=0 blocks=[6,10) leaves=1319851 maxDepth=30 minGap=2.30298072e-11 9.86
+True PASS case=1 goal=41682 region=0 blocks=[3,6) leaves=1897305 maxDepth=32 minGap=6.01598979e-11 11.86
+True PASS case=1 goal=41682 region=0 blocks=[0,1) leaves=8383374 maxDepth=56 minGap=3.51922658e-11 30.23
+VERIFIED 0 43044 4754157 36.781
+VERIFIED 1 41682 12969030 36.781
+LOWER PASS 0 4.3044 4754157 leaves
+LOWER PASS 1 4.1682 12969030 leaves
+running zig.exe cc -x c++ -std=c++17 -O2 -ffp-contract=off -fno-fast-math -fno-rtti -fno-exceptions -fno-threadsafe-statics -c integrate.cpp -o integrate.o
+
+running zig.exe cc integrate.o -o integrate.exe
+
+running python.exe -I -B -u expand.py b020.json upper020.txt
+expanded 504 rectangles
+running python.exe -I -B -u cert.py upper020.txt 20 431730 0.000155 0.5 26 6
+20 431730 seconds 41.36 counts and totals [4725797.0, 9447815.0, 299986.0, 4.81229395252956e-05, 0.00015074902241022037, 0.0001026260716391225, 3.01872988098752e-06, 0.7512284339436696]
+certified positive 1818033253371350625/37778931862957161709568
+UPPER PASS 20 4.3173 4725797 leaves
+running python.exe -I -B -u expand.py b022.json upper022.txt
+expanded 504 rectangles
+running python.exe -I -B -u cert.py upper022.txt 22 418070 0.000155 0.5 26 6
+22 418070 seconds 42.56 counts and totals [4887680.0, 9772117.0, 305814.0, 5.062452436828601e-05, 0.00014608796924829996, 9.546343530494583e-05, 1.772581479238014e-06, 0.7196180906427414]
+certified positive 489610356916247463669/9671406556917033397649408
+UPPER PASS 22 4.1807 4887680 leaves
+BRACKET 4.3044 4.3173 relative width 43/14348
+BRACKET 4.1682 4.1807 relative width 125/41682
+REPLAY COMPLETE both

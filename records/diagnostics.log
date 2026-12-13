@@ -1,0 +1,18 @@
+020 point components 20480 maximum absolute difference 2.2765123119938835e-12 worst [0.58407095 0.15612712 0.10038195]
+020 small-box check 0 excess -4.0093877665011446e-15
+020 small-box check 1 excess -4.576424313727245e-14
+020 small-box check 2 excess -3.0264300106185396e-14
+020 small-box check 3 excess -5.672428026860254e-14
+022 point components 20480 maximum absolute difference 1.2277442951180717e-11 worst [1.38040324 0.04120718 0.06064952]
+022 small-box check 0 excess -3.255597489437587e-14
+022 small-box check 1 excess -1.9444214970137597e-14
+022 small-box check 2 excess -2.0503724569654735e-15
+022 small-box check 3 excess -3.4127743651540566e-14
+
+Changed primal input rejected
+20 boxes 2519 atoms 4870 velocity derivative delta 1.4175761259282993e-12 elastic delta 4.718447854656915e-16 mean excess -8.370099152266375e-15
+22 boxes 2519 atoms 4913 velocity derivative delta 2.016269096127843e-12 elastic delta 1.4996684449819497e-15 mean excess -2.094330023503354e-14
+
+20 upper control rejected 4.25 inconclusive -341141389437943279731/75557863725914323419136
+22 upper control rejected 4.1 inconclusive -98441609635181522164395/19342813113834066795298816
+DIAGNOSTICS COMPLETE
