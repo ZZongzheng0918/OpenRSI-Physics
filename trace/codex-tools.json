@@ -1,0 +1,83 @@
+{
+  "source": "Codex Desktop research tool export, 2026-12-13",
+  "scope": "PC-90033 only. Normalized local commands and saved verification outputs, public source references, file-change summaries. Other projects, private data, chat and redundant reads omitted.",
+  "events": [
+    {
+      "tool": "github.fetch_issue_comments",
+      "issue_number": 691,
+      "status": "completed",
+      "source": "https://github.com/OpenRSI-Foundation/physics-commons/issues/691",
+      "result": "Accepted as PC-90033. No separate same-problem solution identified in search."
+    },
+    {
+      "tool": "github.search_issues",
+      "query": "\"PC-090033\" OR \"PC-90033\" OR \"plate-ball\" OR \"plate–ball\" OR \"rolling sphere\" OR \"cut time\"",
+      "status": "completed",
+      "source": "https://github.com/OpenRSI-Foundation/physics-commons/issues/691",
+      "result": "Accepted as PC-90033. No separate same-problem solution identified in search."
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "log.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "proof.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "proof.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "proof.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "proof.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "checks.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "commandExecution",
+      "command": "python -I checks.py [save stdout and list proof headings]",
+      "exitCode": 0,
+      "output": "Attempting to perform the InitializeDefaultDrives operation on the 'FileSystem' provider failed.\nSection 3: block constant < 52; ball map bound 25/128 < 1/4\nSection 8: six modes -7 -2 -3/5 each twice\nPerturbation of form <= 2359/20000 < 3/5\nSection 9: 5.441398092702653551782234 < pi*sqrt(3) < 5.441398092702653551782235\nPASS - scalar checks only, not a general cut-time implementation\n\n# Computing the cut time for the plate-ball system\n## Result and input convention\n## 1. Fixed-time energy and regular endpoints\n## 2. Optimal times form a closed initial interval\n## 3. Every nonstraight candidate cuts in finite time\n### A quantitative steering construction\n## 4. An explicit compact search for minimizing competitors\n## 5. No singular shooting derivative strictly before the cut\n## 6. Two finite certificate searches\n### LOWER(T)\n### UPPER(T)\n### Implementation of the enclosure primitives\n## 7. Rule returning the cut time\n## 8. Why the straight branch must be distinguished\n## 9. An exact curved example, including both lifts\nIn fact this orientation alone needs time at least $T$. For any competing control of duration $s>0$, lift its rotation \nfrom identity to a unit quaternion $q(t)$ with $q(0)=1$. We have $q'(t)=\\tfrac12 q(t)\\,(0,Au(t))$ in pure-vector quater\nnion notation, where the product on the right is quaternion multiplication of $q(t)$ by the pure quaternion with vector\n $Au(t)$. The terminal quaternion is either $\\mathbf k$ or $-\\mathbf k$. Choose the matching sign $\\xi=\\pm1$ so that\n## Relation to the literature\n\n",
+      "truncated": false
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "experiment.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "commandExecution",
+      "command": "python -I experiment.py [save stdout]",
+      "exitCode": 0,
+      "output": "Attempting to perform the InitializeDefaultDrives operation on the 'FileSystem' provider failed.\nsemicircles 256 max position error 2.728e-11 max rotation error 1.307e-08 mutual rotation error 2.613e-08\nsemicircles 1024 max position error 1.061e-13 max rotation error 5.105e-11 mutual rotation error 1.021e-10\nsemicircles 4096 max position error 3.567e-15 max rotation error 2.034e-13 mutual rotation error 4.066e-13\neight blocks 0 rotation error 0.0003386 lateral error 3.192e-17 length excess 0.0004722916 control correction 0\neight blocks 1 rotation error 5.474e-09 lateral error 3.193e-17 length excess 0.0004722916 control correction 0.00023943\neight blocks 2 rotation error 4.974e-10 lateral error 3.19e-17 length excess 0.0004722916 control correction 0.00023943\neight blocks 3 rotation error 4.974e-10 lateral error 3.192e-17 length excess 0.0004722916 control correction 0.00023943\nNumerical diagnostics only. The proof uses Brouwer existence, not convergence of this iteration.\n",
+      "truncated": false
+    }
+  ]
+}

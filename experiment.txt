@@ -1,0 +1,8 @@
+semicircles 256 max position error 2.728e-11 max rotation error 1.307e-08 mutual rotation error 2.613e-08
+semicircles 1024 max position error 1.061e-13 max rotation error 5.105e-11 mutual rotation error 1.021e-10
+semicircles 4096 max position error 3.567e-15 max rotation error 2.034e-13 mutual rotation error 4.066e-13
+eight blocks 0 rotation error 0.0003386 lateral error 3.192e-17 length excess 0.0004722916 control correction 0
+eight blocks 1 rotation error 5.474e-09 lateral error 3.193e-17 length excess 0.0004722916 control correction 0.00023943
+eight blocks 2 rotation error 4.974e-10 lateral error 3.19e-17 length excess 0.0004722916 control correction 0.00023943
+eight blocks 3 rotation error 4.974e-10 lateral error 3.192e-17 length excess 0.0004722916 control correction 0.00023943
+Numerical diagnostics only. The proof uses Brouwer existence, not convergence of this iteration.

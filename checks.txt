@@ -1,0 +1,5 @@
+Section 3: block constant < 52; ball map bound 25/128 < 1/4
+Section 8: six modes -7 -2 -3/5 each twice
+Perturbation of form <= 2359/20000 < 3/5
+Section 9: 5.441398092702653551782234 < pi*sqrt(3) < 5.441398092702653551782235
+PASS - scalar checks only, not a general cut-time implementation

@@ -1,0 +1,57 @@
+Python 3.12.14 python-flint 0.9.0
+b18405fe72b0e030b6a34a6a50634bc5cabbb38ef0de0d3cd7605fda79078e05 certificates/circle.json
+c0b22b39b56d80cabe87b8fc599f1b6f4c4801cafe9a58fa2560a2eef6f92b56 certificates/loop.json
+4d6d5ea2254264952c208604b48564320bc76a38bacd771d107bd1fad80ee9d5 certificates/near.json
+92ec412ff7291bee7684e5aa9bda7c0bf7b29e504ec374aef43308466caad3fc certificates/pendulum.json
+c310c3733ae25ed486bf1d6b94c52ae4020edf6943793488b5bbc67ada148755 certificates/pendulum2.json
+7536a85e68445877f12873e0e33f4d91edbc08898a75f5b9023432a76051ff5e certificates/semicircle.json
+9f42973f2ed07c0d96d48a8f697590927a0c6915ab6c0a9574ce131012724c73 certificates/straight.json
+6af043146fb0270a6ccb7c7e9645efb9f29fb67d28463b789a90899aecd6d227 certificates/tight.json
+$ python -I -B solver/certify.py certificates/circle.json certificates/loop.json certificates/near.json certificates/pendulum.json certificates/pendulum2.json certificates/semicircle.json certificates/straight.json certificates/tight.json
+circle.json PASS {"result": "bracket", "lower": "513594950464909/93750000000000", "upper": "513595012964909/93750000000000", "width": "1/1500000", "lower_details": {"squared_energy_gap": "[6.91662371279052565169370671708075649044237516919736257856e-6 +/- 3.88e-63]"}, "upper_details": {"speed_bound": "[5.47834617403425385525717865848788734573540253140114189090 +/- 1.25e-57]", "residual_bound": "[2.67065657162799405431272482507926070958679804467149892647e-13 +/- 4.31e-70]", "contraction_bound": "[0.0502822069746268808990986652601516294712062802892622755634 +/- 1.19e-59]", "samples": 12}}
+loop.json PASS {"result": "bracket", "lower": "56593902016227521/18014398509481984", "upper": "884279719003555/35184372088832", "width": "396157314113592639/18014398509481984", "lower_details": {"method": "two lift tests"}, "upper_details": {"speed_bound": "[1.0000000071620344981184711622645531742389634914563865004194196730854882538712546926316 +/- 3.73e-86]", "residual_bound": "[1.3855296899767946452982078933657746813245893959716647364495600489291832202454202160880e-15 +/- 4.97e-101]", "contraction_bound": "[0.031217326484518759477964402506504887087516970158455035331562968592543514516254937855979 +/- 6.21e-89]", "samples": 8}}
+near.json PASS {"result": "bracket", "lower": "2358079250676095/9007199254740992", "upper": "628318530717959/100000000000000", "width": "331029191684274041376730217/54975581388800000000000000", "lower_details": {"method": "two lift tests"}, "upper_details": {"method": "six modes"}}
+pendulum.json PASS {"result": "bracket", "lower": "55299445481860482041484521/10000000000000000000000000", "upper": "13824861370466787177037797/2500000000000000000000000", "width": "6666666666667/10000000000000000000000000", "lower_details": {"squared_energy_gap": "[6.40605050009646329869863792018826753120050700269150278585e-12 +/- 1.65e-69]"}, "upper_details": {"speed_bound": "[5.52994454818613565610121025260731428253564241464240636997 +/- 1.87e-57]", "residual_bound": "[9.51829779700730496283568529862316676830594414700920102845e-26 +/- 3.17e-83]", "contraction_bound": "[0.0502906175212546620998608481183204854742054936429567476392 +/- 2.38e-59]", "samples": 12}}
+pendulum2.json PASS {"result": "bracket", "lower": "4113272285764679/750000000000000", "upper": "4113272785764679/750000000000000", "width": "1/1500000", "lower_details": {"squared_energy_gap": "[6.85779667659945014754903648315197438301134280413480390642e-6 +/- 3.66e-64]"}, "upper_details": {"speed_bound": "[5.48436308947856948247419941430628908657164655042566908389 +/- 4.53e-57]", "residual_bound": "[2.65239274847806313406758568122199866993875131100998556668e-13 +/- 2.53e-70]", "contraction_bound": "[0.0502811130470965202973612559355706878481187707535600066610 +/- 1.10e-59]", "samples": 12}}
+semicircle.json PASS {"result": "bracket", "lower": "1808214670257753011391485691782009359/332306998946228968225951765070086144", "upper": "7232858681031012045565942767128037439/1329227995784915872903807060280344576", "width": "3/1329227995784915872903807060280344576", "lower_details": {"method": "pi*sqrt(3)"}, "upper_details": {"method": "pi*sqrt(3)"}}
+straight.json PASS {"result": "infinite"}
+tight.json PASS {"result": "bracket", "lower": "27649722740931906020742260461/5000000000000000000000000000", "upper": "55299445481863818708151187589/10000000000000000000000000000", "width": "6666666666667/10000000000000000000000000000", "lower_details": {"squared_energy_gap": "[6.4060505000970528403957418667389628660349370725867572604503e-15 +/- 4.22e-74]"}, "upper_details": {"speed_bound": "[5.5299445481863812916004048543517406165058957586424055078052 +/- 3.64e-60]", "residual_bound": "[9.8060045126442822235768078906570796049746547402918258121152e-29 +/- 3.27e-88]", "contraction_bound": "[0.050290617521254889948587776641032577005186078135273476011350 +/- 2.14e-61]", "samples": 12}}
+$ python -I -B solver/integer_check.py certificates/tight.json certificates/pendulum.json
+Lower dual strictly positive, certified margin > 172706779829286215504702687615766746568977341601985351/26959946667150639794667015087019630673637144422540572481103610249216
+Strict improvement, corrected speed slack > 15615453624378251397584427009171770785039452619843137/26959946667150639794667015087019630673637144422540572481103610249216
+INDEPENDENT INTEGER CHECK PASS
+Lower dual strictly positive, certified margin > 172706779829673803088866557355356874507125249782655439393/26959946667150639794667015087019630673637144422540572481103610249216
+Strict improvement, corrected speed slack > 15615577150851585467898085510816903208070270503022901407/26959946667150639794667015087019630673637144422540572481103610249216
+INDEPENDENT INTEGER CHECK PASS
+$ python -I -B solver/test_solver.py
+test_analytic_limits (__main__.Tests.test_analytic_limits) ... ok
+test_box_and_momentum (__main__.Tests.test_box_and_momentum) ... ok
+test_eight_block_bound (__main__.Tests.test_eight_block_bound) ... ok
+test_independent_mesh (__main__.Tests.test_independent_mesh) ... ok
+test_polygon_schedule (__main__.Tests.test_polygon_schedule) ... ok
+test_rotation_and_curvature_convention (__main__.Tests.test_rotation_and_curvature_convention) ... ok
+test_rotation_exclusion_and_lift (__main__.Tests.test_rotation_exclusion_and_lift) ... ok
+test_scheduler_and_bounded_failure (__main__.Tests.test_scheduler_and_bounded_failure) ... ok
+test_tampering (__main__.Tests.test_tampering) ... ok
+test_zero_residual_and_singular (__main__.Tests.test_zero_residual_and_singular) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 16.093s
+
+OK
+$ python -I -B checks.py
+Section 3: block constant < 52; ball map bound 25/128 < 1/4
+Section 8: six modes -7 -2 -3/5 each twice
+Perturbation of form <= 2359/20000 < 3/5
+Section 9: 5.441398092702653551782234 < pi*sqrt(3) < 5.441398092702653551782235
+PASS - scalar checks only, not a general cut-time implementation
+$ python -I -B experiment.py
+semicircles 256 max position error 2.728e-11 max rotation error 1.307e-08 mutual rotation error 2.613e-08
+semicircles 1024 max position error 1.061e-13 max rotation error 5.105e-11 mutual rotation error 1.021e-10
+semicircles 4096 max position error 3.567e-15 max rotation error 2.034e-13 mutual rotation error 4.066e-13
+eight blocks 0 rotation error 0.0003386 lateral error 3.192e-17 length excess 0.0004722916 control correction 0
+eight blocks 1 rotation error 5.474e-09 lateral error 3.193e-17 length excess 0.0004722916 control correction 0.00023943
+eight blocks 2 rotation error 4.974e-10 lateral error 3.19e-17 length excess 0.0004722916 control correction 0.00023943
+eight blocks 3 rotation error 4.974e-10 lateral error 3.192e-17 length excess 0.0004722916 control correction 0.00023943
+Numerical diagnostics only. The proof uses Brouwer existence, not convergence of this iteration.
+REPLAY PASS 8 certificates
