@@ -1,0 +1,233 @@
+{
+  "source": "Codex Desktop task-specific tool export, 2026-12-13",
+  "scope": "Subset for PC-90026. Local wrapper and machine paths normalized. Omitted conversation, private content, unrelated selection work and redundant reads. Public source responses linked. Numerical run outputs retained. File changes listed by name, final sources in this package. Earlier results are superseded by the final replay.",
+  "events": [
+    {
+      "tool": "github.fetch_file",
+      "repository": "OpenRSI-Foundation/physics-commons",
+      "path": "join.txt",
+      "status": "completed",
+      "outputPointer": "https://github.com/OpenRSI-Foundation/physics-commons/blob/main/join.txt"
+    },
+    {
+      "tool": "github.search_issues",
+      "repository": "OpenRSI-Foundation/physics-commons",
+      "query": "\"PC-90026\" OR \"IMEX-SSP\" OR \"PC-090026\"",
+      "status": "completed",
+      "outputPointer": "#627"
+    },
+    {
+      "tool": "github.fetch_issue",
+      "repository": "OpenRSI-Foundation/physics-commons",
+      "issue_number": 627,
+      "status": "completed",
+      "outputPointer": "https://github.com/OpenRSI-Foundation/physics-commons/issues/627"
+    },
+    {
+      "tool": "github.fetch_file",
+      "repository": "xallace/physics-commons-imex-ssp-rk",
+      "ref": "37daa7e51535007ad556ba5e1660947dab0a32db",
+      "path": "check.py",
+      "status": "completed",
+      "outputPointer": "reference/check.py"
+    },
+    {
+      "tool": "github.fetch_file",
+      "repository": "xallace/physics-commons-imex-ssp-rk",
+      "ref": "37daa7e51535007ad556ba5e1660947dab0a32db",
+      "path": "certify_lower_bound.py",
+      "status": "completed",
+      "outputPointer": "https://github.com/xallace/physics-commons-imex-ssp-rk/blob/37daa7e51535007ad556ba5e1660947dab0a32db/certify_lower_bound.py"
+    },
+    {
+      "tool": "github.fetch_file",
+      "repository": "xallace/physics-commons-imex-ssp-rk",
+      "ref": "37daa7e51535007ad556ba5e1660947dab0a32db",
+      "path": "log.md",
+      "status": "completed",
+      "outputPointer": "https://github.com/xallace/physics-commons-imex-ssp-rk/blob/37daa7e51535007ad556ba5e1660947dab0a32db/log.md"
+    },
+    {
+      "tool": "github.fetch_file",
+      "repository": "xallace/physics-commons-imex-ssp-rk",
+      "ref": "37daa7e51535007ad556ba5e1660947dab0a32db",
+      "path": "record/record_4_3_K01.json",
+      "status": "completed",
+      "outputPointer": "reference/record/record_4_3_K01.json"
+    },
+    {
+      "tool": "github.fetch_file",
+      "repository": "xallace/physics-commons-imex-ssp-rk",
+      "ref": "37daa7e51535007ad556ba5e1660947dab0a32db",
+      "path": "README.md",
+      "status": "completed",
+      "outputPointer": "https://github.com/xallace/physics-commons-imex-ssp-rk/blob/37daa7e51535007ad556ba5e1660947dab0a32db/README.md"
+    },
+    {
+      "tool": "github.fetch_file",
+      "repository": "xallace/physics-commons-imex-ssp-rk",
+      "ref": "37daa7e51535007ad556ba5e1660947dab0a32db",
+      "path": "record/record_5_4_K01.json",
+      "status": "completed",
+      "outputPointer": "reference/record/record_5_4_K01.json"
+    },
+    {
+      "tool": "github.fetch_file",
+      "repository": "xallace/physics-commons-imex-ssp-rk",
+      "ref": "37daa7e51535007ad556ba5e1660947dab0a32db",
+      "path": "LICENSE",
+      "status": "completed",
+      "outputPointer": "reference/LICENSE"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "build.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "commandExecution",
+      "command": "python -I build.py; python -I reference/check.py --selftest; python -I reference/check.py submission/pair43.json; python -I reference/check.py submission/pair54.json",
+      "exitCode": 0,
+      "output": "Attempting to perform the InitializeDefaultDrives operation on the 'FileSystem' provider failed.\npair43.json seed decimals 22 bytes 2877\npair54.json seed decimals 22 bytes 9995\n{\"selftest\": \"PASS\", \"fallback_4_3_C_pinned\": \"0.181818\", \"order_counts\": [6, 20, 72]}\n[IMEX-SSP-4-3-K01] C_pinned=0.283670 (C_50=0.2836701379375348, max_order_res=1.000e-60, ub=0.624817, 0.006s)\n{\"valid\": true, \"submission_sha256\": \"c91668db72e8acb480d2b3b2eb8e3d26beeb65035d1794b9b227a47f12b77a76\", \"instance\": \"IMEX-SSP-4-3-K01\", \"s\": 4, \"p\": 3, \"K\": \"1/10\", \"control_instance\": false, \"n_order_conditions\": 20, \"max_order_residual\": \"1.000e-60\", \"worst_order_condition\": \"bt^T 1 = 1\", \"C_50digit\": \"0.2836701379375348\", \"C_eff\": \"0.0709175345\", \"C_pinned\": \"0.283670\", \"min_ssp_margin_at_C\": \"-1.000e-30\", \"upper_bound_exact\": \"(3 + sqrt(15)) / 11\", \"upper_bound_num\": \"0.624817\", \"record_C\": \"0.283670\", \"record_cutoff\": \"0.283671\", \"new_record\": false, \"seconds\": 0.006}\n[IMEX-SSP-5-4-K01] C_pinned=0.200086 (C_50=0.2000866056568599, max_order_res=1.000e-60, ub=0.731609, 0.011s)\n{\"valid\": true, \"submission_sha256\": \"0dfc12395b475c0cba71ebba613bd8a2d60527f3f2a59d74d7df53fdfb80d05f\", \"instance\": \"IMEX-SSP-5-4-K01\", \"s\": 5, \"p\": 4, \"K\": \"1/10\", \"control_instance\": false, \"n_order_conditions\": 72, \"max_order_residual\": \"1.000e-60\", \"worst_order_condition\": \"b^T 1 = 1\", \"C_50digit\": \"0.2000866056568599\", \"C_eff\": \"0.0400173211\", \"C_pinned\": \"0.200086\", \"min_ssp_margin_at_C\": \"-1.000e-30\", \"upper_bound_exact\": \"r_3(5) / 11, positive root of r^4 - 2r^3 - 36r^2 - 96r - 48 = 0\", \"upper_bound_num\": \"0.731609\", \"record_C\": \"0.200086\", \"record_cutoff\": \"0.200087\", \"new_record\": false, \"seconds\": 0.011}\n",
+      "truncated": false,
+      "versionNote": "Default seed precision at that time was 22 decimals."
+    },
+    {
+      "tool": "commandExecution",
+      "command": "python -I build.py 48; python -I reference/check.py submission/pair43.json; python -I reference/check.py submission/pair54.json; python -I -c [compute Git blob hashes in reference/]",
+      "exitCode": 0,
+      "output": "Attempting to perform the InitializeDefaultDrives operation on the 'FileSystem' provider failed.\npair43.json seed decimals 48 bytes 5566\npair54.json seed decimals 48 bytes 21255\n[IMEX-SSP-4-3-K01] C_pinned=0.283670 (C_50=0.2836701379569560, max_order_res=1.000e-60, ub=0.624817, 0.006s)\n{\"valid\": true, \"submission_sha256\": \"3e3c4b899d2ceb070f68c8515bdf370d74e1a161ee845af04341ad499f465cce\", \"instance\": \"IMEX-SSP-4-3-K01\", \"s\": 4, \"p\": 3, \"K\": \"1/10\", \"control_instance\": false, \"n_order_conditions\": 20, \"max_order_residual\": \"1.000e-60\", \"worst_order_condition\": \"b^T 1 = 1\", \"C_50digit\": \"0.2836701379569560\", \"C_eff\": \"0.0709175345\", \"C_pinned\": \"0.283670\", \"min_ssp_margin_at_C\": \"-4.609e-49\", \"upper_bound_exact\": \"(3 + sqrt(15)) / 11\", \"upper_bound_num\": \"0.624817\", \"record_C\": \"0.283670\", \"record_cutoff\": \"0.283671\", \"new_record\": false, \"seconds\": 0.006}\n[IMEX-SSP-5-4-K01] C_pinned=0.200086 (C_50=0.2000866057593167, max_order_res=1.000e-60, ub=0.731609, 0.012s)\n{\"valid\": true, \"submission_sha256\": \"0149c4cfe1217afdf3ce28c7ef7be32e0a7acdd3654dae9ba349ca4f522542cf\", \"instance\": \"IMEX-SSP-5-4-K01\", \"s\": 5, \"p\": 4, \"K\": \"1/10\", \"control_instance\": false, \"n_order_conditions\": 72, \"max_order_residual\": \"1.000e-60\", \"worst_order_condition\": \"b^T At c = 1/6\", \"C_50digit\": \"0.2000866057593167\", \"C_eff\": \"0.0400173212\", \"C_pinned\": \"0.200086\", \"min_ssp_margin_at_C\": \"-1.085e-46\", \"upper_bound_exact\": \"r_3(5) / 11, positive root of r^4 - 2r^3 - 36r^2 - 96r - 48 = 0\", \"upper_bound_num\": \"0.731609\", \"record_C\": \"0.200086\", \"record_cutoff\": \"0.200087\", \"new_record\": false, \"seconds\": 0.012}\n[('certify_lower_bound.py', 'adf0239d7cfde1ec0ccf561c89e96647ebd32dca'), ('check.py', 'ef89855f919c176fc73920d6445bb99b5930b820'), ('LICENSE', 'cd70d7644126a0d37f78127673f65f1560e24619'), ('log.md', '630317d0df96543bee1e26a517ec53ef02260b13'), ('README.md', 'fc72a1f294622d227cf18d4777629b4f9b6cd2cc'), ('record_4_3_K01.json', 'f90581389f076633a201fbaabf234030a4429598'), ('record_5_4_K01.json', '74d1cc159115a1f0cf51108337b285757dfe32ea')]\n",
+      "truncated": false
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "verify.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "commandExecution",
+      "command": "python -I verify.py",
+      "exitCode": 0,
+      "output": "Attempting to perform the InitializeDefaultDrives operation on the 'FileSystem' provider failed.\npair43.json 3e3c4b899d2ceb070f68c8515bdf370d74e1a161ee845af04341ad499f465cce\nOrders: [2, 4, 14] total 20 exact residual 0\nPASS r = 283670137956955972917686/10^24 nonnegative 55 positive 28 exact zeros 27\nSmallest positive at P[5,2] approximately 2.7555519e-49\nNext grid point on this tableau: P[5,2] -2.0383999e-49\npair54.json 0149c4cfe1217afdf3ce28c7ef7be32e0a7acdd3654dae9ba349ca4f522542cf\nOrders: [2, 4, 14, 52] total 72 exact residual 0\nPASS r = 200086605759316674323554/10^24 nonnegative 78 positive 40 exact zeros 38\nSmallest positive at P[5,2] approximately 3.7164687e-48\nNext grid point on this tableau: Q[5,1] -1.3650591e-47\n",
+      "truncated": false,
+      "versionNote": "Initial verifier with search and approximate diagnostics. Replay exact search with --search."
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "build.py",
+        "verify.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "log.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "proof.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "proof.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "proof.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "proof.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "proof.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "algebra.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "replay.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "github.search_issues",
+      "repository": "OpenRSI-Foundation/physics-commons",
+      "query": "\"PC-90026\" OR \"IMEX-SSP\" OR \"PC-090026\" OR \"IMEX-DIRK\"",
+      "status": "completed",
+      "outputPointer": "#627"
+    },
+    {
+      "tool": "commandExecution",
+      "command": "python -I replay.py --record; python -I verify.py --search; Get-ChildItem -Name; [inspect proof headings or excerpt]",
+      "exitCode": 0,
+      "output": "Attempting to perform the InitializeDefaultDrives operation on the 'FileSystem' provider failed.\nPython 3.12.14\nUpstream Git blob OK check.py ef89855f919c176fc73920d6445bb99b5930b820\nUpstream Git blob OK record/record_4_3_K01.json f90581389f076633a201fbaabf234030a4429598\nUpstream Git blob OK record/record_5_4_K01.json 74d1cc159115a1f0cf51108337b285757dfe32ea\nBoth coefficient files reproduced byte for byte.\n$ python -I verify.py\npair43.json 3e3c4b899d2ceb070f68c8515bdf370d74e1a161ee845af04341ad499f465cce\nOrders: [2, 4, 14] total 20 exact residual 0\nPASS r = 283670137956955972917686/10^24 nonnegative 55 positive 28 exact zeros 27\nSmallest positive at P[5,2]\nNext grid point on this tableau: P[5,2] strictly negative\npair54.json 0149c4cfe1217afdf3ce28c7ef7be32e0a7acdd3654dae9ba349ca4f522542cf\nOrders: [2, 4, 14, 52] total 72 exact residual 0\nPASS r = 200086605759316674323554/10^24 nonnegative 78 positive 40 exact zeros 38\nSmallest positive at P[5,2]\nNext grid point on this tableau: Q[5,1] strictly negative\n$ python -I algebra.py\n4^6 (1+t)^6 f((lo+hi*t)/(1+t)) 0 1/2 [98304, 442368, 785408, 687616, 297216, 56320, 4352]\n4^6 (1+t)^6 f((lo+hi*t)/(1+t)) 1/2 3/4 [4352, 11008, 9984, 20032, 45488, 41856, 13056]\n4^6 (1+t)^6 f((lo+hi*t)/(1+t)) 3/4 1 [13056, 114816, 410288, 758592, 766464, 402432, 86016]\nMarked-path square completion PASS\nConditional moments PASS\n474934448892122/10^14 < eta < 474934448892123/10^14\nupper bounds 4/11, eta/11 < 431759/10^6 respectively\nBoth clause (b)(ii) cutoffs satisfied.\n$ python -I reference/check.py --selftest\n{\"selftest\": \"PASS\", \"fallback_4_3_C_pinned\": \"0.181818\", \"order_counts\": [6, 20, 72]}\n$ python -I reference/check.py submission/pair43.json\n[IMEX-SSP-4-3-K01] C_pinned=0.283670 (C_50=0.2836701379569560, max_order_res=1.000e-60, ub=0.624817, 0.014s)\n{\"valid\": true, \"submission_sha256\": \"3e3c4b899d2ceb070f68c8515bdf370d74e1a161ee845af04341ad499f465cce\", \"instance\": \"IMEX-SSP-4-3-K01\", \"s\": 4, \"p\": 3, \"K\": \"1/10\", \"control_instance\": false, \"n_order_conditions\": 20, \"max_order_residual\": \"1.000e-60\", \"worst_order_condition\": \"b^T 1 = 1\", \"C_50digit\": \"0.2836701379569560\", \"C_eff\": \"0.0709175345\", \"C_pinned\": \"0.283670\", \"min_ssp_margin_at_C\": \"-4.609e-49\", \"upper_bound_exact\": \"(3 + sqrt(15)) / 11\", \"upper_bound_num\": \"0.624817\", \"record_C\": \"0.283670\", \"record_cutoff\": \"0.283671\", \"new_record\": false, \"seconds\": 0.014}\n$ python -I reference/check.py submission/pair54.json\n[IMEX-SSP-5-4-K01] C_pinned=0.200086 (C_50=0.2000866057593167, max_order_res=1.000e-60, ub=0.731609, 0.02s)\n{\"valid\": true, \"submission_sha256\": \"0149c4cfe1217afdf3ce28c7ef7be32e0a7acdd3654dae9ba349ca4f522542cf\", \"instance\": \"IMEX-SSP-5-4-K01\", \"s\": 5, \"p\": 4, \"K\": \"1/10\", \"control_instance\": false, \"n_order_conditions\": 72, \"max_order_residual\": \"1.000e-60\", \"worst_order_condition\": \"b^T At c = 1/6\", \"C_50digit\": \"0.2000866057593167\", \"C_eff\": \"0.0400173212\", \"C_pinned\": \"0.200086\", \"min_ssp_margin_at_C\": \"-1.085e-46\", \"upper_bound_exact\": \"r_3(5) / 11, positive root of r^4 - 2r^3 - 36r^2 - 96r - 48 = 0\", \"upper_bound_num\": \"0.731609\", \"record_C\": \"0.200086\", \"record_cutoff\": \"0.200087\", \"new_record\": false, \"seconds\": 0.02}\nREPLAY PASS\npair43.json 3e3c4b899d2ceb070f68c8515bdf370d74e1a161ee845af04341ad499f465cce\nOrders: [2, 4, 14] total 20 exact residual 0\nPASS r = 283670137956955972917686/10^24 nonnegative 55 positive 28 exact zeros 27\nSmallest positive at P[5,2]\nNext grid point on this tableau: P[5,2] strictly negative\npair54.json 0149c4cfe1217afdf3ce28c7ef7be32e0a7acdd3654dae9ba349ca4f522542cf\nOrders: [2, 4, 14, 52] total 72 exact residual 0\nPASS r = 200086605759316674323554/10^24 nonnegative 78 positive 40 exact zeros 38\nSmallest positive at P[5,2]\nNext grid point on this tableau: Q[5,1] strictly negative\nreference\nsubmission\nalgebra.py\nbuild.py\ncheck_output.txt\nexact_output.txt\nlog.md\nproof.md\nreplay.py\nverify.py\n\n# Bounds for PC-90026 by explicit transitions and rational reconstruction\n## 1. Induced explicit transitions\n## 2. Four stages, order three\n### 2.1. Nonnegative $z$\n### 2.2. $1/3<\\delta\\le2/3$\n### 2.3. $\\delta>2/3$ and a marked explicit move\n## 3. Five stages, order four\n### Sharpening the visit bound by quadrature\n## 4. Constructive zero-tolerance lower bounds\n## 5. Scope\n\n",
+      "truncated": false
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "crosscheck.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "replay.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "replay.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "commandExecution",
+      "command": "python -I replay.py --record; [inspect proof headings or excerpt]",
+      "exitCode": 0,
+      "output": "Attempting to perform the InitializeDefaultDrives operation on the 'FileSystem' provider failed.\nPython 3.12.14\nUpstream Git blob OK check.py ef89855f919c176fc73920d6445bb99b5930b820\nUpstream Git blob OK record/record_4_3_K01.json f90581389f076633a201fbaabf234030a4429598\nUpstream Git blob OK record/record_5_4_K01.json 74d1cc159115a1f0cf51108337b285757dfe32ea\nBoth coefficient files reproduced byte for byte.\n$ python -I verify.py\npair43.json 3e3c4b899d2ceb070f68c8515bdf370d74e1a161ee845af04341ad499f465cce\nOrders: [2, 4, 14] total 20 exact residual 0\nPASS r = 283670137956955972917686/10^24 nonnegative 55 positive 28 exact zeros 27\nSmallest positive at P[5,2]\nNext grid point on this tableau: P[5,2] strictly negative\npair54.json 0149c4cfe1217afdf3ce28c7ef7be32e0a7acdd3654dae9ba349ca4f522542cf\nOrders: [2, 4, 14, 52] total 72 exact residual 0\nPASS r = 200086605759316674323554/10^24 nonnegative 78 positive 40 exact zeros 38\nSmallest positive at P[5,2]\nNext grid point on this tableau: Q[5,1] strictly negative\n$ python -I crosscheck.py\nIndependent cross-check PASS 4 stages, 20 equations, both grid tests\nIndependent cross-check PASS 5 stages, 72 equations, both grid tests\n$ python -I algebra.py\n4^6 (1+t)^6 f((lo+hi*t)/(1+t)) 0 1/2 [98304, 442368, 785408, 687616, 297216, 56320, 4352]\n4^6 (1+t)^6 f((lo+hi*t)/(1+t)) 1/2 3/4 [4352, 11008, 9984, 20032, 45488, 41856, 13056]\n4^6 (1+t)^6 f((lo+hi*t)/(1+t)) 3/4 1 [13056, 114816, 410288, 758592, 766464, 402432, 86016]\nMarked-path square completion PASS\nConditional moments PASS\n474934448892122/10^14 < eta < 474934448892123/10^14\nupper bounds 4/11, eta/11 < 431759/10^6 respectively\nBoth clause (b)(ii) cutoffs satisfied.\n$ python -I reference/check.py --selftest\n{\"selftest\": \"PASS\", \"fallback_4_3_C_pinned\": \"0.181818\", \"order_counts\": [6, 20, 72]}\n$ python -I reference/check.py submission/pair43.json\n[IMEX-SSP-4-3-K01] C_pinned=0.283670 (C_50=0.2836701379569560, max_order_res=1.000e-60, ub=0.624817, 0.013s)\n{\"valid\": true, \"submission_sha256\": \"3e3c4b899d2ceb070f68c8515bdf370d74e1a161ee845af04341ad499f465cce\", \"instance\": \"IMEX-SSP-4-3-K01\", \"s\": 4, \"p\": 3, \"K\": \"1/10\", \"control_instance\": false, \"n_order_conditions\": 20, \"max_order_residual\": \"1.000e-60\", \"worst_order_condition\": \"b^T 1 = 1\", \"C_50digit\": \"0.2836701379569560\", \"C_eff\": \"0.0709175345\", \"C_pinned\": \"0.283670\", \"min_ssp_margin_at_C\": \"-4.609e-49\", \"upper_bound_exact\": \"(3 + sqrt(15)) / 11\", \"upper_bound_num\": \"0.624817\", \"record_C\": \"0.283670\", \"record_cutoff\": \"0.283671\", \"new_record\": false, \"seconds\": 0.013}\n$ python -I reference/check.py submission/pair54.json\n[IMEX-SSP-5-4-K01] C_pinned=0.200086 (C_50=0.2000866057593167, max_order_res=1.000e-60, ub=0.731609, 0.021s)\n{\"valid\": true, \"submission_sha256\": \"0149c4cfe1217afdf3ce28c7ef7be32e0a7acdd3654dae9ba349ca4f522542cf\", \"instance\": \"IMEX-SSP-5-4-K01\", \"s\": 5, \"p\": 4, \"K\": \"1/10\", \"control_instance\": false, \"n_order_conditions\": 72, \"max_order_residual\": \"1.000e-60\", \"worst_order_condition\": \"b^T At c = 1/6\", \"C_50digit\": \"0.2000866057593167\", \"C_eff\": \"0.0400173212\", \"C_pinned\": \"0.200086\", \"min_ssp_margin_at_C\": \"-1.085e-46\", \"upper_bound_exact\": \"r_3(5) / 11, positive root of r^4 - 2r^3 - 36r^2 - 96r - 48 = 0\", \"upper_bound_num\": \"0.731609\", \"record_C\": \"0.200086\", \"record_cutoff\": \"0.200087\", \"new_record\": false, \"seconds\": 0.021}\nREPLAY PASS\n# Bounds for PC-90026 by explicit transitions and rational reconstruction\n\nFor Walter Lehn's [two IMEX-DIRK instances](https://github.com/OpenRSI-Foundation/physics-commons/issues/627), let $C^*(s,p)$ denote the unrestricted joint coefficient at $K=1/10$. I obtain\n\n$$\n\\begin{aligned}\n\\frac{283670137956955972917686}{10^{24}} &\\le C^*(4,3)\\le \\frac{4}{11},\\\\\n\\frac{200086605759316674323554}{10^{24}} &\\le C^*(5,4)\\le \\frac{\\eta}{11} < 0.431759.\n\\end{aligned}\n$$\n\nThe endpoints on the left are exact rational numbers.\nThe number $\\eta$ is the unique root in $(47/10,5)$ of\n$81(x-4)^4=x(16-3x)^3$.\n",
+      "truncated": false
+    },
+    {
+      "tool": "github.fetch_issue_comments",
+      "repository": "OpenRSI-Foundation/physics-commons",
+      "issue_number": 627,
+      "status": "completed",
+      "outputPointer": "https://github.com/OpenRSI-Foundation/physics-commons/issues/627"
+    }
+  ]
+}

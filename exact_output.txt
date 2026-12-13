@@ -1,0 +1,23 @@
+pair43.json 3e3c4b899d2ceb070f68c8515bdf370d74e1a161ee845af04341ad499f465cce
+Orders: [2, 4, 14] total 20 exact residual 0
+PASS r = 283670137956955972917686/10^24 nonnegative 55 positive 28 exact zeros 27
+Smallest positive at P[5,2]
+Next grid point on this tableau: P[5,2] strictly negative
+pair54.json 0149c4cfe1217afdf3ce28c7ef7be32e0a7acdd3654dae9ba349ca4f522542cf
+Orders: [2, 4, 14, 52] total 72 exact residual 0
+PASS r = 200086605759316674323554/10^24 nonnegative 78 positive 40 exact zeros 38
+Smallest positive at P[5,2]
+Next grid point on this tableau: Q[5,1] strictly negative
+Independent cross-check PASS 4 stages, 20 equations, both grid tests
+Independent cross-check PASS 5 stages, 72 equations, both grid tests
+4^6 (1+t)^6 f((lo+hi*t)/(1+t)) 0 1/2 [98304, 442368, 785408, 687616, 297216, 56320, 4352]
+4^6 (1+t)^6 f((lo+hi*t)/(1+t)) 1/2 3/4 [4352, 11008, 9984, 20032, 45488, 41856, 13056]
+4^6 (1+t)^6 f((lo+hi*t)/(1+t)) 3/4 1 [13056, 114816, 410288, 758592, 766464, 402432, 86016]
+Marked-path square completion PASS
+Conditional moments PASS
+474934448892122/10^14 < eta < 474934448892123/10^14
+upper bounds 4/11, eta/11 < 431759/10^6 respectively
+Both clause (b)(ii) cutoffs satisfied.
+Sturm counts PASS: 0 roots on [0,1] for f, 1 on [4.7,5] for the quartic
+Conditional moments and squared skewness identities PASS
+Four-stage witness PASS: (3) including the output, all 32 marked terms in (4)

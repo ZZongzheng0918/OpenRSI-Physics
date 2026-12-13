@@ -1,0 +1,194 @@
+{
+  "source": "Codex Desktop task-specific follow-up review export, 2026-12-13",
+  "scope": "Public sources linked, changes by filename and verification command output. Local shell wrappers normalized. Excludes account checks, private content, duplicate reads, and publication preparation.",
+  "events": [
+    {
+      "tool": "github.fetch_issue",
+      "repository": "OpenRSI-Foundation/physics-commons",
+      "issue_number": 627,
+      "status": "completed",
+      "output": "https://github.com/OpenRSI-Foundation/physics-commons/issues/627"
+    },
+    {
+      "tool": "github.fetch_file",
+      "repository": "OpenRSI-Foundation/physics-commons",
+      "path": "join.txt",
+      "status": "completed",
+      "output": "https://github.com/OpenRSI-Foundation/physics-commons/blob/main/join.txt"
+    },
+    {
+      "tool": "github.fetch_file",
+      "path": ".github/ISSUE_TEMPLATE/solution.yml",
+      "output": "Discarded lookup. Used submit-solution.yml specified in join.txt."
+    },
+    {
+      "tool": "github.fetch_file",
+      "repository": "OpenRSI-Foundation/physics-commons",
+      "path": ".github/ISSUE_TEMPLATE/submit-solution.yml",
+      "status": "completed",
+      "output": "https://github.com/OpenRSI-Foundation/physics-commons/blob/main/.github/ISSUE_TEMPLATE/submit-solution.yml"
+    },
+    {
+      "tool": "github.search_issues",
+      "repository": "OpenRSI-Foundation/physics-commons",
+      "query": "\"PC-90026\" OR \"IMEX-SSP\" OR \"PC-090026\" OR \"IMEX-DIRK\"",
+      "status": "completed",
+      "output": "https://github.com/OpenRSI-Foundation/physics-commons/issues/627"
+    },
+    {
+      "tool": "github.fetch_file",
+      "repository": "apache/commons-lang",
+      "path": "LICENSE.txt",
+      "status": "completed",
+      "output": "See LICENSE-APACHE-2.0.txt"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "proof.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "proof.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "proof.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "proof.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "proof.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "proof.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "proof.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "proof.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "proof.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "LICENSE-APACHE-2.0.txt"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "audit.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "audit.py",
+        "replay.py"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "commandExecution",
+      "command": "python -I audit.py; [check local CLI availability and Git version]",
+      "exitCode": 0,
+      "output": "Attempting to perform the InitializeDefaultDrives operation on the 'FileSystem' provider failed.\nSturm counts PASS: 0 roots on [0,1] for f, 1 on [4.7,5] for the quartic\nConditional moments and squared skewness identities PASS\nFour-stage witness PASS: (3) including the output, all 32 marked terms in (4)\ngh.exe\ngit version 2.54.0.windows.1\n",
+      "truncated": false
+    },
+    {
+      "tool": "commandExecution",
+      "command": "python -I replay.py --record; python -I verify.py --search",
+      "exitCode": 0,
+      "output": "Attempting to perform the InitializeDefaultDrives operation on the 'FileSystem' provider failed.\nPython 3.12.14\nUpstream Git blob OK check.py ef89855f919c176fc73920d6445bb99b5930b820\nUpstream Git blob OK record/record_4_3_K01.json f90581389f076633a201fbaabf234030a4429598\nUpstream Git blob OK record/record_5_4_K01.json 74d1cc159115a1f0cf51108337b285757dfe32ea\nBoth coefficient files reproduced byte for byte.\n$ python -I verify.py\npair43.json 3e3c4b899d2ceb070f68c8515bdf370d74e1a161ee845af04341ad499f465cce\nOrders: [2, 4, 14] total 20 exact residual 0\nPASS r = 283670137956955972917686/10^24 nonnegative 55 positive 28 exact zeros 27\nSmallest positive at P[5,2]\nNext grid point on this tableau: P[5,2] strictly negative\npair54.json 0149c4cfe1217afdf3ce28c7ef7be32e0a7acdd3654dae9ba349ca4f522542cf\nOrders: [2, 4, 14, 52] total 72 exact residual 0\nPASS r = 200086605759316674323554/10^24 nonnegative 78 positive 40 exact zeros 38\nSmallest positive at P[5,2]\nNext grid point on this tableau: Q[5,1] strictly negative\n$ python -I crosscheck.py\nIndependent cross-check PASS 4 stages, 20 equations, both grid tests\nIndependent cross-check PASS 5 stages, 72 equations, both grid tests\n$ python -I algebra.py\n4^6 (1+t)^6 f((lo+hi*t)/(1+t)) 0 1/2 [98304, 442368, 785408, 687616, 297216, 56320, 4352]\n4^6 (1+t)^6 f((lo+hi*t)/(1+t)) 1/2 3/4 [4352, 11008, 9984, 20032, 45488, 41856, 13056]\n4^6 (1+t)^6 f((lo+hi*t)/(1+t)) 3/4 1 [13056, 114816, 410288, 758592, 766464, 402432, 86016]\nMarked-path square completion PASS\nConditional moments PASS\n474934448892122/10^14 < eta < 474934448892123/10^14\nupper bounds 4/11, eta/11 < 431759/10^6 respectively\nBoth clause (b)(ii) cutoffs satisfied.\n$ python -I audit.py\nSturm counts PASS: 0 roots on [0,1] for f, 1 on [4.7,5] for the quartic\nConditional moments and squared skewness identities PASS\nFour-stage witness PASS: (3) including the output, all 32 marked terms in (4)\n$ python -I reference/check.py --selftest\n{\"selftest\": \"PASS\", \"fallback_4_3_C_pinned\": \"0.181818\", \"order_counts\": [6, 20, 72]}\n$ python -I reference/check.py submission/pair43.json\n[IMEX-SSP-4-3-K01] C_pinned=0.283670 (C_50=0.2836701379569560, max_order_res=1.000e-60, ub=0.624817, 0.007s)\n{\"valid\": true, \"submission_sha256\": \"3e3c4b899d2ceb070f68c8515bdf370d74e1a161ee845af04341ad499f465cce\", \"instance\": \"IMEX-SSP-4-3-K01\", \"s\": 4, \"p\": 3, \"K\": \"1/10\", \"control_instance\": false, \"n_order_conditions\": 20, \"max_order_residual\": \"1.000e-60\", \"worst_order_condition\": \"b^T 1 = 1\", \"C_50digit\": \"0.2836701379569560\", \"C_eff\": \"0.0709175345\", \"C_pinned\": \"0.283670\", \"min_ssp_margin_at_C\": \"-4.609e-49\", \"upper_bound_exact\": \"(3 + sqrt(15)) / 11\", \"upper_bound_num\": \"0.624817\", \"record_C\": \"0.283670\", \"record_cutoff\": \"0.283671\", \"new_record\": false, \"seconds\": 0.007}\n$ python -I reference/check.py submission/pair54.json\n[IMEX-SSP-5-4-K01] C_pinned=0.200086 (C_50=0.2000866057593167, max_order_res=1.000e-60, ub=0.731609, 0.012s)\n{\"valid\": true, \"submission_sha256\": \"0149c4cfe1217afdf3ce28c7ef7be32e0a7acdd3654dae9ba349ca4f522542cf\", \"instance\": \"IMEX-SSP-5-4-K01\", \"s\": 5, \"p\": 4, \"K\": \"1/10\", \"control_instance\": false, \"n_order_conditions\": 72, \"max_order_residual\": \"1.000e-60\", \"worst_order_condition\": \"b^T At c = 1/6\", \"C_50digit\": \"0.2000866057593167\", \"C_eff\": \"0.0400173212\", \"C_pinned\": \"0.200086\", \"min_ssp_margin_at_C\": \"-1.085e-46\", \"upper_bound_exact\": \"r_3(5) / 11, positive root of r^4 - 2r^3 - 36r^2 - 96r - 48 = 0\", \"upper_bound_num\": \"0.731609\", \"record_C\": \"0.200086\", \"record_cutoff\": \"0.200087\", \"new_record\": false, \"seconds\": 0.012}\nREPLAY PASS\npair43.json 3e3c4b899d2ceb070f68c8515bdf370d74e1a161ee845af04341ad499f465cce\nOrders: [2, 4, 14] total 20 exact residual 0\nPASS r = 283670137956955972917686/10^24 nonnegative 55 positive 28 exact zeros 27\nSmallest positive at P[5,2]\nNext grid point on this tableau: P[5,2] strictly negative\npair54.json 0149c4cfe1217afdf3ce28c7ef7be32e0a7acdd3654dae9ba349ca4f522542cf\nOrders: [2, 4, 14, 52] total 72 exact residual 0\nPASS r = 200086605759316674323554/10^24 nonnegative 78 positive 40 exact zeros 38\nSmallest positive at P[5,2]\nNext grid point on this tableau: Q[5,1] strictly negative\n",
+      "truncated": false
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "README.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "README.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "README.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "README.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "log.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "proof.md"
+      ],
+      "status": "completed"
+    },
+    {
+      "tool": "fileChange",
+      "files": [
+        "NOTICE.md"
+      ],
+      "status": "completed"
+    }
+  ]
+}
