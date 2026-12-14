@@ -3,10 +3,17 @@ import argparse,hashlib,os,sys,subprocess,tempfile,shutil
 from pathlib import Path
 base=Path(__file__).resolve().parent
 parser=argparse.ArgumentParser()
-parser.add_argument('--zig',default='zig')
+compiler=parser.add_mutually_exclusive_group()
+compiler.add_argument('--zig',help='Zig executable (default when --cxx is omitted)')
+compiler.add_argument('--cxx',help='C++17 compiler driver, for example g++ or clang++')
 parser.add_argument('--reference',type=Path,default=base/'reference')
 cfg=parser.parse_args()
-zig=str(Path(shutil.which(cfg.zig)).resolve())
+driver=cfg.cxx or cfg.zig or 'zig'
+found=shutil.which(driver)
+if not found:
+    parser.error(f'compiler {driver!r} was not found. Use --cxx g++ or --zig /path/to/zig')
+# Preserve the driver's basename (clang++ may be a symlink to clang).
+compiler_path=os.path.abspath(found)
 py=[sys.executable,'-I','-B','-u']
 def cmd(p,x,expected=0):
     r=subprocess.run(x,cwd=p,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
@@ -15,9 +22,14 @@ def cmd(p,x,expected=0):
         raise ArithmeticError((x[1:],r.returncode))
     return r.stdout
 def compile_one(folder,name):
-    cmd(folder,[zig,'cc','-x','c++','-std=c++17','-O3','-ffp-contract=off','-fno-fast-math',
-                '-fno-rtti','-fno-exceptions','-fno-threadsafe-statics','-c',name+'.cpp','-o',name+'.o'])
-    cmd(folder,[zig,'cc',name+'.o','-o',name+('.exe' if os.name=='nt' else '')])
+    flags=['-std=c++17','-O3','-ffp-contract=off','-fno-fast-math',
+           '-fno-rtti','-fno-exceptions','-fno-threadsafe-statics']
+    binary=name+('.exe' if os.name=='nt' else '')
+    if cfg.cxx:
+        cmd(folder,[compiler_path,*flags,name+'.cpp','-o',binary])
+    else:
+        cmd(folder,[compiler_path,'cc','-x','c++',*flags,'-c',name+'.cpp','-o',name+'.o'])
+        cmd(folder,[compiler_path,'cc',name+'.o','-o',binary])
 with tempfile.TemporaryDirectory(prefix='h3d-test-') as work:
     q=Path(work)
     for tree in ['submission','spline','tight']:

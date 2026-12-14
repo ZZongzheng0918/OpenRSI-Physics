@@ -23,7 +23,7 @@ Use CPython 3.12 and a strict binary64 C++17 compiler. The tested system is Wind
 python -I -B verify_all.py --zig zig --jobs 6 --opt 2
 ```
 
-The program creates a temporary directory, regenerates both polynomial tables from each pair of frozen witnesses, compiles the two C++ programs, and checks all blocks. No stored binary, optimization result other than the witnesses, or precomputed verdict is trusted. Require a zero exit status, all four `PASS` messages and `REPLAY COMPLETE both`. The printed relative widths are exact fractions. [Recorded runs](records/build) include every block. Use `--records NEW_DIRECTORY` to retain a fresh set. For less memory use `--jobs 1`. Options `--side lower` and `--side upper` run the arguments separately. The default compilation uses `--opt 3`. A compatible GCC or Clang driver may also be specified with `--cxx g++` without `--zig`, subject to the same arithmetic assumptions. Only the Zig driver was tested here.
+The program creates a temporary directory, regenerates both polynomial tables from each pair of frozen witnesses, compiles the two C++ programs, and checks all blocks. No stored binary, optimization result other than the witnesses, or precomputed verdict is trusted. Require a zero exit status, all four `PASS` messages and `REPLAY COMPLETE both`. The printed relative widths are exact fractions. [Recorded runs](records/build) include every block. Use `--records NEW_DIRECTORY` to retain a fresh set. For less memory use `--jobs 1`. Options `--side lower` and `--side upper` run the arguments separately. The default compilation uses `--opt 3`. A compatible GCC or Clang driver may also be specified with `--cxx g++` without `--zig`, subject to the same arithmetic assumptions. The complete recorded bound replay used Zig.
 
 The only claimed upper bounds are those checked against `spline/b020.json` and `spline/b022.json`. A positive integral sum in [cert.py](spline/cert.py) proves the sign in Section 2. A negative sum is inconclusive. [batch.py](tight/batch.py) fails on an unresolved lower box. The coarse grid and the finite optimization never decide either sign.
 
@@ -40,6 +40,8 @@ python -I -B reference/check.py submission/mu022.json
 python -I -B diagnostics.py --zig zig
 python -I -B study/check_mix.py
 ```
+
+For GCC, replace the last command above with `python -I -B diagnostics.py --cxx g++`. An alternative driver such as `--cxx clang++` may be used with the same floating-point requirements. Default invocation still uses Zig. The [Linux GCC 11.4.0 diagnostics](records/diagnostics-linux.log) and [Windows Zig diagnostics](records/diagnostics.log) both pass. These are diagnostic checks of the formulas and failure controls. The registered witnesses and the programs used to certify the continuum bounds are unchanged.
 
 An optional symbolic check, `python -I -B study/check_algebra.py`, needs SymPy. The recorded diagnostics check 40,960 signed deviatoric components, 5,038 test boxes and 9,783 atom evaluations, rejection of a changed lower input, and two intentionally impossible upper bounds. Independent samples are a way to detect mistakes. They do not replace the proof.
 

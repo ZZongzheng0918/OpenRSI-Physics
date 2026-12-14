@@ -51,3 +51,7 @@ python -I -B diagnostics.py --zig zig --reference reference
 [Replay](records/replay.log) · [Diagnostics](records/diagnostics.log) · [Symbolic checks](study/algebra.log) · [Reported scores](check_output.txt)
 
 The lower cover has 17,723,187 leaves in total. The upper integrator has 9,613,477 leaves in total. The comparison to the original checker is diagnostic. The independent spline probe checks a distinct evaluation of the weak test derivatives. A changed primal input and the impossible upper claims 4.25 and 4.10 were rejected. Passing these checks is not an independent peer review.
+
+## 14 December 2026 · Portable diagnostics
+
+Added a C++17 driver option to diagnostics.py and repeated the positive and negative controls with Windows Zig 0.13.0 and Linux GCC 11.4.0. The second run used Python 3.10.12, NumPy 1.21.5 and SciPy 1.8.0. Both rejected a changed input and two impossible upper endpoints. The last few digits of the diagnostic residuals vary across compilers. [Linux log](records/diagnostics-linux.log). No change was made to the interval bounds, primal or dual witnesses or the full replay program.
