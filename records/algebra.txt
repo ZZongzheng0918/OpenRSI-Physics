@@ -1,0 +1,6 @@
+Exact operator and inverse checks: 10 spatial and 28 joint rows
+Exact moving-frame flux and source checks: 49 rows
+Ball inverse through z^34, worst selected-mode error 2.442e-15
+Exact matching and differing next flux: K=2..12, finite differences n=2..10
+Warm traveling fields: maximum sampled residual 2.220e-16
+PASS

@@ -1,0 +1,537 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,graphicx,lmodern,microtype,xcolor,fancyhdr}
+\usepackage[hmargin=23mm,top=24mm,bottom=24mm,headheight=14pt,headsep=7mm]{geometry}
+\definecolor{ink}{HTML}{13344D}
+\definecolor{teal}{HTML}{006F6C}
+\definecolor{grayblue}{HTML}{496174}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Quadrupole closure for translated plasma cells (PC-4750)},pdfauthor={Zongzheng Zhang}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink} PLASMA PHYSICS\quad / \quad PC-4750}
+\fancyhead[R]{\small\sffamily\color{teal} FINITE-CELL AVERAGING}
+\fancyfoot[L]{\footnotesize\sffamily\color{grayblue} Z. Zhang\quad / \quad Research manuscript\quad / \quad 27 December 2026}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\R}{\mathcal R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\A}{\mathcal A}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\SC}[1]{\section{\color{ink}#1}}
+\newcommand{\hd}[1]{\par\medskip\noindent{\color{teal}\bfseries #1}\enspace}
+\setlength{\parskip}{3pt}
+\allowdisplaybreaks
+\raggedbottom
+\begin{document}
+{\sffamily\color{teal}\bfseries PHYSICS COMMONS \quad / \quad CONSTRUCTION \quad / \quad EXPERT REVIEW}\par
+\vspace{4mm}
+{\noindent\color{ink}\sffamily\bfseries\LARGE Quadrupole closure for translated plasma cells\par}
+\vspace{1mm}
+{\noindent\large\color{grayblue} A conservative construction for relativistic kinetics and hydrodynamics\par}
+\vspace{4mm}
+\noindent\textbf{Zongzheng Zhang}\quad Tsinghua University\par
+\noindent{\small AI-assisted solution for \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-4750}{PC-4750}. No external validation is claimed.}
+
+\SC{Answer and scope}
+\textbf{Yes, with a velocity closure on the fluid side.} A translated cell remembers where inside the cell a charge sits. Its first moment enters the field sampled by that charge with a plus sign. It enters the reconstructed physical source with a minus sign. Combining the two translations gives an exact identity for the system truncated at degree two,
+\begin{equation}
+                 \boxed{\quad \R\T_b M=b\,\R M. \quad}                 \label{key}
+\end{equation}
+Here $\T_b$ multiplies the moments by the Taylor polynomial of a coefficient $b$, dropping terms of total displacement degree above two. The triangular differential operator $\R$ reconstructs the sources. Identity \eqref{key} closes the flux calculation and preserves Gauss' law. It gives explicit solutions that track the corresponding microscopic cell averages to third-order error on a common time interval.
+
+\hd{Which fields evolve?} Counts below are scalar components per species or per labeled stream. The electric and magnetic fields are shared. A kinetic field depends on $(x,p,t)$, a fluid field on $(x,t)$. Cell centers vary continuously.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{.32\linewidth}rp{.51\linewidth}@{}}
+\hline
+Description & Count & Assumption or operation\\
+\hline
+Resolved momentum & 10 & Arbitrary velocity distribution, spatial moments only.\\
+Fixed momentum ball & 40 & Zeroth and first momentum offsets, finite-range inversion.\\
+Small joint cell & 28 & Local expansion in both offsets, both widths small.\\
+Fluid, per stream & 13 & Ten density moments and one momentum graph.\\
+Fluid, averages alone & 40 & Density and momentum moments, positive reconstructed density.\\
+Warm fluid, per packet & 31 & Spatial and momentum moments about a moving graph.\\
+Electromagnetic bag & 20 & Finite longitudinal width, planar wave geometry.\\
+Point-particle fluid & 40 & Distinct worldlines with fixed separation.\\
+\hline
+\end{tabular}
+\end{center}
+These are alternative sufficient sets. The fixed-ball constructions pay for generality with spatial or momentum resolution. A local finite linear moment theory for arbitrary hot data would encounter the obstruction in Section~\ref{nogosec}. The self-consistent-field assumptions below are essential.
+
+\hd{Reading guide.} Sections~\ref{algebra}--\ref{fluid} contain the main construction. For bare retarded particles see Sections~\ref{bare}--\ref{rawpoint}. For evolving pressure independent of cell width see Sections~\ref{bag}--\ref{bagraw}. The last two sections test the limits of closure and give the source conventions.
+
+\newpage
+\SC{What the microscopic average satisfies}
+Use rationalized units $c=\epsilon_0=\mu_0=1$. Write $p$ for mechanical momentum. For a species of mass $m>0$ and signed charge $q$, suppress its index and put
+\begin{equation}
+ H(p)=\sqrt{m^2+|p|^2},\qquad v=p/H,\qquad
+ F(t,y,p)=q\big(E(t,y)+v(p)\times B(t,y)\big).                \label{force}
+\end{equation}
+If a form factor is used, $E,B$ in the force denote the sampled fields. Let $f=\sum_i w_i\delta_{X_i(t)}\delta_{P_i(t)}$ with constant positive weights. The equations $\dot X_i=v(P_i)$, $\dot P_i=F_i$ give the weak transport equation by differentiating a test along each trajectory. The same identities apply to a continuum measure transported by the common force. In the continuum, all assertions concern intervals on which the stated solutions and bounds exist.
+
+\hd{Cell geometry.} Let $K_h$ be a probability measure on $|\xi|\le h$, independent of center and time. Box averages are allowed. Set $\xi=y-x$, particle minus center. For $\alpha\in\mathbb N_0^3$, $|\alpha|\le2$, define
+\begin{align}
+ m_\alpha=(\A f)_\alpha&=\int \xi^\alpha f(t,x+\xi,dp)K_h(d\xi),&
+ M_\alpha[g]&=\int g(p)m_\alpha(x,dp),                         \label{avg}\\
+ \langle m_\alpha,\phi\rangle
+ &=\int f(t,dy,dp)\int \xi^\alpha\phi(y-\xi,p)K_h(d\xi).       \label{dual}
+\end{align}
+These are raw moments with no traceless projection. Repeated Cartesian indices in tensor expressions are summed. A mixed component $m_{ab}$ occurs once per unordered pair in the state. Equation \eqref{dual} defines the average even for a hard window. It avoids differentiating the moving list of particles inside a cell.
+
+\hd{Exact balance.} In common fields the kinetic and fluid identities are
+\begin{align}
+ \partial_t m_\alpha+\diver_x(v m_\alpha)
+          +\diver_p(\A(F f))_\alpha&=0,                        \label{rawk}\\
+ \partial_t M_\alpha[g]+\diver_x M_\alpha[vg]
+          &=\int \big(\A((F\cdot\nabla_p g) f)\big)_\alpha.   \label{rawh}
+\end{align}
+The final integral is over momentum. For particle-specific forces replace $F f$ by the force-weighted empirical measure. Test \eqref{dual} along trajectories keeping $\xi$ fixed. The only test derivatives besides $\partial_t$ are $v\cdot\nabla_x$ and $F_i\cdot\nabla_p$. No lowering term proportional to $m_{\alpha-e_a}$ survives. Differentiating a weight at fixed center alone would omit a compensating spatial flux.
+
+For $g=v$ the right side uses $D_pv=(I-vv^T)/H$. Discarding this derivative loses the relativistic acceleration. We impose the usual decay, compact support or periodic conditions needed for the integrations by parts below.
+
+\newpage
+\SC{Field assumptions, retardation and two kinds of source}\label{sc}
+Before filtering, the physical sources and Maxwell equations read
+\begin{align}
+ (\rho,j)&=\sum_s q_s\int(1,v_s)f_s,\qquad
+ \partial_t E=\nabla\times B-j,\quad \partial_t B=-\nabla\times E, \nonumber\\
+ &\hspace{25mm}\nabla\cdot E=\rho,\qquad \nabla\cdot B=0.              \label{max}
+\end{align}
+Use compatible initial fields including past radiation, or the retarded solution with the specified history. In Lorenz gauge its potentials are $G_{\rm ret}*(\rho,j)$ up to compatible homogeneous data, where $G_{\rm ret}(t,r)=\delta(t-|r|)/(4\pi |r|)$, $E=-\nabla\Phi-\partial_t A$, $B=\nabla\times A$. This convolution includes time.
+
+\hd{Self-consistent-field hypothesis.} Compute the force-weighted one-body measure using the common field \eqref{force} of these sources. Equivalently, in the two-time retarded interaction, use the product of the receiving measure at time $t$ and the emitting measure at $t'$ under the force kernel. This applies also with weights $\xi^\alpha g(p)$ and $(\xi')^\beta g'(p')$. It retains the dependence within each cell between displacement and velocity. Any discarded distinct-pair connected contribution, self subtraction, radiation reaction or unresolved near-cell force must vanish in the model or be separately bounded at the required order. For consistency an $O(h^3)$ defect tested against the smooth functions in \eqref{rawk}--\eqref{rawh} suffices. The solution comparisons below use exact common-field dynamics.
+
+In a deterministic sum the product includes a diagonal. Dropping this diagonal for a singular point charge cannot be justified by Taylor expansion. Assume bounded spatial derivatives through order three of the applied field on the tested region during comparison. One concrete realization uses a fixed smooth even compact charge profile $\chi$ of integral one. Deposit $\chi*(\rho,j)$ in Maxwell and sample $\chi*(E,B)$ in \eqref{force}, with spatial convolution. This deterministic model includes the regularized self term. If the regularized unit self force is uniformly bounded, removing it costs at most $C\sum_i w_i^2$ in integrated force. This is $O(h^3)$ for bounded total mass and $\max_i w_i=O(h^3)$. No zero-profile limit is used.
+
+For example, if $K(t-t',y-y')$ denotes a component of a regularized retarded kernel and $G,G'$ the receiving and emitting weights, the factorization replaces the pair integral by
+\[
+ \iint G(y,p)\,K(t-t',y-y')\,G'(y',p')\,
+                  f_t(dy,dp)\, f_{t'}(dy',dp').
+\]
+The time integral and species sums remain. Factoring a joint moment such as $\langle v_i\xi_a\rangle$ into $\langle v_i\rangle\langle\xi_a\rangle$ would be a separate and generally inaccurate assumption.
+
+\hd{Filtered versus physical fields.} The center average of Maxwell's equations has sources $\sum q_s\int(1,v_s)m_{s,0}$. The physical field at a cell center instead uses reconstructed sources derived next. Apply any profile to both conventions. Both conserve charge when used consistently. Filtering the reconstructed fields and sources recovers the center convention through the retained order for matched solutions. Feeding the filtered charge into an unfiltered physical force generally makes a second-order error even for a symmetric window.
+
+\newpage
+\SC{A finite algebra for the retained moments}\label{algebra}
+For an array $M$ and a smooth coefficient $b$ (possibly depending on $t,p$), define
+\begin{align}
+ (\T_b M)_\alpha&=\sum_{|\beta|\le2-|\alpha|}
+            \frac{\partial_x^\beta b}{\beta!}M_{\alpha+\beta},&
+ (\R M)_\alpha&=\sum_{|\beta|\le2-|\alpha|}
+            \frac{(-\partial_x)^\beta}{\beta!}M_{\alpha+\beta}.          \label{def}
+\end{align}
+Products act componentwise with the indicated tensor contraction. Write $\R_0 M=(\R M)_0$. Explicitly,
+\begin{align}
+ (\T_b M)_0&=bM_0+\partial_a b\,M_a+\tfrac12\partial_{ab} b\,M_{ab},\nonumber\\
+ (\T_b M)_a&=bM_a+\partial_c b\,M_{ac},\qquad
+ (\T_b M)_{ab}=bM_{ab},                                             \label{row}\\
+ \R_0 M&=M_0-\partial_a M_a+\tfrac12\partial_{ab} M_{ab}.             \label{source}
+\end{align}
+
+\begin{lem}[Translation identities]\label{alg}
+The inverse of $\R$ is obtained by reversing the sign in \eqref{def}. For all such arrays, $\R\T_b=b\R$, $\T_b\T_d=\T_{bd}$, and $\R$ commutes with every coordinate derivative. For a raw array $\A f$,
+\begin{equation}
+ \left|\left\langle(\R\A f)_\alpha-c_\alpha f,\phi\right\rangle\right|
+ \le \frac{h^3}{r!}\|f\|_{\rm TV}\|D_x^r\phi\|_\infty,\qquad
+ c_\alpha=\int \xi^\alpha K_h(d\xi),\quad r=3-|\alpha|.                 \label{rawbound}
+\end{equation}
+The derivative norm bounds every unit directional derivative of order $r$.
+\end{lem}
+\begin{proof}
+With $(L_aM)_\alpha=M_{\alpha+e_a}$ and missing entries zero, each product of three shifts vanishes. Thus $\R=\exp(-L\cdot\partial_x)$ is a finite polynomial. In $\R\T_b$, the coefficient multiplying $(\partial^\lambda b)\partial^\mu M_{\alpha+\lambda+\mu}$ is
+\[
+ \frac{(-1)^{|\mu|}}{\mu!}\sum_{\nu\le\lambda}
+      \frac{(-1)^{|\nu|}}{\nu!(\lambda-\nu)!}
+ =\frac{(-1)^{|\mu|}}{\mu!}\mathbf 1_{\lambda=0}.
+\]
+This proves the algebraic assertions, also by duality for distributions. For \eqref{rawbound}, test \eqref{def} using \eqref{dual}. The reconstructed test is the Taylor polynomial of $\phi(y,p)$ about $y-\xi$, multiplied by $\xi^\alpha$. Its remainder is bounded by $|\xi|^{|\alpha|+r}\|D_x^r\phi\|_\infty/r!$. Integrate against total variation.
+\end{proof}
+
+For the receiving flux, Taylor expansion of $b(x+\xi,p)$ gives
+\begin{equation}
+ \|(\A(bf)-\T_b\A f)_\alpha\|_{\rm TV}
+       \le h^3\|f\|_{\rm TV}\|D_x^r b\|_\infty/r! .                  \label{fluxbound}
+\end{equation}
+Taking a divergence costs a derivative of the test, without changing the power of $h$.
+
+\newpage
+\SC{The kinetic closure and an exact lift}\label{kin}
+\begin{thm}[Resolved momentum]\label{lift}
+Use ten unknowns $m_\alpha$ per species with the closed evolution and physical Maxwell data
+\begin{align}
+ \partial_t m+\diver_x(v m)+\diver_p\T_F m&=0,\nonumber\\
+ (\rho_h,j_h)&=\sum_s q_s\int (1,v_s)\R_0 m_s .                  \label{k}
+\end{align}
+Apply any fixed profile as in Section~\ref{sc}. Charge continuity holds exactly. Each common-field microscopic solution has a matched solution of \eqref{k} with identical physical fields and $O(h^3)$ weak error in all the retained moments and fluxes.
+\end{thm}
+\begin{proof}
+Apply $\R$. Every $S_\alpha=(\R m)_\alpha$ satisfies
+\begin{equation}
+ \partial_t S_\alpha+\diver_x(v S_\alpha)+\diver_p(F S_\alpha)=0. \label{passive}
+\end{equation}
+Only $S_0$ sources Maxwell. Integration over $p$ gives continuity. Conversely, define the lift
+\begin{equation}
+ \LL_\alpha(f)=\big[\R^{-1}(c_\gamma f)_\gamma\big]_\alpha
+    =\sum_{|\beta|\le2-|\alpha|}c_{\alpha+\beta}
+       \frac{\partial_x^\beta f}{\beta!}.                        \label{liftdef}
+\end{equation}
+Since $c_0=1$, $S_\alpha=c_\alpha f$ solves \eqref{passive} with the original sources. Thus $m=\LL(f)$ solves \eqref{k} exactly. Taylor expansion of $\phi(y-\xi,p)$ about $y$ in \eqref{dual} gives
+\begin{equation}
+ |\langle(\A f-\LL(f))_\alpha,\phi\rangle|
+ \le h^3\|f\|_{\rm TV}\|D_x^{3-|\alpha|}\phi\|_\infty/(3-|\alpha|)! .  \label{liftest}
+\end{equation}
+Apply the same estimate to $b f$ and use $\LL(b f)=\T_b\LL(f)$ for fluxes. This proves the assertion uniformly for bounded mass and bounded applied fields.
+\end{proof}
+
+For smooth densities, Taylor expansion of $f$ itself gives the corresponding pointwise estimates when its derivatives are bounded. The lift is an order-two representation. It can be signed or distributional. There is no assumption that raw data equal their lift. Section~\ref{rawsec} treats exact raw initialization.
+
+\hd{What becomes of velocity moments?} For a weight $g(p)$, the kinetic balance of $g m$ has fluxes $vg m$ and $g\T_F m$, with right side $(\nabla_p g)\cdot\T_F m$. In particular the raw mixed velocity moments and the velocity offset relative to a momentum center are computable. Factorizing a finite momentum bin into its mass times the center velocity is unnecessary.
+
+\newpage
+\SC{Finite momentum windows}\label{ball}
+\hd{An arbitrary fixed radius.} Take the momentum part of the cell to be a ball of radius $b>0$. Write $U=H_b g=\mathbb E[g(p+\eta)]$, $D=D_b g=\mathbb E[\eta g(p+\eta)]$ with uniform volume measure. Let $S_b$ denote the uniform spherical mean at radius $b$ and $C_b=\partial_b(bS_b)$ acting on its argument held fixed. The latter uses values and normal derivatives on that one sphere.
+\begin{lem}[Two ball moments suffice]\label{inverse}
+For $U,D$ as above define
+\begin{equation}
+ A=U+\tfrac13\diver_p D,\quad B=A+\tfrac{b^2}{3}\Delta_p U,\quad
+ I_b(U,D)=C_b B-b^2\Delta_p S_b A .                            \label{inv}
+\end{equation}
+Then $I_b(H_b g,D_b g)=g$, also for tempered distributions.
+\end{lem}
+\begin{proof}
+On the mode $e^{ik\cdot p}$, $z=b|k|$, radial integration gives $H_b$ multiplier $w(z)=3(\sin z-z\cos z)/z^3$, and $\diver D_b$ has multiplier $z w'(z)$. Thus $A$ has multiplier $w+zw'/3=\sin z/z$, that of $S_b$. For $B$ it is $\sin z/z-z^2w/3=\cos z$, that of $C_b$. The result is $\cos^2 z+\sin^2 z=1$, extended at zero by continuity. All kernels have compact support, so the distribution identity follows.
+\end{proof}
+Put $P_b=(H_b,D_b)$ and evolve $W_\alpha=P_b m_\alpha$, four components per spatial index. Set $m_\alpha=I_b W_\alpha$ in
+\begin{equation}
+ \partial_t W+\diver_x P_b(v m)+\diver_p P_b(\T_F m)=0 .       \label{fixed}
+\end{equation}
+Use \eqref{k} for the sources. The momentum integral of $H_b$ preserves mass, so the same sources follow by integrating $H_b m$ and $H_b(v m)$ with $\R_0$. Derivatives commute with these filters. Applying $I_b$ gives \eqref{k} and $\partial_t(W-P_b I_bW)=0$. Thus exact range data stay in range. Theorem~\ref{lift} survives the bounded translations even for fixed $b$. This inversion uses overlapping continuous centers, costs derivatives, and makes no assertion for sampled or noisy data.
+
+\hd{A box of arbitrary widths.} An interval of half-width $b$ has $H_b$ multiplier $\sin z/z$ and $C_b$ given by endpoint averaging. In one dimension $U+\partial_p D$ has multiplier $\cos z$, so $C_b(U+\partial_p D)-b^2\partial_p^2 H_b U$ recovers $g$. Tensoring the three interval inverses uses the eight offset weights $\prod_{i\in I}\eta_i$, $I\subseteq\{1,2,3\}$, for each spatial index. This alternative makes no small-momentum assumption.
+
+\hd{A local alternative.} For offsets $(\xi,\eta)$ of sizes $h,b$ tending to zero together, keep the $28$ moments of total degree at most two in six coordinates. Replace $x$ by $(x,p)$ in \eqref{def} and evolve $\partial_t M+\diver_{x,p}\T_{(v,F)}M=0$. The proof of Theorem~\ref{lift} now gives $O((h+b)^3)$. In the current $\int v\R_0^{x,p} M$, integration by parts moves $(-\partial_p)^\beta$ onto $v$ as $+\partial_p^\beta v$. This retains exactly the velocity corrections of the joint Taylor expansion.
+
+\newpage
+\SC{A local hydrodynamic closure}\label{fluid}
+Assume a fixed finite set of labeled streams $f_\ell=n_\ell(t,y)\delta(p-U_\ell(t,y))$ with smooth momentum graphs on the interval, up to the first caustic within a label. Labels may overlap in space and their separation in momentum need not be small. All labels use the same Maxwell field. Suppress $\ell$, write $u=v(U)$, $a=F(t,x,U)$, and let $N$ approximate $\A n$.
+
+\begin{thm}[Fluid closure]\label{cold}
+The following thirteen-component system per label closes \eqref{rawh} to second order, conserves charge exactly, and admits matched solutions as in Theorem~\ref{lift}:
+\begin{align}
+ (\partial_t+u\cdot\nabla)U&=a,\qquad
+ \partial_t N+\diver_x\T_u N=0, \nonumber\\
+ (\rho_h,j_h)&=\sum_\ell q_\ell\big(\R_0 N_\ell,\R_0\T_{u_\ell}N_\ell\big).
+                                                                    \label{fluidmodel}
+\end{align}
+For $g$ smooth with bounded derivatives through order four on the attained compact momentum range, the observable, flux and force in \eqref{rawh} is supplied respectively by
+\begin{equation}
+ \T_{g(U)}N,\qquad \T_{u g(U)}N,\qquad
+ \T_{(\nabla_p g)(U)\cdot a}N .                                   \label{fluidflux}
+\end{equation}
+\end{thm}
+\begin{proof}
+$S_\alpha=(\R N)_\alpha$ solves $\partial_t S_\alpha+\diver(u S_\alpha)=0$. The graph equation gives the product balance for $g(U) S_\alpha$ with source $[(\nabla_p g)(U)\cdot a]S_\alpha$. Apply $\R^{-1}$ and Lemma~\ref{alg} to obtain exactly the balance of \eqref{fluidflux}. For a transported graph the microscopic weights are the same functions of the actual position. Equation \eqref{fluxbound} proves consistency on raw data. Taking $N=\LL(n)$ gives \eqref{liftest} for every displayed field, by applying it to the corresponding weighted density.
+\end{proof}
+
+In particular the current of a label before reconstruction is $uN_0+(\partial_bu)N_b+\tfrac12(\partial_{bc}u)N_{bc}$. Its first and second moments are given by \eqref{row}. The second velocity flux uses $\T_{u_i u_j}N$ and the inverse Lorentz factor uses $\T_{m/H(U)}N$. Cell shear and interstream dispersion survive. Replacing every velocity by the velocity at the center misses the gradient terms.
+
+\hd{Averages alone.} On the region $\R_0 N>0$, evolve ten number and thirty momentum components $L_i$ with $\partial_t L_i+\diver\T_u L_i=\T_{a_i}N$ and set $U_i=\R_0 L_i/\R_0 N$. Applying $\R_0$ gives the graph equation by division. The constraints $L_i=\T_{U_i}N$ propagate by the product balance and uniqueness of transported differences. These constraints hold on matched data. For raw averages they need hold only to the stated order. If $n\ge n_*>0$ and $n,nU$ have uniformly bounded derivatives through order five, expansion of \eqref{source} on the raw averages gives $n,nU$ to $O(h^3)$ in $C^2$, respectively. Apply the translation remainder to the derivatives through order two, then divide. Thus the recovered graph is accurate enough for \eqref{row}. In vacuum use the graph formulation with a smooth extension.
+
+\newpage
+\SC{A warm closure with dynamic pressure}\label{warm}
+There is also a local fluid closure retaining a general narrow momentum profile. Work in fixed dimensionless units. For each packet take a reference graph $U$ as in \eqref{fluidmodel} and $\pi=p-U(t,y)$. Require bounded mass and $\int |\pi|^3 f_0\le C h^3$ initially. Along a trajectory,
+\begin{align}
+ \dot y &= b(y,\pi)=v(U(y)+\pi),\nonumber\\
+ \dot\pi &= d(y,\pi)= F(y,U+\pi)-F(y,U)
+                       -[(b-u)\cdot\nabla]U.                        \label{drift}
+\end{align}
+Time arguments are suppressed. Since $d(y,0)=0$ and $|d|\le C|\pi|$ for bounded field and graph gradient, the third absolute moment stays $O_T(h^3)$. No symmetry assumption on the momentum profile is needed.
+
+\begin{prop}[Twenty-eight mixed moments plus the graph]\label{packet}
+Let $N_{\alpha\beta}$ represent the average weighted by $\xi^\alpha\pi^\beta$ with $|\alpha|+|\beta|\le2$. For a coefficient $c$ set
+\begin{equation}
+ [c]_{\alpha\beta}=
+ \sum_{|\lambda|+|\mu|\le2-|\alpha|-|\beta|}
+ \frac{\partial_y^\lambda\partial_\pi^\mu c(x,0)}{\lambda!\mu!}
+ N_{\alpha+\lambda,\beta+\mu}.                                  \label{mixed}
+\end{equation}
+With $\R^x$ acting at each $\beta$ to degree $2-|\beta|$, evolve only the graph equation for $U$ from \eqref{fluidmodel}, together with
+\begin{align}
+ \partial_t N_{\alpha\beta}+\diver_x[b]_{\alpha\beta}
+ &=\sum_{i:\beta_i>0}\beta_i[d_i]_{\alpha,\beta-e_i},\nonumber\\
+ (\rho_h,j_h)&=\sum_\ell q_\ell
+  \left((\R^x N)_{00},\ (\R^x[b])_{00}\right)_\ell .              \label{warmmodel}
+\end{align}
+Here $\R^x[b]$ acts on the array in \eqref{mixed}. For smooth fields and graphs with bounded derivatives as needed, the raw residual is $O_T(h^3)$ in weak tests and charge continuity is exact.
+\end{prop}
+\begin{proof}
+Differentiating $\pi^\beta$ produces the right side before truncation. Taylor expansion in $(\xi,\pi)$ makes each error at most $C(|\xi|+|\pi|)^3$ after weighting. Integrate and use \eqref{drift}. Set $\beta=0$ and apply $\R^x$ to get continuity. Lemma~\ref{alg} at each remaining spatial degree cancels all spatial derivatives of $b$ in the current, giving
+\[
+ (\R^x[b])_{00}=\sum_{|\mu|\le2}\frac{\partial_p^\mu v(U)}{\mu!}
+                         (\R^x N)_{0\mu}.
+\]
+Equation \eqref{rawbound} with spatial remainder $h^{3-|\mu|}$ times $\int|\pi|^{|\mu|} f=O_T(h^{|\mu|})$ and Taylor's formula in $\pi$ give physical source accuracy.
+\end{proof}
+
+\newpage
+\SC{From consistency to solutions with raw initial data}\label{rawsec}
+Here is one setting in which feedback does not amplify a third-order residual into a lower-order error. Fix the smooth profile $\chi$ of Section~\ref{sc}. Use finite mass, compact initial particle support and compatible $L^2$ Maxwell data on $\RR^3$, uniformly bounded on a finite comparison interval $[0,T]$. Use smooth reference solutions or transported measures. Write $\|\cdot\|_{-r}$ for duality against tests with all derivatives through order $r$ bounded by one.
+
+\begin{thm}[Regularized comparison]\label{stability}
+Initialize \eqref{k} with the actual averages $\A f_0$ and compatible fields within $O(h^3)$ in $L^2$ of the reference. Then for small $h$,
+\begin{equation}
+ \sup_{t\le T}\left(\| (E_h-E,B_h-B)\|_2+
+        \sum_{s,\alpha}\|(\R m_s)_\alpha-c_\alpha f_s\|_{-(3-|\alpha|)}
+                     \right)\le C_T h^3.                           \label{stab}
+\end{equation}
+Inverting $\R$ gives the same order of weak error against the true raw moments. The constants can depend on the fixed profile.
+\end{thm}
+\begin{proof}
+On an $L^2$ ball of candidate fields, convolution with $\chi$ bounds every applied field derivative by the field norm times the $L^2$ norm of a derivative of $\chi$. Consequently the characteristic flows $\Phi_h,\Phi$ have uniformly bounded derivatives through order three. Their difference through order three is bounded by $C_T\int_0^t e(s)\dd s$ for field distance $e$, by subtracting the variational equations successively and using one more coefficient derivative. For $r=3-|\alpha|$, pair the difference in \eqref{stab} with a test $\phi$. It equals
+\[
+ \langle S_\alpha(0)-c_\alpha f_0,\phi\circ\Phi_h\rangle+
+ c_\alpha\langle f_0,\phi\circ\Phi_h-\phi\circ\Phi\rangle .
+\]
+By \eqref{rawbound} its absolute value is at most $C_T(h^3+\int_0^t e)$ for unit tests. Testing $\chi*j$ against a unit $L^2$ function uses $v(p)$ times its reflected convolution, a bounded $C^3$ test. Hence the $L^2$ Maxwell source error has the same bound. The free Maxwell group is isometric. Duhamel's formula and Gronwall give \eqref{stab} and keep the flow in the chosen ball around the reference.
+
+For existence, test the Maxwell source against $\|\psi\|_2\le1$. The tests on $S_0(0)$ are $v_i(p)(\check\chi*\psi)(x)$ composed with the candidate flow. Before composition they have uniform $C^4$ bounds, including the extra derivative needed to compare compositions in $C^3$. The initial distributions are sums of derivatives of finite measures through order $2-|\alpha|$, uniformly bounded in the stated dual norms. The source difference is bounded by $C_T\int_0^t e$ for two candidate fields with the same data. Duhamel then gives a contraction on short intervals. Restart using the propagated bounds. In $\R^{-1}$ every derivative uses a higher index with a correspondingly lower required test order. Apply \eqref{liftest} to finish.
+\end{proof}
+Compatible data can be prepared by adding to the reference electric field the divergence primitive of $\chi*(\rho_h-\rho)$ from the Taylor remainder in \eqref{rawbound}. The remainder is a sum of third derivatives of measures of variation $O(h^3)$, so two derivatives on $\chi$ suffice for an $L^2$ correction.
+
+\newpage
+\SC{Why the warm equations propagate the retained information}
+The mixed system has a useful second interpretation. Set $S_{\alpha\beta}=(\R^x N)_{\alpha\beta}$. For fixed $\alpha$ form the distribution
+\begin{equation}
+ J_\alpha(t,y,p)=\sum_{|\beta|\le2-|\alpha|}
+       \frac{(-\partial_p)^\beta}{\beta!}
+          \big[S_{\alpha\beta}(t,y)\delta(p-U(t,y))\big].           \label{packetjet}
+\end{equation}
+Then $\int (p-U)^\beta J_\alpha\,dp=S_{\alpha\beta}$ within the retained degree. The transformed equations are ordinary Vlasov transport for $J_\alpha$, with only $J_0$ driving Maxwell.
+
+\begin{proof}
+Apply $\R^x$ to \eqref{mixed} by grouping terms according to $\mu$ and using Lemma~\ref{alg} at the remaining degree. The flux becomes the sum of $\partial_\pi^\mu b(y,0)S_{\alpha,\beta+\mu}/\mu!$. The source uses the same formula with $d_i$ and $\beta-e_i$. The extra candidate term $\mu=0$ vanishes identically since $d_i(y,0)=0$. For clarity, when applying $\R^x$ to this source the outer cutoff is $2-|\alpha|-|\beta|$. It suffices for every $|\mu|\ge1$. Thus no inadmissible moment is used.
+
+In moving coordinates the transport test operator is $\partial_t+b\cdot\nabla_y+d\cdot\nabla_\pi$. It preserves tests vanishing to order $3-|\alpha|$ at $\pi=0$, because $d$ vanishes there. It therefore suffices to test against the retained monomials in $\pi$ times arbitrary functions of $(t,y)$. The resulting equations are precisely those just obtained. Conversely a transported distribution initially of form \eqref{packetjet} stays of that form while the transported graph remains a smooth graph, by the same test property along the flow.
+\end{proof}
+
+\hd{A solution comparison for packets.} Use $\R^x N(0)$ from the actual mixed moments. For $\|\phi\|_{C^{3-|\alpha|}}\le1$,
+\[
+ |\langle J_\alpha(0)-c_\alpha f_0,\phi\rangle|\le C h^3 .
+\]
+Indeed use the spatial remainder of order $3-|\alpha|-|\beta|$ of Lemma~\ref{alg} to each $\pi^\beta f_0$ tested on $\partial_p^\beta\phi(y,U_0(y))/\beta!$. Its bound is $Ch^{3-|\beta|}\int|\pi|^{|\beta|}f_0$. The remaining momentum Taylor error costs $Ch^{|\alpha|}\int|\pi|^{3-|\alpha|} f_0$. Both are third order. The proof of Theorem~\ref{stability} applies directly to $J_\alpha$. With trajectories in a common compact set on $[0,T]$ and before loss of a uniformly smooth graph, the flow comparison gives graph error $O_T(h^3)$ in the required derivatives by smooth inversion of the projected characteristics. In the initial $J_\alpha$, a derivative of order $|\beta|$ in momentum accompanies at most $2-|\alpha|-|\beta|$ spatial derivatives of measures, so the same uniform dual bounds apply. Testing with $\pi^\beta\phi(y)$ with a compact cutoff, then inverting $\R^x$, gives $O_T(h^3)$ weak error in the mixed moments. Here the graphs and inverse projected characteristic maps are smooth with uniformly bounded derivatives throughout the interval.
+
+\newpage
+\SC{A finite spatial closure for discrete particles}\label{discrete}
+There is a distinct answer if continuously overlapping ball data may be used at full resolution. It avoids any requirement that velocities inside each ball be nearly equal. This is a representation of particle information and yields no guarantee of compression.
+
+\begin{prop}[Bounded multiplicity]
+Assume at most $L$ distinct momenta of a species conditional on a given physical position, almost everywhere for its spatial mass. For spatial ball averages, the fields
+\begin{equation}
+ M^\gamma=\A\int v^\gamma f,\qquad |\gamma|\le 2L-1                  \label{prony}
+\end{equation}
+suffice on the realizable range. There are $10\binom{2L+2}{3}$ scalar fields. For $L=1$ one may equivalently use density and the three mechanical momentum weights.
+\end{prop}
+\begin{proof}
+Recover each unfiltered measure by \eqref{inv} in space with $b=h$, using only its zeroth and first offsets. Divide by the unfiltered mass in the Radon--Nikodym sense. The resulting conditional moments determine the velocity law uniquely. The difference of two candidates has at most $2L$ support points. At each point a product of at most $2L-1$ affine factors equals one there and zero at every other point, isolating its signed weight. Since $p\mapsto v$ is injective, this recovers the conditional momentum law. Existence of the recovered measure is part of realizability.
+\end{proof}
+
+\hd{A conservative evolution using only quadratic field sampling.} Put $P=\R_0\A$ on spatial measures. Then
+\begin{equation}
+ P^* e(y)=\int K_h(d\xi)\sum_{|\lambda|\le2}
+     \frac{\xi^\lambda}{\lambda!}\partial^\lambda e(y-\xi).       \label{adj}
+\end{equation}
+From \eqref{prony} recover $f$ as above. Use $\chi*P(\rho,j)$ in Maxwell and $P^*(\chi*E),P^*(\chi*B)$ in the particle force $F_h$. Evolve each $M^\gamma$ by \eqref{rawh} with $g=v^\gamma$ using this recovered $f,F_h$ on both sides. This is a closed nonlocal system. Solutions on its physical range are supplied by the corresponding particle evolution for as long as multiplicity stays bounded. In particular $L=1$ allows widely different momenta at distinct points in the same ball.
+
+For any receiving center, \eqref{adj} and its single-center Taylor polynomial both differ from the sampled field at $y$ by $O(h^3)$. Thus the weighted force agrees through degree two. Spatial translation invariance gives continuity exactly. The particle work $\int j\cdot P^*(\chi*E)$ equals $\int \chi*Pj\cdot E$ by evenness of $\chi$, cancelling the Maxwell energy change for vanishing boundary flux. Taylor's formula on $\chi$ in $L^2$ gives an $O(h^3)$ source error at fixed particle positions. Position derivatives of the deposited profile are uniformly bounded in $L^2$. Subtraction of the particle equations and the Maxwell energy estimate therefore bound the sum of field and maximum trajectory errors by $C_T h^3$ via Gronwall, for matched initial data as in Theorem~\ref{stability}.
+
+\newpage
+\SC{A fully warm self-consistent check}
+A smooth example with order-one velocity spread illustrates a different, restrictive closure. Work on a periodic spatial box. Take two species $s=\pm1$ of equal mass, $q_s=sq$ with $q>0$, and labels $\sigma=\pm1$. Fix $C,\beta>0$, $u>0$, $w^2+u^2<1$. Write $z=x_1-wt$ and take the vector potential $A(z)e_3$, scalar potential zero. Then
+\begin{align}
+ E&=wA'e_3,\qquad B=-A'e_2,\nonumber\\
+ f_{s\sigma}&=C\exp\{-\beta[H-wp_1-\sigma u(p_3+s q A)]\}.         \label{exact}
+\end{align}
+The momentum integral is finite. Along a trajectory $\dot H=sq w A' v_3$, $\dot p_1=sq A'v_3$ and $\dot p_3=sq A'(w-v_1)$. Thus $H-wp_1$ and $p_3+s q A$ are invariants. This gives an exact Vlasov solution with the displayed fields.
+
+Set $n_*$ equal to the density of one label at $A=0$. Momentum integration by parts gives, for each label,
+\begin{align}
+ n&=n_*e^{\sigma s\beta q u A},\qquad
+ \bar v=(w,0,\sigma u),\qquad
+ \int (v_i-\bar v_i)p_j f_{s\sigma}\,dp=\frac{n}{\beta}\delta_{ij}.
+\end{align}
+The last tensor is strictly positive. Summing over labels gives $\rho=0$ and $j=4qu n_*\sinh(\beta q u A)e_3$. Maxwell reduces to
+\begin{equation}
+ (1-w^2)A''+4qu n_*\sinh(\beta q u A)=0.                       \label{ode}
+\end{equation}
+The potential $4n_*[\cosh(\beta q u A)-1]/[\beta(1-w^2)]$ is confining. Each positive oscillator energy gives a periodic solution with opposite signs half a period apart. Choose the box period accordingly. Nonzero harmonics have $\omega=w k_1$ and avoid the light cone. The current has zero average. The retarded prescription with adiabatic damping removed and no free wave gives this solution Fourier mode by Fourier mode.
+
+\hd{Closure on this family.} Every label has a fixed normalized momentum profile independent of $x,t$. All velocity moments are known constants times its density. Evolve the ten $N$ per label by $\partial_t N+w\partial_1N=0$ on these compatible data. Use $\sum_{s,\sigma} s q(1,\bar v)\R_0 N$ for Maxwell. With $N=\LL(n)$ the fields are exact. Every weighted force balance follows by applying $\LL$ to \eqref{rawh} at zero window, using $\LL(bn)=\T_b\LL(n)$. This example needs neither a cold limit nor a smoothing profile. The traveling-wave restriction is essential for these particular constant flux ratios.
+
+\hd{A numerical check.} For $m=1$, $(w,u)=(0.31,0.42)$, $(q,\beta,n_*)=(1.15,1.32,0.73)$ and $(A,A')=(0.83,-0.52)$ at the center, independent momentum integration verifies the mean speed and both principal pressure components to $4\times10^{-14}$. With $\xi_1$ uniform on $[0,h]$, halving $h$ from $1/128$ to $1/256$ gives observed orders $3.002$ for current and $2.997$ for the longitudinal momentum balance. Reversing the dipole sign gives $1.006$ for current. The script \texttt{warm\_wave.py} integrates \eqref{ode} locally for this test.
+
+\newpage
+\SC{Removing the self worldline for point particles}\label{bare}
+A common force can be realized on point trajectories without replacing the charge by a cloud. A geometrical restriction replaces the diagonal approximation.
+
+\begin{thm}[Exact self exclusion and matched quadrupoles]\label{barethm}
+Fix finitely many particles with bounded total weight. Throughout comparison let simultaneous interparticle distances be at least $d>0$. Take smooth histories with $|\dot X|\le v_*<1$ back to all relevant retarded times and bounded trajectory derivatives through order five. Assume the particles solve the distinct-particle retarded Lorentz equations without own-field force. A single sampling rule gives their forces exactly. With this rule \eqref{k} and a forty-component fluid version have matched solutions with weak $O_T(h^3)$ error for every translated window for sufficiently small $h$. No factorization error or small particle weight is required. The physical Maxwell sources on these solutions are exact.
+\end{thm}
+\begin{proof}
+Choose tube radius $\varepsilon$ and delay $a>0$ so that
+\[
+ \frac{\varepsilon}{1-v_*}<a<2a<\frac{d-\varepsilon}{1+v_*},
+ \qquad 2\varepsilon<d .
+\]
+Take a smooth radial cutoff $\zeta$ zero up to $a$ and one from $2a$ onward. Compute the physical Maxwell distribution with $G_{\rm ret}$ as usual. For the force only, use potentials with kernel $G_\zeta=\zeta(|r|)G_{\rm ret}$ and then differentiate. This sampling rule uses the same reconstructed four-current and its history. Maxwell's physical source equations are not imposed on the cutoff potentials.
+
+For $|y-X_i(t)|\le\varepsilon$, let $R_j=|y-X_j(t-R_j)|$. The retarded root is unique by the speed bound. The triangle inequality gives
+\[
+ (1-v_*)R_i\le\varepsilon,\qquad
+ (1+v_*)R_j\ge d-\varepsilon\quad(j\ne i).
+\]
+Thus the entire own contribution vanishes and every distinct one is unchanged throughout the tube. Indeed the retarded potential of $j$ is proportional to
+$\zeta(R_j)(1,\dot X_j)/(R_j(1-\widehat r_j\cdot\dot X_j))$ at emission, by integration of the time delta. The zero portion is extended by zero. Implicit differentiation costs powers of $(1-v_*)^{-1}$ besides bounded trajectory and inverse-distance terms. The sampled fields are $C^3$ on the tubes. Taylor estimates apply for $h<\varepsilon$.
+
+Use the matched source history in the past too. By \eqref{liftdef}, $S_0$ equals the physical empirical measure at all times. Hence the sampled field closes \eqref{k}, and Theorem~\ref{lift} applies. The fluid assertion is proved on the next page.
+\end{proof}
+
+\newpage
+\SC{A fluid realization and the separation limit}\label{tube}
+\hd{Fluid part of Theorem~\ref{barethm}.}
+For each species let $\mu=\sum_i w_i\delta_{X_i}$ and $\nu=\sum_i w_i P_i\delta_{X_i}$. Use $N=\LL\mu,\ L=\LL\nu$ on the matched range. Determine $\mu,\nu$ by $\R_0 N,\R_0 L$ and take $U=d\nu/d\mu$ on the atoms. Extend each value constantly in a small tube, tapering smoothly in disjoint neighborhoods. Evolve
+\[
+ \partial_t N+\diver\T_u N=0,\qquad
+ \partial_t L+\diver\T_u L=\T_{F_\zeta(x,U)}N,\qquad u=v(U).
+\]
+Use $\sum q(\mu,u\mu)$ as physical sources. Compute $F_\zeta$ by the preceding sampling rule. Since $\T_b\LL\mu=\LL(b\mu)$, the extension outside the atoms makes no difference. Lifting the particle balances proves the equations. Conversely $\R_0$ gives the particle balances on this atomic range, by tests localized near each atom. The lift estimate applies to mass, momentum and their fluxes. This construction needs neither a continuum velocity graph nor a small momentum spread between particles. It uses matched initialization. Weak errors do not entail $L^2$ convergence of singular fields.
+
+\hd{Why the restrictions cannot simply be deleted.} For an initial-history consistency test take a stationary emitting history at zero and a distinct receiving charge at $2h e_1$. Suppress the Coulomb prefactor and use a line window $\xi_1=hs$ with $s$ uniform on $[-1,1]$. Even with the exact emitting field and exact self exclusion, the integrated quadratic pickup is
+\[
+ \frac{1}{2h^2}\int_{-1}^1
+  \left[\frac1{(2-s)^2}-\frac{2s}{(2-s)^3}+\frac{3s^2}{(2-s)^4}\right]ds
+       =\frac{10}{27h^2}.
+\]
+The true value is $1/(4h^2)$. The relative defect $13/27$ persists in a weak test equal to one near the receiver, and thin three-dimensional boxes keep a nonzero defect by continuity. This tests the initial force functional, without assuming that the charges remain at rest after release.
+
+Even a smooth diagonal need not vanish. For a radial unit profile $\chi$ initially at rest with its static field, prescribe acceleration $a_0$ at $0+$. Maxwell gives $\dot E_0=\dot B_0=0$ and $\ddot E_0=-a_0\chi$. By radial symmetry and Gauss' law $\int\chi DE_0=I\int\chi^2/3$. The second derivative of the magnetic pickup vanishes there. The own electric pickup has second derivative $-2a_0\int\chi^2/3$, independent of $h$. Thus deleting a fixed-weight regularized diagonal without a separate argument would change the model.
+
+\newpage
+\SC{Raw point data and several velocities per cell}\label{rawpoint}
+\hd{A direct raw construction on the first delay interval.}
+Keep the hypotheses of Theorem~\ref{barethm}, now with bounded trajectory derivatives through order seven. Take $2h<\varepsilon$ and $0<T<a$ within the comparison interval. Initialize with actual particle averages, including their past. For any nonnegative translated window having a density, at most one particle contributes at a given center. Wherever $N_0>0$ read off
+\[
+ Y=x+(N_{e_j}/N_0)_{j=1}^3,\qquad p=L_0/N_0,\qquad u=v(p).
+\]
+Here $L_0$ is the vector of three momentum components. Use zero flux on empty cells. Deposit $(\rho_h,j_h)=\sum q\R_0(N,uN)$ and compute sampled fields $(e_h,b_h)$ by $G_\zeta$. With $P^*$ as in \eqref{adj}, set $a_h=q[(P^*e_h)(Y)+u\times(P^*b_h)(Y)]$. Evolve
+\[
+ N_t+\diver(uN)=0,\qquad L_t+\diver(uL)=a_h N .
+\]
+These are measure balances with ordinary raw fluxes on occupied cells. Charge continuity follows by $\R_0$. A kinetic version reads $Y$ from momentum-integrated moments and evolves \eqref{rawk} with the force flux $a_h(p)m_\alpha$.
+
+To see existence on this range, only prescribed past histories enter the cutoff field for $t<a$. The deposited current on those histories is $P=\R_0\A$ applied to the original current. By spatial translation invariance the effective field is $P^*P$ of the original sampled field. For a $C^5$ field the combined stencil differs from identity by $O(h^3)$ in $C^1$ on the tubes. Indeed expand the shifted field in each term of total derivative order $j\le2$ through order $2-j$. All nonconstant terms through two cancel by Taylor translation. Terms of order three or four already carry $h^j$. The trajectory hypothesis supplies the required derivatives. This stencil and a single-center quadratic sample thus agree through order two. Solve the resulting particle ODEs. Gronwall gives $O_T(h^3)$ trajectory error, retaining separation for small $h$. Their actual raw arrays solve the displayed equations by \eqref{dual}. We claim no iteration across a history junction without extra delay compatibility.
+
+\hd{Local fluxes with overlapping particles.}
+At the consistency level suppose each cell contains at most $L_*$ distinct velocities. Keep \eqref{prony} with $L=L_*$. Apply the interpolation argument there directly to the zeroth offset at one center. For each higher offset isolate each recovered velocity by a polynomial of degree at most $L_*-1$. This recovers its weighted offsets. All velocity fluxes follow, including the Taylor force for $g=v^\gamma$ by summing $\nabla_p g\cdot\partial_x^\lambda F/\lambda!$ against the recovered offsets of index $\alpha+\lambda$, $|\lambda|\le2-|\alpha|$. This local rule has residual \eqref{fluxbound} and conservative number rows. No well-posedness off the realizable range is presumed.
+
+\newpage
+\SC{A dynamic fluid with nonvanishing thermal width}\label{bag}
+The reference wave in Section~12 is special and Section~\ref{warm} scales the width with $h$. Here we give a local closure with evolving pressure of order one, including electromagnetic waves. We use the established relativistic waterbag reduction (Besse \cite{C}, Section 2). We derive the finite-cell equations and accuracy statement separately.
+
+Let all fields depend on $x=x_1$ and time on a periodic line, with three momentum components. Write $p$ for the longitudinal momentum in this section. Assume $B_1=0$, $E_\perp=-A_t$ and $(B_2,B_3)=(-\partial_x A_3,\partial_x A_2)$, with periodic transverse potential $A$. In each of finitely many labeled bags set
+\begin{align}
+ w&=\kappa-qA,\qquad H(p)=\sqrt{m^2+|w|^2+p^2},\nonumber\\
+ f&=C\,\mathbf 1_{a(x,t)<p<b(x,t)}\,dp\,\delta_{w(x,t)}(dp_\perp),\quad C>0 . \label{bagstate}
+\end{align}
+Here $\kappa\in\RR^2$ and $C$ are constants for the bag. Width is independent of the averaging scale. The Lorentz equation preserves the transverse constraint since $\dot w=qE_\perp-q(p/H)A_x$. In the reduced variables,
+\[
+ \dot x=p/H,\quad \dot p=G(p)=qE_1-w_x\cdot w/H,\qquad
+ \partial_x(p/H)+\partial_p G=0 .
+\]
+Thus \eqref{bagstate} solves Vlasov exactly when $r_t+(r/H(r))r_x=G(r)$ for $r=a,b$, by the two boundary delta coefficients. Define
+\begin{align}
+ n&=C(b-a),\quad P=C(b^2-a^2)/2,\quad J=C[H(b)-H(a)],\nonumber\\
+ J_\perp&=Cw\int_a^b H^{-1}dp,\quad K=C\int_a^b p^2/H\,dp,\quad
+ D=qE_1n-w_x\cdot J_\perp.                                       \label{bagflux}
+\end{align}
+The endpoints are $P/n\mp n/(2C)$. Integration with weights $1,p$ gives
+\begin{equation}
+ n_t+\partial_xJ=0,\qquad P_t+\partial_x K=D.                   \label{bagbalance}
+\end{equation}
+Conversely the two boundary residuals enter these equations via $C$ times a matrix with rows $(-1,1)$ and $(-a,b)$, invertible for positive width. The centered stress $K-JP/n$ is strictly positive since $p/H$ is strictly increasing in $p$. Indeed it is $n$ times the covariance of $p$ and $p/H$ under the uniform interval law.
+
+Use physical Maxwell sources $\sum q(n,J,J_\perp)$. In particular $\partial_t E_1=-\sum qJ$, $\partial_x E_1=\sum qn$, and $A_{tt}-A_{xx}=\sum qJ_\perp$. This is Maxwell evolution with compatible data carrying the prescribed past radiation. Neither the longitudinal dynamics nor the wave profile is imposed externally.
+
+\newpage
+\SC{Raw quadrupole evolution for electromagnetic bags}\label{bagraw}
+\begin{thm}[Finite width, exact raw initial moments]\label{bagthm}
+Keep the ten spatial moments each of number $N$ and longitudinal momentum $L$ per bag. Set $n_h=\R_0N$, $P_h=\R_0L$ and evaluate \eqref{bagflux} at these variables and the evolving fields. With $V=J/n_h$, $W=K/n_h$, $Z=D/n_h$, use
+\begin{equation}
+ N_t+\partial_x\T_V N=0,\qquad
+ L_t+\partial_x\T_W N=\T_Z N.                                   \label{bagcell}
+\end{equation}
+Use the sources in Section~\ref{bag}, equivalently reconstruct the current from $\T_{(J,J_\perp)/n_h}N$. Evolve the shared Maxwell fields and $A_t=-E_\perp$. Spatial offsets are still three-dimensional, with all transverse derivatives zero. For smooth solutions of \eqref{bagbalance} and Maxwell on a compact interval before overturning, $n\ge n_*>0$, these closed equations admit solutions from $N(0)=\A n(0)$, $L(0)=\A P(0)$ with $O_T(h^3)$ error in all raw rows, fluxes and physical sources in the uniform norm. No charge profile is used.
+\end{thm}
+\begin{proof}
+Apply $\R_0$. The projected pair solves \eqref{bagbalance} exactly with its own fields, so continuity holds. Conversely solve this pair first. At $t=0$ the translation remainder gives $O(h^3)$ error in $C^3$ for the projected pair and every transformed row relative to $c_\alpha(n,P)$. This uses at most six bounded derivatives of the input. Choose the initial longitudinal field by Gauss with the same mean (integrals of density are preserved), and identical transverse field and potential data.
+
+For detail on stability, use endpoints, $E_1,A$ and the wave variables $A_t\pm A_x$. These obey diagonal transport with smooth algebraic right sides and speeds $r/H(r),0,\pm1$. The identity defining $A_x$ propagates. Subtract two systems along the perturbed characteristics. Differentiating zero through three times, each difference is bounded by its initial norm plus $C\int_0^t\|\Delta(s)\|_{C^3}ds$ on a fixed smooth neighborhood, using one extra derivative of the reference. Gronwall closes the neighborhood and preserves positive width. Local characteristic iteration extends to this interval since the slopes remain bounded. The fourth derivatives are uniformly bounded by the differentiated transport equations and smooth initial data (take seven bounded initial derivatives).
+
+For each $\alpha$ subtract $c_\alpha(n_h,P_h)$ from $(\R N,\R L)_\alpha$, writing the defects as $d,e$. Then
+\[
+ d_t+\partial_x(Vd)=0,\qquad e_t+\partial_x(Wd)=Zd .
+\]
+The initial bounds give $d=O_T(h^3)$ in $C^3$ by transport and $e=O_T(h^3)$ in $C^2$ by integration. Apply $\R^{-1}$, which costs at most two derivatives. Equations \eqref{liftdef}--\eqref{liftest} in their smooth form finish the comparison, including fluxes by the multiplication identity. At zero width of the spatial window \eqref{bagbalance} remains.
+\end{proof}
+
+\newpage
+\SC{Why the velocity assumption matters}\label{nogosec}
+\begin{prop}[Obstruction for unrestricted hot data]
+No fixed finite span $W$ of continuous, differentiable momentum weights containing $1$ and $v_1,v_2,v_3$ gives exact instantaneous evolution of all its moments for arbitrary velocity laws, even when all their spatial offsets through degree two are supplied at every center. The defect can be of order one as $h\to0$.
+\end{prop}
+\begin{proof}
+If $v_1W\subset W$, all powers of $v_1$ belong to $W$, impossible on a momentum open set. Choose $g\in W$ with $v_1g\notin W$. Evaluations of a basis of $W$ augmented by $v_1g$ span the corresponding coefficient dual, since otherwise a nonzero combination vanishes identically. A finite signed atomic measure therefore annihilates $W$ and has nonzero integral against $v_1g$. Its positive and negative parts $\eta_\pm$ have equal nonzero mass.
+
+Take kinetic initial data for two equal-mass, oppositely charged species with a common momentum law within each experiment. Use the union of the weight lists in $W$. In experiment $\pm$ both species have $f=a(x-v(p)t)\eta_\pm(dp)$ with a smooth nonnegative compact profile $a$. Total charge and current vanish for all time. Thus the fields are exactly zero with strictly retarded data. All retained particle moments and offset fields at $t=0$ agree across experiments. Where $a$ depends only on $x_1$ on a neighborhood, the difference in the time derivative of the zeroth spatial moment of $g$ is
+\[
+ -\left(\int a'(x_1+\xi_1)K_h(d\xi)\right)
+                          \int v_1g\,d(\eta_+-\eta_-),
+\]
+nonzero in the limit where $a'\ne0$. Smooth momentum bumps can replace the atoms by preserving the finite matrix rank and solving again for the weights. This excludes instantaneous state closures with the indicated statistics. The complete past particle moments can differ.
+\end{proof}
+
+\hd{A one-cell deterministic check.} Place $K^3$ equal-weight particles at distinct equally spaced sites along a diameter inside a uniform cell, indexed by $0\le j<K^3$, $K\ge2$. Take a common speed $0<r<1$ in a plane, with complex velocity $r\omega^{s(j)}$ where $\omega=e^{2\pi i/K}$ and $s(j)$ is the base-$K$ digit sum. Rotate all velocities by $\pi/K$ for the second data set. For each $1\le m<K$ the polynomial
+\[
+ \sum_j \omega^{m s(j)} t^j
+    =\prod_{a=0}^2\left(\sum_{d=0}^{K-1}\omega^{md}t^{dK^a}\right)
+\]
+has a triple zero at one. Its first two derivatives and value therefore vanish there. All spatial weights through two times velocity monomials of degree below $K$ agree by harmonic decomposition, as do constant inverse-gamma factors. The mean real $K$th complex power changes by $2r^K$. This example concerns one cell. Continuously translated data can encode the missing information as in Section~\ref{discrete}.
+
+\newpage
+\SC{Retarded signs, limits and checks}\label{checks}
+\hd{Delay and the source sign.} The Green function of a pair is evaluated at $r+\xi-\xi'$ with $r=x-x'$. Its second-order polynomial in the two offsets is
+\begin{equation}
+ G+(\xi-\xi')^a\partial_aG+
+  \tfrac12(\xi^a\xi^b-2\xi^a{\xi'}^b+{\xi'}^a{\xi'}^b)\partial_{ab}G.
+\end{equation}
+This is exactly what \eqref{row} and \eqref{source} give after integration by parts, including the negative mixed term. Products with combined degree above two may be discarded at the stated order. Spatial derivatives act on the entire retarded distribution, including its delay. The argument is distributional against smooth tests or uses regularized fields as in Section~\ref{sc}. No pointwise Taylor bound is applied at a light-cone singularity.
+
+The source conventions in \cite{A} (99)--(105) and the potentials in \cite{B} (A2), (A5) motivate a sign check. With the offset of \cite{B} (65), the plus signs on the dipole derivatives in its (63)--(64) differ from the translation used in the appendix. For an even one-dimensional window with variance $\mu$, the profile $x^2$ gives $M_0=x^2+\mu$, $M_1=2\mu x$ and $M_2=\mu x^2+\mathbb E\xi^4$. Equation \eqref{source} returns $x^2$ exactly. Using a plus sign gives $x^2+4\mu$. The factor $1/2$ is required for raw quadrupoles.
+
+\hd{Monopoles.} Set positive displacement degrees to zero in \eqref{k} and \eqref{fluidmodel}. Both $\T_b$ and $\R$ reduce to ordinary multiplication and identity on the remaining row. One obtains relativistic Vlasov--Maxwell and the ordinary stream continuity and Lorentz equations, respectively. A finite momentum filter leaves the filtered monopole equation \eqref{fixed}. A separate pressure model can retain velocity dispersion at zero spatial width. For \eqref{warmmodel} the joint small-width limit removes the relative momentum moments too. In a spatial ball inverse the monopole limit means shrinking the ball, since deleting information at fixed radius need not preserve invertibility.
+
+\hd{Reproduction.} The accompanying algebra tests and Maxwell Fourier example check identities and fixed modes. For a nonsymmetric half-box the last measured source order is $3.0000$, and for the full symmetric box it is $3.9999$. These tests supplement the estimates above. The accompanying \texttt{adversarial.py} also shows why positivity requires care. On a uniform interval the multiplier of $\R_0\A$ is $3\sin z/z-2\cos z-z\sin z/2$, $z=kh$. At $z=2\pi$, the positive input $1+\tfrac34\cos(kx)$ reconstructs to $-1/2$ at the origin. These inputs lack uniform derivative bounds.
+
+\begin{thebibliography}{2}\small\raggedright
+\bibitem{A} P. A. Andreev, \emph{Hydrodynamic and kinetic representation of the microscopic dynamics as the transitions on the macroscopic scale of description and meaning of the self-consistent field approximation in these models}, \href{https://arxiv.org/abs/2204.11141}{arXiv:2204.11141} (2022), especially the two-coordinate factorization and source moments.
+\bibitem{B} P. A. Andreev, \emph{Extended relativistic kinetic model composed of the scalar and two vector distribution functions: Application to the spin-electron-acoustic waves}, \href{https://arxiv.org/abs/2212.12525}{arXiv:2212.12525} (2022), equations (61)--(65) and Appendix A.
+\bibitem{C} N. Besse, \emph{Global weak solutions for the relativistic waterbag continuum}, Math. Models Methods Appl. Sci. 22 (2012), 1150001, \href{https://www.oca.eu/images/LAGRANGE/pages_perso/nbesse/pub/NBesse_m3as12.pdf}{Section 2}, doi:10.1142/S0218202512005848.
+\end{thebibliography}
+\end{document}

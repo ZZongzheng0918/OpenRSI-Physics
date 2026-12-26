@@ -1,0 +1,3 @@
+# Keep the recorded bytes identical on checkout for SHA256SUMS.
+* -text
+*.pdf binary

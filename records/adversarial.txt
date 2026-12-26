@@ -1,0 +1,8 @@
+PC-4750: assumption stress tests and positive controls
+Nonlinear graph: final rates for v, v^2 (three weights each), then factorization
+2.99613 3.00320 2.99967 3.01913 3.00013 2.99774 1.99930
+Identical 1,p,p^2 laws: fixed current gap 0.064453678, shrinking rate 2.99992
+Window-scale mode: actual density at center 1.75, reconstructed density -0.500000000
+Close donor: h^2 times direct 1/4, pickup 10/27, relative error 13/27
+Fixed cloud: self-force curvature -0.329300312, divided by int chi^2 -0.666666667
+PASS
