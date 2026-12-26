@@ -1,0 +1,4 @@
+PASS interior test, gamma=1 a=6.1 kappa=0.124756, 10 sine terms, 2 central derivatives within 1e-10
+PASS interior test, gamma=2 a=7 kappa=0.014142, 10 sine terms, 2 central derivatives within 1e-10
+PASS interior test, gamma=0.25 a=9 kappa=0.141067, 10 sine terms, 2 central derivatives within 1e-10
+PASS interior test, gamma=3.5 a=8 kappa=0.063214, 10 sine terms, 2 central derivatives within 1e-10

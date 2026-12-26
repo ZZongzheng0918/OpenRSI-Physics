@@ -1,0 +1,5 @@
+PASS threshold exclusions, trace, gamma and pole location
+PASS slow coefficient > 1/2, both derivative coefficients > 0.48
+PASS integral/a bounds for w and h: 3553/1680 82769/25200
+PASS normalized error <= 2227/4950 < 0.45
+PASS identities (7), (10) by polynomial interpolation: 128 25

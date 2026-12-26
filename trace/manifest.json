@@ -1,0 +1,27 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-90963",
+  "models": [
+    "GPT-6"
+  ],
+  "harness": "OpenAI Codex",
+  "started": "2026-12-26T14:58:57Z",
+  "ended": "2026-12-26T15:47:26Z",
+  "events": 98,
+  "events_with_time": 98,
+  "unreadable_lines": 0,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Selected verbatim public tool events from the problem-specific research. Excludes chat, private context, other tasks, nonpublic reasoning, local administration and separate review sessions. Public research code and draft derivations are retained.",
+    "Long or third-party outputs shortened, figures and repeated reads omitted. Local identifiers replaced by sequential event IDs. Source hash covers this selected export, not a complete session."
+  ],
+  "removed": {},
+  "sources": [
+    {
+      "file": "public-research-events.jsonl",
+      "sha256": "33a7af78063396ed3d08591d13d37560a48bb848113be02910889c85b0c25941",
+      "records": 98
+    }
+  ]
+}

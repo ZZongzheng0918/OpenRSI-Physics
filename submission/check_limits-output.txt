@@ -1,0 +1,2 @@
+PASS (19) 20 Robin spectral/resolvent pairs, including the threshold channel
+PASS (27)-(30) 12 soft-limit comparisons via partial fractions, squared-score tolerance 0.001

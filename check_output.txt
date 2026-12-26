@@ -1,0 +1,3 @@
+no checking program for this problem
+
+PC-90963 is an expert-review problem. The proposers' program tests numerical certificates of a loss of guidance. Our answer is the analytic persistence alternative. There is no official checker verdict or Lean certificate. The local exact checks and numerical diagnostics are separate supporting materials. See README.md and submission/*-output.txt.
