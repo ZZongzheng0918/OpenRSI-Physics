@@ -1,0 +1,5 @@
+PASS m=2, five frequencies, positive deficits and Hessian agreement
+PASS m=3, five frequencies, positive deficits and Hessian agreement
+PASS m=5, five frequencies, positive deficits and Hessian agreement
+PASS m=9, five frequencies, positive deficits and Hessian agreement
+PASS 20 conformal families at two amplitudes, relative tolerance 1e-4

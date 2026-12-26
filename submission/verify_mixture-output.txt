@@ -1,0 +1,10 @@
+PASS through 10 mu <= 0.0055 new intervals 13
+PASS through 16 mu <= 0.0014 new intervals 35
+PASS through 25 mu <= 0.0004 new intervals 99
+PASS through 36 mu <= 0.00016 new intervals 194
+PASS through 49 mu <= 0.000067 new intervals 238
+PASS through 64 mu <= 0.000028 new intervals 313
+PASS through 100 mu <= 0.0000055 new intervals 780
+PASS through 144 mu <= 0.0000012 new intervals 1282
+PASS through 256 mu <= 0.00000011 new intervals 4290
+PASS intervals 7244 n=3..111 and full tail

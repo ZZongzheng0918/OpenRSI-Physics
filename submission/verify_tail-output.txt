@@ -1,0 +1,3 @@
+PASS geometric thresholds, phase, disk Riccati bound
+PASS 3000 distance cells, 64 angular steps, spatial and exit-time tails
+PASS integral below 0.462, scaled average below 0.464, strict comparison for k*d >= 5/4

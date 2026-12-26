@@ -1,0 +1,4 @@
+PASS omega [29/4,49], subintervals 1336 fixed-angle blocks 42
+PASS n=3..6, four Bernstein coefficients, both phase directions
+PASS n=7..63 and the infinite tail, both phase directions
+PASS strict node bounds after 1/16384 interpolation and 1e-10 series allowances

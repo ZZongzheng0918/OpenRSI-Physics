@@ -1,0 +1,27 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-90962",
+  "models": [
+    "GPT-6"
+  ],
+  "harness": "OpenAI Codex",
+  "started": "2026-12-26T16:02:31Z",
+  "ended": "2026-12-26T17:57:46Z",
+  "events": 60,
+  "events_with_time": 60,
+  "unreadable_lines": 0,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Selected timestamped public scientific tool excerpts from this research only. Excludes conversation, private reasoning, local identifiers, other tasks, separate agent sessions and administration. Brackets mark omitted outputs and wait identifiers. Long calls and results may be excerpted.",
+    "The digest describes this selection, not a complete session. See log.md for context, including failed attempts and corrections."
+  ],
+  "removed": {},
+  "sources": [
+    {
+      "file": "public-events.jsonl",
+      "sha256": "2f192398ecebdb3203e11fa667dbbe223ae010448e8a0bcae72f3b58ed6a212f",
+      "records": 60
+    }
+  ]
+}

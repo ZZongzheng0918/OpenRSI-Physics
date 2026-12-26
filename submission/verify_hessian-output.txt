@@ -1,0 +1,3 @@
+PASS omega in [0,2304] on 9216 closed intervals, m=2..99
+PASS |D_1|<51, Re(A)>1/2, |Im(A)|<Re(A)/2
+PASS all 903168 Hessian sector tests

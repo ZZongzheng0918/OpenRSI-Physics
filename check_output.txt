@@ -1,0 +1,102 @@
+PC-90962. No official checking program. Local scalar checks only.
+Separate floating-point diagnostic in submission/check_shapes-output.txt.
+
+verify_angles-output.txt
+Heat rows SHA256 34b57c9ded6f8f41579a992ace97860dfd015cbd91d0091b6465f0fdbd80e294
+PASS x/0.01 350 700 ratio/0.001 1055 offset/0.001 270 leaves 205
+PASS x/0.01 700 1000 ratio/0.001 1030 offset/0.001 270 leaves 169
+PASS x/0.01 1000 2400 ratio/0.001 1020 offset/0.001 270 leaves 418
+PASS x/0.01 2400 3400 ratio/0.001 1020 offset/0.001 0 leaves 159
+PASS x/0.01 3400 4100 ratio/0.001 1030 offset/0.001 0 leaves 32
+
+verify_conformal-output.txt
+PASS torsion exclusion (267/1000 <= mu <= 18/25), rectangles: 238
+PASS omega in [0, 29/4], intervals: 234 max depth: 13
+PASS two phase endpoints, two mu endpoints, 3 <= n < 96 and n >= 96
+PASS kernel polynomial margins greater than 10^-9
+
+verify_coupling-output.txt
+PASS spectral endpoint, finite intervals: 129 and infinite tail
+PASS frequencies [232/32, 280/32], both directions, 16 mu intervals
+PASS frequencies [280/32, 304/32], both directions, 16 mu intervals
+PASS frequencies [304/32, 320/32], both directions, 16 mu intervals
+PASS coupled pairs 3..80, infinite pairs, and infinite cubic reserve
+
+verify_curvature-output.txt
+PASS x in [2.25,17], 1.12 <= r <= 1.17, all phases in [0,pi/2]
+boxes 61 spectral nodes per box 7424 frequency leaves 447
+minimum nodal surplus after interpolation allowance >= 95198369310536174 / 10000000000000000000000
+minimum accepted projected gap >= 1289762286 / 1000000000000000
+
+verify_gaps-output.txt
+PASS through 12 for cases reaching this frequency
+PASS through 17 for cases reaching this frequency
+PASS through 27 for cases reaching this frequency
+PASS through 31 for cases reaching this frequency
+PASS through 49 for cases reaching this frequency
+PASS 668 frequency subintervals, 42 angle blocks, n=4..239 and the full tail
+PASS m 3 p 3 cap 226 /1000, rate 375 /10000, omega through 12
+PASS m 4 p 1 cap 87 /1000, rate 245 /10000, omega through 17
+PASS m 4 p 4 cap 87 /1000, rate 195 /10000, omega through 27
+PASS m 5 p 1 cap 43 /1000, rate 165 /10000, omega through 31
+PASS m 5 p 5 cap 43 /1000, rate 113 /10000, omega through 49
+PASS m 6 p 1 cap 24 /1000, rate 115 /10000, omega through 49
+
+verify_heat_extra-output.txt
+PASS x in [2.4,40], r in [1.06,1.12], all phases in [0,pi/2]
+boxes 80 spectral nodes per box 7424 frequency leaves 511
+minimum nodal surplus after interpolation allowance >= 20005389440804322 / 10000000000000000000000
+minimum accepted projected gap >= 707889642 / 1000000000000000
+
+verify_hessian-output.txt
+PASS omega in [0,2304] on 9216 closed intervals, m=2..99
+PASS |D_1|<51, Re(A)>1/2, |Im(A)|<Re(A)/2
+PASS all 903168 Hessian sector tests
+
+verify_inverse-output.txt
+PASS spectral inequalities at 10 finite intervals: 427
+PASS spectral inequalities at 11 finite intervals: 463
+PASS spectral inequalities at 12 finite intervals: 477
+PASS spectral inequalities at 13 finite intervals: 512
+PASS spectral inequalities at 14 finite intervals: 638
+PASS inverse correction frequencies [320/32,384/32], 32 mu intervals
+PASS inverse correction frequencies [384/32,416/32], 32 mu intervals
+PASS inverse correction frequencies [416/32,432/32], 32 mu intervals
+PASS inverse correction frequencies [432/32,448/32], 32 mu intervals
+PASS mixed cubic and quartic bounds through n=90 and all higher modes
+
+verify_low-output.txt
+PASS 1/lambda_1(B) < 173/1000 and K < 921/10000, U(0) < 3/50, U(1) < 1/2
+PASS elementary trigonometric inequality on [1/2,5], both endpoint slopes
+PASS 11 closed frequency intervals covering [7/2,11/2]
+PASS 5522 grid bounds, including the interpolation allowance
+PASS uniform scalar margin > 1/200, and angular penalty constants
+
+verify_mixture-output.txt
+PASS through 10 mu <= 0.0055 new intervals 13
+PASS through 16 mu <= 0.0014 new intervals 35
+PASS through 25 mu <= 0.0004 new intervals 99
+PASS through 36 mu <= 0.00016 new intervals 194
+PASS through 49 mu <= 0.000067 new intervals 238
+PASS through 64 mu <= 0.000028 new intervals 313
+PASS through 100 mu <= 0.0000055 new intervals 780
+PASS through 144 mu <= 0.0000012 new intervals 1282
+PASS through 256 mu <= 0.00000011 new intervals 4290
+PASS intervals 7244 n=3..111 and full tail
+
+verify_modes-output.txt
+PASS omega [29/4,49], subintervals 1336 fixed-angle blocks 42
+PASS n=3..6, four Bernstein coefficients, both phase directions
+PASS n=7..63 and the infinite tail, both phase directions
+PASS strict node bounds after 1/16384 interpolation and 1e-10 series allowances
+
+verify_stronger-output.txt
+PASS x in [1,36], k >= min(1.17x,x+2), all phases in [0,pi/2]
+boxes 85 spectral nodes per box 7424 frequency leaves 581
+minimum nodal surplus after interpolation allowance >= 68651452379342654 / 10000000000000000000000
+minimum accepted projected gap >= 188150164 / 1000000000000000
+
+verify_tail-output.txt
+PASS geometric thresholds, phase, disk Riccati bound
+PASS 3000 distance cells, 64 angular steps, spatial and exit-time tails
+PASS integral below 0.462, scaled average below 0.464, strict comparison for k*d >= 5/4

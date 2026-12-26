@@ -1,0 +1,6 @@
+Heat rows SHA256 34b57c9ded6f8f41579a992ace97860dfd015cbd91d0091b6465f0fdbd80e294
+PASS x/0.01 350 700 ratio/0.001 1055 offset/0.001 270 leaves 205
+PASS x/0.01 700 1000 ratio/0.001 1030 offset/0.001 270 leaves 169
+PASS x/0.01 1000 2400 ratio/0.001 1020 offset/0.001 270 leaves 418
+PASS x/0.01 2400 3400 ratio/0.001 1020 offset/0.001 0 leaves 159
+PASS x/0.01 3400 4100 ratio/0.001 1030 offset/0.001 0 leaves 32
