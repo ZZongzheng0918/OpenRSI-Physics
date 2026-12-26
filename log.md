@@ -15,6 +15,8 @@ Times UTC. Public inputs and reproducible work only.
 - 15:44–15:46. An independent ODE computation replaced the mode sums by the boundary equations for the comparison resolvents. It enclosed each score to within one unit in the eighteenth decimal place. Added a Robin spectral test and a soft-limit test by partial fractions. Both were consistent with the formulas. These are supplementary checks, with no claim of a general numerical proof.
 - 15:47–15:49. Checked references and the revised 14-page PDF. Ran the official trace-format check on a selected set of 49 timestamped tool calls and 49 results. The manifest discloses omitted content. The check validates the format only.
 
+The first archive replay caught an empty reference output for the ODE script. The program itself printed both certified intervals. The empty file was replaced with its captured output and the release was retested from a fresh archive.
+
 ## Reproduction commands
 
 At the research stage the programs below were run in the manuscript directory. The same relative file layout is preserved under `submission/`.
