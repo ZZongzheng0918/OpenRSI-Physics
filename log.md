@@ -6,6 +6,8 @@ This is a selected technical record of the AI-assisted work. Dates and times ref
 
 ## Result
 
+Partial result for the planar model in equation (1).
+
 On a connected family of regular mechanical energy ovals, a cycle attracting from both sides is hidden exactly if a further regular zero of the damping law separates it from every finite end of that family. The result covers multiple wells, unstable equilibria and arbitrary smooth positive state-dependent damping multipliers.
 
 ## Milestones
@@ -15,6 +17,12 @@ On a connected family of regular mechanical energy ovals, a cycle attracting fro
 * 04:27:03 — Added the separate rational Sturm comparison and endpoint checks.
 * 04:29–04:31 — Strengthened the result to test specified compact attracting sets. Added the compact-band Lean theorem.
 * 04:37:01–04:37:14 — Updated the verification scope and rebuilt the paper.
+
+## Revision after listing
+
+* 13:33–13:35 UTC — Checked the catalog scope and compared the system with the literature below. The original question allows a stated class with unstable equilibria. This revision records the result conservatively as partial because the proof uses planar energy levels. It leaves all equations and parameter ranges unchanged.
+
+**Prior work.** [Leonov and Kuznetsov](https://doi.org/10.1142/S0218127413300024) relate nested limit cycles in Hilbert’s sixteenth problem to hidden oscillations. See also [their explicit comparison on p. 341, note 8](https://www.ee.cityu.edu.hk/~gchen/pdf/Leonov-Nick.pdf#page=8). [Schweitzer, Ebeling and Tilch, equations (3)–(4)](https://arxiv.org/abs/cond-mat/0103360) give the canonical energy-dependent dissipation law. [Villari and Zanolin, Proposition 1](https://doi.org/10.1007/s10884-021-09984-2) use prescribed energies to produce multiple cycles. Our criterion tests which cycles are hidden on each regular branch, including the effect of saddle energies and repeated roots.
 
 ## Independent review and attempted counterexamples
 

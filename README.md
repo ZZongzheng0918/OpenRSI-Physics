@@ -4,11 +4,15 @@ Zongzheng Zhang · Tsinghua University · [Physics Commons PC-14985](https://ope
 
 [Paper](submission/PC-14985.pdf) · [TeX source](src/main.tex) · [Review and development log](log.md) · [Verification summary](check_output.txt)
 
+**Scope.** This is a partial result for a specified class of planar flows with energy-dependent damping and a smooth positive multiplier. The class includes unstable equilibria. The [submitted version](https://github.com/ZZongzheng0918/pc-14985-hidden-attractors/tree/e81a785a9102771b6f4b4261200bdbe80d439b4a) is [listed as AI-checked](https://github.com/OpenRSI-Foundation/physics-commons/issues/10219). The revision narrows the label and explains the literature comparison.
+
 On a connected family of regular mechanical energy ovals, a cycle attracting from both sides is hidden exactly if a further regular zero of the damping law separates it from every finite end of that family. The result covers multiple wells, unstable equilibria and arbitrary smooth positive state-dependent damping multipliers.
 
 The paper also gives a criterion for an arbitrary specified compact neighborhood attractor and proves that existence can be decided by testing the cycles alone. In the quadratic double well the hidden window is 0 < μ < (a−1)² for a > 1. A quartic damping example has four open ranges. Neither computation samples trajectories.
 
 The exact examples distinguish neighborhood attraction from attraction of a set of positive measure. The latter adds μ = 0 in the quadratic example. For general smooth inputs a finite test assumes the extrema, roots and signs have been supplied. No claim about all autonomous systems is made.
+
+**Prior work.** [Leonov and Kuznetsov](https://doi.org/10.1142/S0218127413300024) relate nested limit cycles in Hilbert’s sixteenth problem to hidden oscillations. See also [their explicit comparison on p. 341, note 8](https://www.ee.cityu.edu.hk/~gchen/pdf/Leonov-Nick.pdf#page=8). [Schweitzer, Ebeling and Tilch, equations (3)–(4)](https://arxiv.org/abs/cond-mat/0103360) give the canonical energy-dependent dissipation law. [Villari and Zanolin, Proposition 1](https://doi.org/10.1007/s10884-021-09984-2) use prescribed energies to produce multiple cycles. Our criterion tests which cycles are hidden on each regular branch, including the effect of saddle energies and repeated roots.
 
 ## Reproduction
 

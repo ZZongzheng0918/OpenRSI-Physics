@@ -2,7 +2,7 @@ PC-14985 | Supplementary local checks
 
 no checking program for this problem
 
-Expert assessment requested for the written solution.
+Partial result for a specified class of planar oscillators. The original submission has AI-checked status.
 Python 3.12.14, standard library, assertions enabled
 718 quadratic and 130 quartic rational parameters passed. Separate blocker and saddle comparisons passed.
 Lean 4.35.0, Mathlib, 8 theorems checked with explicit axiom reports.

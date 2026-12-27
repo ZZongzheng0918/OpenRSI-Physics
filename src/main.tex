@@ -1,5 +1,5 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -13,12 +13,12 @@
 \newcommand{\dist}{\operatorname{dist}}
 \title{When a cycle becomes hidden in a multiwell oscillator}
 \author{Zongzheng Zhang\\[2pt]\small Tsinghua University}
-\date{\small OpenRSI Physics Commons, PC-014985}
+\date{\small OpenRSI Physics Commons, PC-014985 \quad $\cdot$ \quad Partial result}
 \begin{document}
 \maketitle
 \begin{abstract}
-For a class of oscillators with energy-dependent damping, we give a finite
-test for hidden attraction. On each family of regular energy ovals, mark the
+For planar multiwell oscillators with energy-dependent damping, we give a
+finite test for hidden attraction from branch, root and sign data. On each family of regular energy ovals, mark the
 zeros of the damping law. A two-sided attracting cycle is hidden exactly
 when another mark separates it from each finite end of its family. A zero
 at a saddle level can fail to separate, even when that level is invariant.
@@ -30,16 +30,12 @@ the effect of counting one-sided attraction at the fold.
 \end{abstract}
 
 \section{Problem and model}
-The question in PC-014985 asks for a class of smooth autonomous flows in
-which hidden attraction can be predicted across a bifurcation without
-sampling initial states. The distinction matters even when continuation
-locates the new cycles accurately. A stable cycle born in a fold may
-be reachable from arbitrarily close to a distant saddle. For background
-on localization, examples in Chua's circuit and the fold mechanism, see
-\cite{GX,SKLC,K}. We solve this question for a class of mechanical
-oscillators. Our test uses the ordering of energy levels \emph{within
-a connected family of ovals}. It does not require the invariant manifolds
-of the dissipative system.
+PC-014985 asks for a criterion on a stated class of flows including
+unstable equilibria and for parameter boundaries without sampling initial
+conditions. We report a partial result for a special class of planar
+oscillators with a mechanical energy function. The examples include
+hyperbolic saddles. For background on localization, Chua's circuit and
+the fold mechanism, see \cite{GX,SKLC,K}.
 
 Let $V\colon\RR\to\RR$ be smooth, tend to $+\infty$ at both ends, and
 have finitely many critical points, all nondegenerate. Critical values
@@ -51,14 +47,25 @@ may coincide. Put
 Here $b$ is smooth and strictly positive, and $p$ is smooth with finitely
 many zeros in the energy range and positive at all sufficiently high
 energies. The data may depend smoothly on a parameter, with the stated
-conditions at each parameter considered. The case $b=1$ belongs to the
-canonical-dissipative framework \cite[eqs.~(3)--(4)]{SET}. We allow
-multiple sign changes of $p$, repeated roots and state-dependent
-strength $b$. In particular the energy balance
+conditions at each parameter considered. We allow repeated roots and
+several sign changes of $p$. The energy balance
 \begin{equation}\label{eq:energy}
  \dot H=-b(x,v)v^2p(H)
 \end{equation}
 need not give a scalar autonomous equation for $H$.
+
+\paragraph{Prior work and contribution.}
+Leonov and Kuznetsov \cite{LK,LKn} connect hidden oscillations to the
+nested cycles of Hilbert's sixteenth problem. An intervening cycle can
+isolate an attracting cycle from equilibria. For $b=1$ our energy law
+has the canonical-dissipative form of Schweitzer, Ebeling and Tilch
+\cite[eqs.~(3)--(4)]{SET}. Villari and Zanolin \cite[Prop.~1]{VZ}
+prescribe multiple cycles in a generalized Li\'enard system by a product
+of factors vanishing at selected energies. These mechanisms are established.
+Here the question is which cycles are hidden when the potential has
+several wells. We prove a two-sided criterion on each connected family
+of regular ovals. It distinguishes a root at a saddle from a regular
+barrier and also tests compact sets attracting a neighborhood.
 
 All forward orbits are bounded and global by \eqref{eq:energy} and
 compactness of sublevels. We work with the forward dynamics and the
@@ -381,7 +388,7 @@ script checks the parameter comparisons, including the endpoint cases.
 OpenAI's Codex assisted in deriving the arguments, preparing the
 manuscript, and writing and testing the accompanying code and Lean proofs.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{9}\small\raggedright
 \bibitem{GX} X. Guan and Y. Xie,
 A review on methods for localization of hidden attractors,
 \emph{Nonlinear Dynamics} \textbf{113} (2025), 22223--22255.
@@ -399,9 +406,28 @@ Saddle-node bifurcation of periodic orbit route to hidden attractors,
 \emph{Physical Review E} \textbf{107} (2023), L052201.
 \href{https://doi.org/10.1103/PhysRevE.107.L052201}{doi:10.1103/PhysRevE.107.L052201}.
 
+\bibitem{LK} G. A. Leonov and N. V. Kuznetsov,
+Hidden attractors in dynamical systems. From hidden oscillations in
+Hilbert--Kolmogorov, Aizerman, and Kalman problems to hidden chaotic
+attractor in Chua circuits, \emph{International Journal of Bifurcation and Chaos}
+\textbf{23} (2013), 1330002.
+\href{https://doi.org/10.1142/S0218127413300024}{doi:10.1142/S0218127413300024}.
+
+\bibitem{LKn} G. A. Leonov and N. V. Kuznetsov,
+On differences and similarities in the analysis of Lorenz, Chen, and Lu systems,
+\emph{Applied Mathematics and Computation} \textbf{256} (2015), 334--343,
+p.~341, note 8.
+\href{https://doi.org/10.1016/j.amc.2014.12.132}{doi:10.1016/j.amc.2014.12.132}.
+
 \bibitem{SET} F. Schweitzer, W. Ebeling and B. Tilch,
 Statistical mechanics of canonical-dissipative systems and applications
 to swarm dynamics (2001).
 \href{https://arxiv.org/abs/cond-mat/0103360}{arXiv:cond-mat/0103360}.
+
+\bibitem{VZ} G. Villari and F. Zanolin, On the qualitative behavior of
+a class of generalized Li\'enard planar systems,
+\emph{Journal of Dynamics and Differential Equations} \textbf{34}
+(2022), 179--207, published online in 2021.
+\href{https://doi.org/10.1007/s10884-021-09984-2}{doi:10.1007/s10884-021-09984-2}.
 \end{thebibliography}
 \end{document}
