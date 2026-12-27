@@ -1,0 +1,8 @@
+name n representatives connected good both histogram((rooted,connected,good,both),frequency)
+square 4 2 8 4 4 histogram [((4, 4, 2, 2), 2)]
+five 5 4 20 18 18 histogram [((8, 8, 6, 6), 1), ((12, 4, 4, 4), 3)]
+six 6 2 4 32 4 histogram [((64, 2, 16, 2), 2)]
+seven 7 1 0 32 0 histogram [((204, 0, 32, 0), 1)]
+eight-I 8 4 8 128 8 histogram [((552, 2, 32, 2), 4)]
+eight-R 8 10 0 0 0 histogram [((192, 0, 0, 0), 4), ((288, 0, 0, 0), 6)]
+nine 9 30 272 272 272 histogram [((368, 16, 16, 16), 1), ((432, 16, 16, 16), 3), ((480, 0, 0, 0), 1), ((480, 16, 16, 16), 4), ((552, 8, 8, 8), 2), ((576, 0, 0, 0), 1), ((648, 8, 8, 8), 4), ((720, 0, 0, 0), 2), ((720, 8, 8, 8), 8), ((792, 8, 8, 8), 2), ((824, 8, 8, 8), 2)]

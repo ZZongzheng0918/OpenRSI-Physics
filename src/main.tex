@@ -1,0 +1,497 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdftitle={Recognizing facet connectivity and pole support of MHV triplet geometries},pdfauthor={Zongzheng Zhang},colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\edge}{\partial_2}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\ex}{\mathcal E}
+\newcommand{\Gr}{\mathrm{G}}
+\title{Recognizing facet connectivity and pole support\\
+of MHV triplet geometries}
+\author{Zongzheng Zhang\\ \small Tsinghua University}
+\date{\small Physics Commons PC-6931}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given a nonzero MHV triplet function, we characterize both existence
+questions by tests on finite graphs. For each representative, orient
+its pair graph acyclically with one prescribed source. Group the resulting
+orientations by the cyclic orders of their triangles. A singleton group
+detects facet connectivity. A second test detects good facets by deleting
+each nonpole edge and finding two short paths, in every orientation of
+one group. A lift to real heights proves that the graph components can
+be realized simultaneously by column signs. The tests avoid enumerating
+Parke--Taylor cells and also decide whether one choice realizes both
+properties. We compare the criteria with explicit cell graphs on 53
+labelled representatives through nine points.
+\end{abstract}
+
+\section{Two diagram criteria}
+
+We use the geometry of Lisitsyn, Oktem, Sherman-Bennett and Trnka
+\cite{LOST}, with one signed copy for each compatible cyclic order
+and as many shared facets as possible. A facet means a codimension-one
+piece. Goodness here asks for a pole of the function on each external
+facet. It makes no assertion about iterated residues at higher
+codimension. All labels remain distinct and fixed.
+
+The input is a set $T$ of $n-2$ unordered triples on $V=[n]$ with
+$f_T\ne0$. For a triple $t$ let $\edge t$ be its three unordered pairs.
+Write $D(S)=\mathop{\triangle}_{t\in S}\edge t$ for symmetric difference,
+and $E(S)=\bigcup_{t\in S}\edge t$ for ordinary union. Form the family
+\begin{equation}\label{eq:family}
+\cS=\left\{ S\subseteq\binom V3 \ \middle|\
+ \begin{gathered}
+ |S|=n-2,\qquad D(S)=D(T),\\
+ \left|\bigcup_{t\in U}t\right|\ge |U|+2
+ \quad\text{for all }\varnothing\ne U\subseteq S
+ \end{gathered}\right\}.
+\end{equation}
+Let $\PP$ be the set of pairs $ij$ on whose divisor $(ij)=0$ the
+function $f_T$ has a pole. Section~\ref{sec:input} gives an exact
+calculation of both inputs from $T$.
+
+If $n=3$, or if \emph{any} $S\in\cS$ has a pair in every triple, return
+yes for both questions, including simultaneous realization. The proof
+of this shortcut is in Section~\ref{sec:signs}. Otherwise, for each $S$
+perform the following construction.
+
+\begin{enumerate}
+\item Form $G=(V,E(S))$. Choose any root $r$. Let $\cH$ consist of the
+acyclic orientations $H$ of $G$ with $r$ as their unique source. Record
+a signature $\sigma(H)$ with one bit per $t\in S$. Read the order
+induced by $H$ on the three vertices of $t$ cyclically, and record
+whether it agrees with their increasing cyclic order. Every triangle in
+$S$ is a clique, so these bits are unambiguous.
+\item For each edge $i\to j$ of $H$, remove that edge. Give each
+remaining edge two arcs, length $1$ along its orientation and $0$
+against it. Write $d_{ij}$ for directed shortest distances in this
+network. Mark $ij$ when
+\begin{equation}\label{eq:mark}
+ d_{ij}(j,i)>0\qquad\text{or}\qquad d_{ij}(i,j)>1 .
+\end{equation}
+Let $\ex(H)$ be the set of marked unordered pairs. For the second
+question one may skip testing pairs in $\PP$.
+\item For a bit vector $s$, compute
+\[
+ C_S(s)=\#\{H\in\cH:\sigma(H)=s\},\qquad
+ \bad_S(s)=\bigcup_{\substack{H\in\cH\\\sigma(H)=s}}
+                     \bigl(\ex(H)\setminus\PP\bigr).
+\]
+\end{enumerate}
+
+\begin{theorem}\label{thm:main}
+After the shortcut above, the answers are given by the following tests.
+\begin{enumerate}
+\item[(i)] A facet-connected geometry exists if and only if
+$C_S(s)=1$ for some $S\in\cS$ and some $s$.
+\item[(ii)] A geometry with good facets exists if and only if
+$C_S(s)>0$ and $\bad_S(s)=\varnothing$ for some $S\in\cS$ and some $s$.
+\end{enumerate}
+Both properties hold for the same choice precisely when the same $S,s$
+pass both tests. More precisely, for each nonempty signature the number
+of components through facets is $C_S(s)$, and the labels of all external
+facets without poles form $\bad_S(s)$.
+\end{theorem}
+
+The obstructions are concrete. Disconnection means two different
+rooted orientations agree on \emph{every} prescribed triangle.
+A nonpole $i\to j$ is harmless in an orientation exactly when the
+remaining graph has a directed $i$-to-$j$ path in $H$ and also an
+$i$-to-$j$ walk using at most one forward edge, all others backward.
+The first path is the reversal of a zero-length return walk in
+\eqref{eq:mark}. These conditions quantify over the whole signature
+for goodness. One favorable component can coexist with a bad one.
+
+The connection with toric graphic arrangements is useful here.
+Source flips and toric chambers are classical \cite{DMR}, as is the
+connection of toric linear extensions with sums of Parke--Taylor
+terms \cite{Cat}. We give a direct proof to keep track of the
+particular triangle constraints, the simultaneous signs in the
+real Grassmannian, and the exact pole test.
+
+\section{Representatives and pole labels}\label{sec:input}
+
+We use the nonvanishing criterion (62) and Theorem~3 of \cite{LOST}
+in the arXiv version. Together they identify \eqref{eq:family} with
+the labelled equivalence class under sphere moves. The function is
+common up to an irrelevant overall sign. In particular the same pole
+set serves all representatives. The arithmetic and graph arguments
+below are independent of the method of listing the class.
+
+Here is a shorter search than trying arbitrary sets of triples.
+Maintain a partial set $R$ satisfying the subset inequalities and
+the residual $D(T)\triangle D(R)$. For a nonempty residual choose
+its least pair in a fixed order. Branch over each unused triple
+containing that pair, retaining the inequalities and $|R|\le n-2$.
+Discard repeats of the same $R$. At empty residual output $R$ exactly
+if $|R|=n-2$, and stop the branch.
+
+To check completeness, any completion must use a remaining triple
+covering the chosen pair. Also, no nonempty family satisfying the
+subset inequalities can have empty parity. Indeed, choose an
+occurring vertex $v$. In its link graph each triple containing $v$
+contributes the edge on the other two vertices. Empty parity would
+give even degree at each link vertex. A nonempty simple graph of
+this kind contains a cycle of length $k$, giving $k$ triples on just
+$k+1$ labels. This contradicts \eqref{eq:family}. Apply this argument
+to the unchosen part of any proposed completion.
+
+For a pole test, put the generic columns in the form $(1,x_i)^t$
+and write $(ij)=x_j-x_i$. Indeed the discarded column factors are
+nonzero on a dense chart and restore only monomials by homogeneity.
+For the triple $(i,j,k)$ put $(jk),(ki),(ij)$ into columns $i,j,k$
+of a row zero elsewhere. Let $M$ be the resulting matrix for $T$
+with columns $a,b$ deleted, and $\Delta=\det M$. The triplet formula
+of \cite{LOST}, Sec.~3, gives, up to sign,
+\[
+ f_T=\frac{\Delta^2}{(ab)^2\prod_{(i,j,k)\in T}(ij)(jk)(ki)} .
+\]
+If $m_{ij}$ counts the input triples containing $ij$, then
+\begin{equation}\label{eq:poles}
+ ij\in\PP\quad\Longleftrightarrow\quad
+ m_{ij}+2\mathbf 1_{\{i,j\}=\{a,b\}}
+        -2\,\operatorname{ord}_{x_j-x_i}\Delta>0 .
+\end{equation}
+This uses the generic order along an irreducible divisor, so accidental
+zeros on a smaller stratum do not affect the answer. Any deleted pair
+is allowed. For $n\ge3$ one can avoid deleting exactly the tested pair,
+which also proves $\PP\subseteq E(S)$ for each representative.
+A Parke--Taylor expansion gives at most simple poles for $n\ge 3$.
+
+\section{Cyclic words, lifts and rooted orientations}
+
+Fix $S$. Its graph $G$ is connected. In fact, in each component
+carrying triples their number is at most the number of vertices
+minus two by \eqref{eq:family}. Summing and using $|S|=n-2$ leaves
+room for just one component and no isolated vertices. Each edge
+belongs to a triangle.
+
+Take cyclic words of the $n$ labels, modulo rotation, retaining the
+direction of traversal. Give each word the signature of its cyclic
+orders on $S$. Define a graph on these words by swapping cyclic
+neighbors whose pair is outside $E(S)$. Indeed, swapping neighbors
+reverses precisely the triples containing both of them.
+We call these swaps \emph{ordinary adjacencies}.
+
+For $H\in\cH$ consider the open convex set in the chart $x_r=0$
+\begin{equation}\label{eq:lift}
+ P_H=\{x\in\mathbb R^V:x_r=0,\quad 0<x_j-x_i<1
+                 \text{ for each }i\to j\text{ in }H\}.
+\end{equation}
+Here the variables are heights, independent of the affine variables
+in \eqref{eq:poles}. Take the rank in any topological order, starting
+at zero, divided by $n$ to obtain a point. Fractional parts on the
+oriented unit circle give a cyclic word whenever they are distinct.
+Its signature is $\sigma(H)$ since the three heights of a prescribed
+triangle increase in their topological order within a span less than
+one.
+
+\begin{lemma}\label{lem:lift}
+The components under ordinary adjacencies are indexed bijectively by
+$\cH$. The words of the component indexed by $H$ are exactly the
+words obtained from $P_H$. For a fixed word and $H$, the integral
+parts of its lifts are unique.
+\end{lemma}
+
+\begin{proof}
+Cut any word at $r$ and direct all edges forward, giving an acyclic
+orientation with $r$ a source. If another vertex $v$ is a source,
+all preceding letters are nonneighbors of $v$. Commute it to the
+front and rotate it to the end. This flips the source to a sink,
+keeping $r$ first. This procedure terminates. Along each initially
+directed edge the two endpoints must flip alternately starting at
+the tail, so their flip counts differ by at most one. The root
+never flips. Connectivity bounds every count by graph distance
+from $r$. Thus the word is joined by swaps to a topological order
+of some $H\in\cH$. All topological orders of a fixed $H$ are joined
+by swaps. To match a target order, move its next desired vertex
+left across the intervening letters, which have no edge to it
+since their relative order changes.
+
+Suppose a word has a lift in $P_H$. Move two neighboring nonedge
+labels past each other on the circle, with no other collision. Lift
+their paths continuously, subtracting the root height simultaneously
+from all heights if necessary. No edge difference crosses an integer,
+so the path remains in $P_H$. This proves that every word in the
+component of a topological order lifts.
+
+For uniqueness, two realizations of the same word in $P_H$ and
+$P_{H'}$ may first be given identical fractional parts. Apply to
+one set of heights a strictly increasing piecewise linear map
+$g$ fixing $0$ and obeying $g(t+1)=g(t)+1$, matching the points in
+$[0,1)$. This preserves integral parts and all strict inequalities.
+Then $b=x'-x$ is integer-valued. On each $i\to j$ in $H$ we have
+$b_j\le b_i$, since $x_j-x_i>0$ while $x'_j-x'_i<1$ whichever way
+$H'$ directs the edge. On $H'$ the opposite monotonicity holds.
+Each rooted orientation has a path from $r$ to every vertex, by
+following incoming edges backwards until a source is reached.
+As $b_r=0$, we get $b=0$ and $H=H'$. In particular a word obtained
+from $P_H$ can only reduce by the first paragraph to $H$, proving
+the reverse inclusion and the last claim.
+\end{proof}
+
+\section{Simultaneous signs and the exceptional case}\label{sec:signs}
+
+The cell and adjacency description in \cite{LOST}, Secs.~5.1--5.2,
+can be seen using the column directions on $\mathbb{RP}^1$. A generic
+facet is a collision of two neighboring directions. A zero column
+imposes two equations, and coinciding additional directions impose
+further equations. At a generic collision the two sides exchange
+the pair, with their signed rays continued through the wall. Reading
+the projective circle with the opposite orientation reverses the
+whole word. Such a reversal \emph{after} exchanging the pair can
+preserve a fixed signature only if every triple contains the pair.
+Thus outside the shortcut case the ordinary adjacencies give an
+upper bound on all possible gluings, even if one allows for a
+reversal in comparing charts.
+
+For a word in the component of $H$, use the columns
+\[
+ u_i=(\cos(\pi x_i),\sin(\pi x_i))^t
+\]
+at a generic lift. In the increasing order of fractional parts the
+column signs relative to positive representatives are
+$(-1)^{\lfloor x_i\rfloor}$. They depend only on the word by
+Lemma~\ref{lem:lift}. One can use $r$ and any fixed neighbor of $r$
+as the two positive anchor labels, since each such neighbor has
+height in $(0,1)$. In particular this construction is compatible
+with a common chart for all components. Along the swap path in the
+lemma the columns continue across the collision, with the appropriate
+sign change when passing the cut. Positive radial lengths are free.
+Every ordinary adjacency is therefore realized simultaneously.
+As there is precisely one other side at each generic facet, maximizing
+the number of adjacencies realizes all these gluings. All remaining
+facets are collisions on edges of $G$. This proves the component
+assertion and reduces the other assertion to marking the possible
+edge collisions.
+
+For completeness, if the same pair $a,b$ occurs in every triple,
+then $S$ consists of $abv$ for each remaining $v$. For $n\ge4$ split
+the remaining labels into two nonempty parts. Choose the orientations
+so that one part lies on the open arc from $a$ to $b$ and the other on
+the complementary open arc. The compatible words permute these parts
+independently. Adjacent swaps within each part connect the words and
+glue simultaneously by the lift construction. No word puts $a,b$
+next to each other, so no additional reversed adjacency is possible.
+The only external facets involve one of $a,b$ and one remaining
+label. Deleting $a,b$ in the determinant gives
+\[
+ f_S=\pm\frac{(ab)^{n-4}}{\prod_{v\ne a,b}(av)(bv)} .
+\]
+All those facets have poles. For $n=3$ the sole triple simply gives
+one positive cell with the three indicated poles.
+
+\section{Which pair collisions are exposed?}
+
+\begin{lemma}\label{lem:wall}
+For $H\in\cH$ and $i\to j$ an edge, some word in its component
+puts $i,j$ next to one another exactly when \eqref{eq:mark} holds.
+\end{lemma}
+\begin{proof}
+An adjacent pair can be brought to coincidence along its empty arc
+with no further collisions. Lift the motion as before. Its endpoint
+satisfies $x_j-x_i=0$ or $1$, with all other graph inequalities
+strict. Conversely, suppose one of these equations is attained
+with the other edges strict. In a small relatively open neighborhood
+on that affine wall, avoid every other integer difference. This is
+possible because the other coincidence hyperplanes are locally
+finite and none contains that wall. Moving slightly towards a point
+of $P_H$ now gives a word with $i,j$ adjacent, including the case
+of adjacency across the cut.
+
+To test either equation, write it as $x_b-x_a=c$ with
+$(a,b,c)=(i,j,1)$ or $(j,i,0)$. The other strict inequalities are
+precisely $x_v-x_u<w(u,v)$ on the remaining arcs in the test.
+Deleting the edge leaves a connected graph because there is a
+triangle through it. Distances are finite. Any path from $a$ to
+$b$ gives a strict upper bound on $x_b-x_a$ by summing along the
+path. Thus we require $d_{ij}(a,b)>c$.
+
+For sufficiency the potential $y_v=d_{ij}(a,v)$ satisfies the weak
+arc inequalities by the triangle inequality. Translate by $-y_r$
+to center it. Its difference between $b$ and $a$ is strictly
+greater than $c$, whereas any point of $P_H$ gives a difference
+strictly less than $c$. At an interior point of the segment between
+them equality is attained while every remaining arc inequality is
+strict. The two possible tests give exactly \eqref{eq:mark}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The allowed representatives are exactly \eqref{eq:family}.
+For a fixed representative the compatible words for an orientation
+are precisely the words of its signature. By Lemma~\ref{lem:lift}
+and Section~\ref{sec:signs} the corresponding rooted orientations
+count the facet components after maximal gluing. In each component
+the external facet labels are exactly $\ex(H)$ by
+Lemma~\ref{lem:wall}. The generic pole order is the same on each
+open piece of a given pair divisor by \eqref{eq:poles}.
+Taking the union of the nonpole labels over all components gives
+$\bad_S(s)$. This proves all three tests.
+\end{proof}
+
+\section{Cost, examples and checks}
+
+For a fixed representative with pole set known, choose a vertex of
+maximum degree $\delta$ as root. There are at most
+$2^{|E(S)|-\delta}\le 2^{3(n-2)-\delta}$ assignments before testing
+acyclicity and source uniqueness. Each surviving assignment takes
+polynomial work for its signature and all the distance tests. One
+may store the counts and unions in a binary tree keyed by the bits
+of the signature. This single-exponential bound is for one
+representative. It does not count the search in \eqref{eq:family}
+or polynomial expansion of the determinant.
+
+\paragraph{A small cycle space.}
+There is a useful consequence that bypasses even the rooted search
+for connectivity. If a representative has $|E(S)|=2n-3$, every
+nonempty signature is connected. Indeed the $n-2$ prescribed triangle
+cycles, with arbitrary directions, are linearly independent over
+$\mathbb R$. They are already independent modulo two by the link
+argument of Section~\ref{sec:input}, so some maximal minor is odd.
+The graph cycle space has dimension $|E(S)|-n+1$ by connectivity.
+In particular $2n-3$ is the minimum possible number of edges, and
+at equality these triangles span the cycle space.
+
+To see why this gives connectivity, encode a rooted orientation
+by the antisymmetric edge function taking value $1$ along an arrow
+and $-1$ against it. The sum around any prescribed triangle in a
+fixed traversal is $1$ or $-1$ according to the signature.
+For two orientations of equal signature, the difference of their
+edge functions sums to zero on all cycles by the spanning property.
+It is a gradient, obtained by integrating along paths from $r$.
+Taking the first function minus the second, its potential is
+nondecreasing along the first orientation and nonincreasing along
+the second. Both reach every vertex from $r$, so the potential is
+constant and the orientations coincide.
+
+Here is a small illustration of the two distances. For $S=\{123,134\}$
+use root 1 and order $1234$. Edge $13$ is a nonpole. On deleting it,
+the return route $3,2,1$ has length zero and $1,4,3$ has length one.
+The pair is hidden on both sides. In the order $1243$ the return
+still has length zero but both outward routes have length two, so
+the pair is exposed. These are the two different behaviors of the
+square discussed in \cite{LOST}.
+
+The table gives results of the supplementary exact calculation.
+Digits grouped in threes denote triples. The examples include the
+counterexamples and test cases discussed in \cite{LOST} and PC-6931.
+The columns $A,B,J$ count pairs $(S,s)$ passing the singleton test,
+the nonempty good-facet test and their conjunction. We count labelled
+sets, keeping opposite signatures distinct. For uniformity we report
+the \emph{ordinary swap tests} even on the first two inputs where
+a representative with a common pair permits the existence shortcut.
+The existence answers there follow independently from the split-arc
+construction.
+\begin{center}
+\small
+\begin{tabular}{clrrrr}
+\toprule
+$n$ & Input & $|\cS|$ & $A$ & $B$ & $J$\\
+\midrule
+4 & 123 134 & 2 & 8 & 4 & 4\\
+5 & 123 134 135 & 4 & 20 & 18 & 18\\
+6 & 123 345 156 246 & 2 & 4 & 32 & 4\\
+7 & 123 145 167 246 357 & 1 & 0 & 32 & 0\\
+8 & 123 345 567 178 248 468 & 4 & 8 & 128 & 8\\
+8 & 123 124 125 346 357 458 & 10 & 0 & 0 & 0\\
+9 & 125 235 345 146 137 578 679 & 30 & 272 & 272 & 272\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular the seven-point example separates the two properties.
+For the nine-point input there are 272 joint witnesses counted this
+way, and the two tests select the very same pairs $(S,s)$ on this
+input. The second eight-point example fails both existence tests
+over its entire equivalence class.
+
+The program \texttt{checks/verify.py} recomputes the common pole set
+on every representative and independently builds the cyclic-word
+graph using all permutations after a fixed first letter. It compares
+the number of components and the set of nonpole boundary labels
+\emph{at every signature} with the rooted-orientation computation.
+The two procedures share the determinant subroutine. The enumeration
+covers 4,840 signatures counted with their representatives and
+1,281,228 words counted with their representatives. These checks
+serve as tests of the implementation. The general proof does not
+use their outcomes.
+
+\clearpage
+\subsection*{A nine-point witness by hand}
+Take the input representative itself. Use cyclic order $173$ on
+$137$ and increasing cyclic order on the other six triples. With
+root $1$, a topological order is $127389456$. To see uniqueness,
+write $i<j$ for precedence in any topological order. The three
+triangles through $1$ give
+\[
+ 2<5,\qquad 7<3,\qquad 4<6.
+\]
+The first comparison forces $2<3<5$ on $235$, and then $3<4<5$
+on $345$. Hence $7<5$ and $7<6$, forcing $7<8<5$ and $7<9<6$
+on the last two triangles. Every graph edge now has a direction,
+and every vertex is reached from $1$. Thus the signature group is
+a singleton.
+
+Delete columns $1,5$ from the triplet matrix. In row order
+$125,235,345,137,146,578,679$ the successive pivots are in columns
+$2,3,4,7,6,8,9$. Up to sign the determinant is
+\[
+ (15)(25)(35)(13)(14)(57)(67).
+\]
+By \eqref{eq:poles}, the six nonpole edges in the pair graph are
+exactly those below. Each row gives a directed path from tail to
+head whose reversal costs zero, followed by a walk from tail to
+head of cost one. Neither uses the edge being tested.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Edge & Directed path & One forward step\\
+\midrule
+$1\to 3$ & $123$  & $153$\\
+$1\to 4$ & $134$  & $154$\\
+$2\to 5$ & $235$  & $215$\\
+$3\to 5$ & $345$  & $315$\\
+$7\to 5$ & $785$  & $715$\\
+$7\to 6$ & $796$  & $716$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus all six edges are hidden, and this one orientation witnesses
+both properties. The script \texttt{checks/witness.py} recovers the
+same signature and distances.
+
+\paragraph{Verification scope.}
+OpenAI Codex assisted in the analysis, computations and writing. We request independent review.
+
+
+The Lean supplement \texttt{formal/Facet.lean} proves the strict walk
+bound and the two wall tests in Lemma~\ref{lem:wall} given the
+distance potentials and attaining walks. The file \texttt{formal/Root.lean} checks
+uniqueness of aligned lifts and the orientation argument given a gradient.
+The formalization excludes the Grassmannian model, the equivalence theorem, the construction
+of shortest paths, or the full classification.
+
+\begin{thebibliography}{9}
+\bibitem{LOST}
+A.~Lisitsyn, U.~Oktem, M.~Sherman-Bennett and J.~Trnka,
+\emph{Grassmannian Geometries for Non-Planar On-Shell Diagrams},
+\href{https://arxiv.org/abs/2512.25005v1}{arXiv:2512.25005v1}.
+See in particular equations (42), (49), (62), Theorem~3 and Section~5.
+
+\bibitem{DMR}
+M.~Develin, M.~Macauley and V.~Reiner,
+\emph{Toric partial orders},
+\href{https://arxiv.org/abs/1211.4247}{arXiv:1211.4247}.
+
+\bibitem{Cat}
+E.~Catania,
+\emph{A Toric Analogue for Greene's Rational Function of a Poset},
+\href{https://arxiv.org/abs/2409.04907}{arXiv:2409.04907}.
+\end{thebibliography}
+\end{document}

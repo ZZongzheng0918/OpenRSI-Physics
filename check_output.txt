@@ -1,0 +1,13 @@
+PC-6931 | local verification summary
+
+no checking program for this problem
+
+The catalog specifies expert review. No official machine verification level is claimed.
+
+Python 3.12.14, standard library replay with -I -B
+7 test cases, 53 labelled representatives, 4840 signatures and 1281228 cyclic words counted with representatives. Separate nine-point witness passed. See records/examples.txt and records/witness.txt.
+
+Lean 4.35.0 with Mathlib
+Facet.lean and Root.lean compiled. 7 theorems, 7 explicit axiom reports.
+Reported axioms are contained in propext, Classical.choice and Quot.sound.
+See records/lean.txt and records/root-lean.txt. The README describes the boundary of the formal proofs.
