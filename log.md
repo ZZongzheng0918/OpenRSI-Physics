@@ -6,7 +6,7 @@ This is a selected technical record of the AI-assisted work. Dates and times ref
 
 ## Result
 
-Theorem 1 gives a differential condition for a k-mirror product on a prescribed open ray domain. Theorem 2 removes the auxiliary smooth fields using a hierarchy of finite real polynomial feasibility tests with common integer bounds. Taking the union over finite lengths gives the requested characterization.
+**Partial result.** Theorem 3 reduces a local factorization by two reflections with nonzero intervening flight to a search over two scalar constants. Each candidate must pass a differential test on the whole ray neighborhood. Theorem 5 constructs, for any given finite mirror germ, a smooth symplectic germ with the same derivatives of every order at the central ray and no finite realization on any neighborhood. This applies in particular to one plane reflection.
 
 ## Milestones
 
@@ -14,6 +14,13 @@ Theorem 1 gives a differential condition for a k-mirror product on a prescribed 
 * 04:24:28 — Saved the final formal reflection identities.
 * 04:27:47 — Added rational moving-ray checks against fixed planes.
 * 04:28:39–04:29:09 — Revised the quantifiers and curvature test after independent review. Rebuilt the eight-page paper.
+
+## Revision after [review of #10218](https://github.com/OpenRSI-Foundation/physics-commons/issues/10218#issuecomment-8118791361)
+
+* 13:27–13:30 UTC — Read the review and checked the cited preprint's theorem, parameter count and finite-jet corollary against its TeX source. Revised the scope to a partial result. The first release did not cite this work. The revision attributes the count and analytic obstruction explicitly.
+* Theorem 5 now states the smooth full-jet assertion for any finite mirror germ. The final step composes with that germ and uses the inverse word on restricted transverse patches. The positive-flight claim follows from impossibility even when signed flights are allowed.
+
+**Relation to prior work.** [Zirun Nie, *The reflection complexity of symplectic jets*, v1.0, 10 December 2026](https://github.com/GhoulRabbit/optical-reflection-complexity/blob/0e0a5bdbccb5de8f1a58897619b121120e691c7d/paper.tex) already gives the parameter count (Lemma 4.1) and an analytic germ with no finite smooth realization (Theorem 1.1). Proposition 4 restates the count in rational ray coordinates. Nie treats matching a prescribed finite jet. The flat construction in Section 5 keeps a single realizable germ's full jet while forcing obstructions at nearby rays.
 
 ## Independent review and attempted counterexamples
 
@@ -24,7 +31,7 @@ Theorem 1 gives a differential condition for a k-mirror product on a prescribed 
 
 ## Scope and replay
 
-The general criterion involves the existence of sequences of integer bounds. It gives no finite stopping guarantee. The two-constant test assumes a nonzero intervening flight. The paper separates line-map composition, strictly forward flights and additional visibility conditions for installed patches.
+**What remains open.** For general lengths, Theorem 1 retains unknown impact points and directions. Theorem 2 retains infinitely many unknown integer bounds and gives no guarantee of finite termination. These equivalent feasibility formulations leave the general recognition problem open. The paper distinguishes signed flights, positive flights and additional visibility conditions for installed patches.
 
 Sixteen Lean theorems verify vector identities, impact parameters, the invariant quadratic expression, the first variation and the last tangency implication for curves. The global embedding, compactness, transport, jet obstruction and smooth germ construction are written arguments.
 

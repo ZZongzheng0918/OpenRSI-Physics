@@ -2,7 +2,7 @@ PC-13209 | Supplementary local checks
 
 no checking program for this problem
 
-Expert assessment requested for the written solution.
+Partial result. Expert assessment requested for the written arguments.
 Python 3.12.14, standard library, assertions enabled
 313 rational optical configurations and 20 degree counts passed.
 Lean 4.35.0, Mathlib, 16 theorems checked with explicit axiom reports.

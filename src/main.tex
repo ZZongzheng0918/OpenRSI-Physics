@@ -4,7 +4,7 @@
 \usepackage[margin=25mm,headheight=15pt,headsep=7mm]{geometry}
 \definecolor{sea}{RGB}{0,100,96}
 \definecolor{ink}{RGB}{25,45,73}
-\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,pdftitle={Finite mirror realizations of optical maps},pdfauthor={Zongzheng Zhang}]{hyperref}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,pdftitle={Two reflections and a smooth obstruction to finite mirror realization},pdfauthor={Zongzheng Zhang}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea}GEOMETRIC OPTICS}
 \fancyhead[R]{\small\sffamily\color{ink}PHYSICS COMMONS \quad PC-13209}
@@ -46,15 +46,15 @@
 \newtheorem{lem}[thm]{Lemma}
 \begin{document}
 \begin{center}
-{\LARGE\bfseries\color{ink}Finite mirror realizations of optical maps}\\[6pt]
-{\large Contact tests on ray space, two reflections and jet obstructions}\\[9pt]
+{\LARGE\bfseries\color{ink}Two reflections and a smooth obstruction}\\[6pt]
+{\large Partial results on exact finite mirror realization}\\[9pt]
 Zongzheng Zhang \quad $\cdot$ \quad Tsinghua University\\[1pt]
-27 December 2026
+27 December 2026 \quad $\cdot$ \quad Revised after review
 \end{center}
 
-\textbf{Abstract.} We give necessary and sufficient tests for a smooth map of open sets of oriented lines to be a product of finitely many transverse mirror reflections. A differential condition on incidence points recovers each reflecting hypersurface, including its single-intersection property on the prescribed domain. We eliminate the unknown smooth fields by a hierarchy of finite polynomial tests on sampled input and output lines with common integer bounds. For two separated reflections the entire local search reduces to two real constants and transport by a two-dimensional linear system computed from the map. Finally a quantitative jet obstruction gives an analytic symplectic germ outside every finite length, and a smooth nonoptical germ with the same infinite jet as a plane reflection.
+\textbf{Abstract.} We give two partial results on exact optical realization. For two separate impacts the local search reduces to two scalar constants and a linear transport system computed from the ray map. A second result concerns arbitrary finite length. We construct a smooth symplectic germ with exactly the same derivatives of every order at the central ray as one plane reflection, yet admitting no finite realization on any neighborhood. The construction uses the jet count and analytic obstruction of Nie \cite{Nie}. For general lengths we also give equivalent incidence and compactness formulations. Both retain auxiliary unknowns. A direct test on the given map for arbitrary lengths remains open.
 
-\secx{The problem and the form of the answer}
+\secx{The problem and the scope of the results}
 Write a ray as $(q,u)$ with $|u|=1$, $q\cd u=0$. Its points are $q+t u$, $t\in\R$. Put $m=d-1\ge1$ and
 \[
  \cL=\{(q,u)\},\qquad \lambda=-q\cd\df u,\qquad \omega=\df\lambda .
@@ -63,12 +63,12 @@ Indeed $u\cd\df(q+t u)=\lambda+\df t$. We are given a smooth local symplectomorp
 
 We use the problem's convention of a smooth embedded reflecting patch meeting each incident line transversely once. Different connected parts of one smooth hypersurface may be used. For the map convention, reflection acts on the entire oriented line. For successive physical impacts require positive distances between impacts. We give both tests, and describe how to enforce unobstructed flight if all the patches are physically present together. For germs one can shrink the ray neighborhood. The prescribed-domain tests do not allow shrinking.
 
-\textbf{Main criteria.}
-For each $k\ge1$, Section~2 gives the geometric test and Section~3 a test using only the values of $\Phi$, an integer sequence and finite real polynomial inequalities. Take the union over $k$ and include the identity only if the empty word is allowed. This matters on large domains. On $U=\cL$, for instance, a line through two distinct patch points precludes a first mirror meeting every line only once. This is a countable-level characterization, with no bound on the regularity constants or claim of a terminating algorithm for arbitrary smooth data. Section~4 eliminates the last two impacts by projective transport. Section~5 proves that even the full jet at the central ray cannot suffice in the smooth category.
+\textbf{Scope of the reduction.}
+Theorem~\ref{th:contact} retains unknown impacts and directions. Theorem~\ref{th:samples} trades these fields for infinitely many unknown integer bounds, with no deciding finite level guaranteed. Both describe feasibility for a given length. Taking their union leaves the recognition problem open. Theorem~\ref{th:ric} removes the unknown functions for two reflections with nonzero flight. It requires a differential identity on a neighborhood. Theorem~\ref{th:flat} explains why even all derivatives at one ray cannot decide smooth realization.
 
 \newpage
-\secx{A criterion on incident rays}
-Use $x\in U$ for the input. Seek smooth vector fields $X_1,\ldots,X_k$ and $u_1,\ldots,u_{k-1}$ on $U$, with $u_0=u$, $u_k=w$ and $X_0=q$. Write $\Pi_b=I-bb^{\mathsf T}$ for a unit $b$, and $n_i=u_{i-1}-u_i$. The following equations contain no mirror graphs or reflected-line maps:
+\secx{Incidence as an auxiliary system}
+Use $x\in U$ for the input. Seek smooth vector fields $X_1,\ldots,X_k$ and $u_1,\ldots,u_{k-1}$ on $U$, with $u_0=u$, $u_k=w$ and $X_0=q$. Write $\Pi_b=I-bb^{\mathsf T}$ for a unit $b$, and $n_i=u_{i-1}-u_i$. The auxiliary fields encode impact positions and intermediate directions.
 \begin{align}
  &|u_i|=1,\quad n_i\ne0,\qquad
  \Pi_{u_{i-1}}(X_i-X_{i-1})=0,\qquad
@@ -111,8 +111,8 @@ Here solve $q+t u=p+s w$. For $u\ne\pm w$ the only possibility is
 \]
 Require $u\ne w$, a dense nonparallel set and smooth extension of this $t$ across $u=-w$. Check \eqref{eq:align}--\eqref{eq:one} for $X_1=q+t u$. Density is necessary since on an open antiparallel set incidence would give $p=q$, reversing the symplectic form. Thus the extension, if it exists, is unique.
 
-\secx{A characterization by finite point data}
-We eliminate all auxiliary smooth fields from the test. Uniform bounds across finite tests prevent loss of regularity, transversality or single incidence.
+\secx{A hierarchy of finite sampling problems}
+For each fixed choice of bounds, a finite level uses only finitely many variables. Unknown bounds across all levels replace the auxiliary smooth fields.
 
 Cover $U$ by interiors of compact coordinate boxes $K_j\subset U$, $j\ge1$. In each enumerate all points with rational normalized unit-cube coordinates. Let $S_N$ be the union of the first $N$ points from each of the first $N$ lists, identifying coincident rays. Write $Y$ for the tuple of unknown vectors in Section~2. At level $N$ put separate real variables $Y(x)$ at the finitely many $x\in S_N$.
 
@@ -229,15 +229,15 @@ For separated last impacts it suffices to choose $k-2$ unit direction fields on 
 \]
 As above, use the radial ordinary differential equation from one scalar value and check its full differential. Set $X=a+t b$ and the next line to $(\Pi_v X,v)$. This constructs a local diffeomorphism at each step by the rank argument of Theorem~\ref{th:contact}. Its pullback of $\lambda$ differs from the initial form by an exact form, by the single-impact identity $b\cd\df X=v\cd\df X$. Apply Theorem~\ref{th:ric} to the last two steps using these incoming data pulled back to the same domain, replacing $\lambda$ on the right of \eqref{eq:action} by the corresponding pullback. On a general domain require path independence for every prefix equation, using one initial value per component at each step. Check all flights and global conditions, including incidence between distinct components. This is an alternative to the point tests, with functional unknowns for $k>2$.
 
-\secx{Quantitative obstructions and two counterexamples}
-The dimension heuristic for mirrors is classical \cite{PTT,survey}. Here is a bound that detects individual germs. Use a rational stereographic chart $u=u(x)$ and the covector $y=-D u(x)^{\mathsf T}q$. Then
+\secx{A smooth obstruction invisible to the full jet}
+Nie \cite[Lemma 4.1 and Theorem 1.1]{Nie} gives the parameter count below and an explicit analytic germ with no finite smooth realization. Neither is claimed as new. We give the count in rational charts to use it at a sequence of nearby rays. Use a rational stereographic chart $u=u(x)$ and the covector $y=-D u(x)^{\mathsf T}q$. Then
 \[
  q=-D u(x)\big(D u(x)^{\mathsf T}D u(x)\big)^{-1}y,\qquad
  \lambda=y\cd\df x .
 \]
 Both chart directions are rational. Use a similar target chart $(X,Y)$ in this section only.
 
-\begin{prop}[Jet cost]\label{pr:jet}
+\begin{prop}[Jet count after Nie]\label{pr:jet}
 At a rational source point the entries of the order-$r$ jet of a $k$-mirror map in these coordinates, including its value, generate a field of transcendence degree over the rationals at most
 \begin{equation}\label{eq:bound}
  k\binom{m+r+1}{m}.
@@ -248,11 +248,11 @@ The same holds for coefficients of degrees $1$ through $r+1$ in its type-two gen
 At the central ray of each step adjoin its signed impact parameter and the derivatives of orders $1,\ldots,r+1$ of the mirror graph in a coordinate direction in which its normal has nonzero component. Center the graph at the impact, known after adjoining the parameter. This costs $\binom{m+r+1}{m}$ scalars including the parameter. Implicit differentiation of the intersection through order $r$ uses field operations only. The highest unknown derivative at each stage has nonzero transverse coefficient. Reflection uses the graph normal through the rational expression $2(b\cd n)n/(n\cd n)$. Projecting to the foot is rational too. Induction and chart changes prove the bound. For $\df S=y\cd\df x+X\cd\df Y$, jet reversion uses only field operations by repeated differentiation of the inverse identity, so reading off the nonconstant coefficients of $S$ costs no additional scalars.
 \end{proof}
 
-\begin{thm}[Analytic and flat obstructions]\label{th:flat}
-In every $d\ge2$ there is a real analytic local symplectomorphism outside all finite reflection lengths. There is also such a smooth germ whose full jet equals that of one plane reflection at the central ray.
+\begin{thm}[Full jet of a realizable germ]\label{th:flat}
+In every $d\ge2$, given any finite transverse mirror germ $R$, there exists a smooth symplectic germ with the same full jet at its central ray that admits no finite reflection word on any neighborhood. In particular $R$ can be one plane reflection.
 \end{thm}
 \begin{proof}
-With $z=(x,Y)$ near zero take
+First prepare the analytic ingredient of Nie's obstruction, using a different coefficient choice. With $z=(x,Y)$ near zero take
 \[
  S(x,Y)=x\cd Y+H(z),\qquad H(z)=\sum_{|\nu|\ge3} c_\nu z^\nu .
 \]
@@ -262,14 +262,18 @@ The series converges near zero. The relations $y=S_x$, $X=S_Y$ define an analyti
 \begin{equation}\label{eq:count}
  \binom{2m+r+1}{2m}-\binom{2m+2}{2m},
 \end{equation}
-which outgrows \eqref{eq:bound} for every fixed $k$. This proves the first assertion.
+which outgrows \eqref{eq:bound} for every fixed $k$. Thus this analytic ingredient already lies outside every finite length, as in \cite[Theorem 1.1]{Nie}.
 
-For the second choose centers $z_j=2^{-j}e_1$ along an $x$ coordinate and radii $\rho_j=2^{-j-4}$ for sufficiently large $j$. Replace $H$ by
+For the smooth construction choose centers $z_j=2^{-j}e_1$ along an $x$ coordinate and radii $\rho_j=2^{-j-4}$ for sufficiently large $j$. Replace $H$ by
 \[
  \widetilde H(z)=\sum_j 2^{-j^2}\chi((z-z_j)/\rho_j)\,H(z-z_j),
 \]
-where $\chi$ is smooth, supported in the unit ball and equal to one near zero. The supports are disjoint. Each fixed order $b$ of derivatives is bounded on ball $j$ by $C_b 2^{-j^2}\rho_j^{-b}$, giving smooth extension flat at zero. The generated symplectic map has the identity jet there by implicit differentiation. At the rational centers the local Taylor coefficients of degrees at least three are the original ones times a nonzero rational factor. Each center is fixed, so Proposition~\ref{pr:jet} rules out a product on any neighborhood of zero. Postcompose with a plane reflection transverse to the central ray. A finite line-map factorization of the composite could be followed by the same plane reflection to recover the impossible germ. Thus even the more permissive line-map convention fails.
+where $\chi$ is smooth, supported in the unit ball and equal to one near zero. The supports are disjoint. Each fixed order $b$ of derivatives is bounded on ball $j$ by $C_b 2^{-j^2}\rho_j^{-b}$, giving smooth extension flat at zero. The generated symplectic map has the identity jet there by implicit differentiation. At the rational centers the local Taylor coefficients of degrees at least three are the original ones times a nonzero rational factor. Each center is fixed. By Proposition~\ref{pr:jet} a finite word cannot agree even locally at any of these centers. They accumulate at zero, so the resulting germ $G$ admits no such word.
+
+Choose the line coordinates by a rigid motion so that the source ray of $R$ is the origin. Rigid motions take mirror patches to mirror patches. Then $R\circ G$ has the full jet of $R$. A finite word for it would give a word for $G$ by appending the local inverse of $R$, obtained by reversing the reflections on small transverse patches. This contradiction uses the permissive line-map convention, so also excludes positive-flight realizations.
 \end{proof}
+
+\textbf{Comparison with finite jets.} In our notation Nie's Lemma 4.1 gives exactly \eqref{eq:bound} at the vertical line in screen coordinates. His Theorem 1.1 also realizes each fixed finite symplectic jet fixing that line by analytic mirrors. His ensuing corollary gives two analytic extensions of any prescribed finite jet tangent to the identity, with opposite realizability. Here a \emph{single} smooth nonrealizable germ matches the same realizable germ to \emph{every} order. The flat perturbation is essential, since two analytic germs with identical full jets coincide.
 
 For instance in the plane ($m=1$), order four gives 15 independent coefficients in \eqref{eq:count}, versus at most 12 for two mirrors. A finite-jet obstruction at some order for each fixed $k$ is compatible with smooth density when the length is unbounded.
 
@@ -296,6 +300,7 @@ The supplementary code tests the two-impact reconstruction and cancellations ove
 \href{https://arxiv.org/abs/1602.07961}{arXiv:1602.07961}, introduction.
 \bibitem{survey} B. Albach et al. \emph{Open problems in billiards and quantitative symplectic geometry}. \href{https://arxiv.org/abs/2602.12896}{arXiv:2602.12896}, pp.~19--20.
 \bibitem{Glut} A. Glutsyuk. \emph{Density of thin film billiard reflection pseudogroup in Hamiltonian symplectomorphism pseudogroup}. \href{https://arxiv.org/abs/2005.02657}{arXiv:2005.02657}.
+\bibitem{Nie} Z. Nie. \emph{The reflection complexity of symplectic jets}. \href{https://github.com/GhoulRabbit/optical-reflection-complexity/blob/0e0a5bdbccb5de8f1a58897619b121120e691c7d/paper.tex}{Preprint, version 1.0, 10 December 2026}. Theorem~1.1, Lemma~4.1 and the corollary in Section~4.
 \bibitem{QE} S. Basu. \emph{Algorithms in real algebraic geometry: a survey}. \href{https://arxiv.org/abs/1409.1534}{arXiv:1409.1534}, Theorem~2.1.
 \end{thebibliography}
 \end{document}

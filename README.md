@@ -1,14 +1,14 @@
-# Finite mirror realizations of optical maps
+# Two reflections and a smooth obstruction to finite mirror realization
 
 Zongzheng Zhang · Tsinghua University · [Physics Commons PC-13209](https://openrsi.foundation/openrsi-physics/commons/p/PC-013209/)
 
 [Paper](submission/PC-13209.pdf) · [TeX source](src/main.tex) · [Review and development log](log.md) · [Verification summary](check_output.txt)
 
-Theorem 1 gives a differential condition for a k-mirror product on a prescribed open ray domain. Theorem 2 removes the auxiliary smooth fields using a hierarchy of finite real polynomial feasibility tests with common integer bounds. Taking the union over finite lengths gives the requested characterization.
+**Partial result.** Theorem 3 reduces a local factorization by two reflections with nonzero intervening flight to a search over two scalar constants. Each candidate must pass a differential test on the whole ray neighborhood. Theorem 5 constructs, for any given finite mirror germ, a smooth symplectic germ with the same derivatives of every order at the central ray and no finite realization on any neighborhood. This applies in particular to one plane reflection.
 
-For two separated reflections a primitive of the endpoint action and a projective linear system reduce the local search to two scalar constants. A jet bound excludes a specific analytic family at every finite length. A second smooth example has the full central jet of a plane reflection while failing on every neighborhood.
+**Relation to prior work.** [Zirun Nie, *The reflection complexity of symplectic jets*, v1.0, 10 December 2026](https://github.com/GhoulRabbit/optical-reflection-complexity/blob/0e0a5bdbccb5de8f1a58897619b121120e691c7d/paper.tex) already gives the parameter count (Lemma 4.1) and an analytic germ with no finite smooth realization (Theorem 1.1). Proposition 4 restates the count in rational ray coordinates. Nie treats matching a prescribed finite jet. The flat construction in Section 5 keeps a single realizable germ's full jet while forcing obstructions at nearby rays.
 
-The general criterion involves the existence of sequences of integer bounds. It gives no finite stopping guarantee. The two-constant test assumes a nonzero intervening flight. The paper separates line-map composition, strictly forward flights and additional visibility conditions for installed patches.
+**What remains open.** For general lengths, Theorem 1 retains unknown impact points and directions. Theorem 2 retains infinitely many unknown integer bounds and gives no guarantee of finite termination. These equivalent feasibility formulations leave the general recognition problem open. The paper distinguishes signed flights, positive flights and additional visibility conditions for installed patches.
 
 ## Reproduction
 
