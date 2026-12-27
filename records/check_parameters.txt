@@ -1,0 +1,9 @@
+Quadratic family, rational parameter pairs checked: 718
+Quartic endpoint     0 hidden cycles: 0
+Quartic endpoint  1/25 hidden cycles: 0
+Quartic endpoint  4/25 hidden cycles: 0
+Quartic endpoint  9/25 hidden cycles: 0
+Quartic endpoint 64/25 hidden cycles: 0
+Quartic family, rational parameters checked: 130
+Repeated root on a regular oval versus saddle endpoint: PASS
+All exact checks passed.

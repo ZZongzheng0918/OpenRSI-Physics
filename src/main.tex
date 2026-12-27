@@ -1,0 +1,407 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Basin}{\mathcal B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dist}{\operatorname{dist}}
+\title{When a cycle becomes hidden in a multiwell oscillator}
+\author{Zongzheng Zhang\\[2pt]\small Tsinghua University}
+\date{\small OpenRSI Physics Commons, PC-014985}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a class of oscillators with energy-dependent damping, we give a finite
+test for hidden attraction. On each family of regular energy ovals, mark the
+zeros of the damping law. A two-sided attracting cycle is hidden exactly
+when another mark separates it from each finite end of its family. A zero
+at a saddle level can fail to separate, even when that level is invariant.
+The test also decides existence among arbitrary compact invariant sets
+attracting a neighborhood. For a double-well Duffing oscillator a fold at zero creates
+a hidden attracting cycle for small positive parameter. It becomes accessible from
+near a saddle while still hyperbolic. We compute both boundaries and explain
+the effect of counting one-sided attraction at the fold.
+\end{abstract}
+
+\section{Problem and model}
+The question in PC-014985 asks for a class of smooth autonomous flows in
+which hidden attraction can be predicted across a bifurcation without
+sampling initial states. The distinction matters even when continuation
+locates the new cycles accurately. A stable cycle born in a fold may
+be reachable from arbitrarily close to a distant saddle. For background
+on localization, examples in Chua's circuit and the fold mechanism, see
+\cite{GX,SKLC,K}. We solve this question for a class of mechanical
+oscillators. Our test uses the ordering of energy levels \emph{within
+a connected family of ovals}. It does not require the invariant manifolds
+of the dissipative system.
+
+Let $V\colon\RR\to\RR$ be smooth, tend to $+\infty$ at both ends, and
+have finitely many critical points, all nondegenerate. Critical values
+may coincide. Put
+\begin{equation}\label{eq:model}
+ H(x,v)=V(x)+\tfrac12v^2,\qquad
+ \dot x=v,\qquad \dot v=-V'(x)-b(x,v)v\,p(H(x,v)).
+\end{equation}
+Here $b$ is smooth and strictly positive, and $p$ is smooth with finitely
+many zeros in the energy range and positive at all sufficiently high
+energies. The data may depend smoothly on a parameter, with the stated
+conditions at each parameter considered. The case $b=1$ belongs to the
+canonical-dissipative framework \cite[eqs.~(3)--(4)]{SET}. We allow
+multiple sign changes of $p$, repeated roots and state-dependent
+strength $b$. In particular the energy balance
+\begin{equation}\label{eq:energy}
+ \dot H=-b(x,v)v^2p(H)
+\end{equation}
+need not give a scalar autonomous equation for $H$.
+
+All forward orbits are bounded and global by \eqref{eq:energy} and
+compactness of sublevels. We work with the forward dynamics and the
+usual local flow for negative time. If a complete two-sided flow is
+desired, multiply the vector field $F$ in \eqref{eq:model} by
+$(1+\|F\|^2)^{-1/2}$. This smooth positive change makes the speed bounded,
+and it preserves oriented orbits, return maps and the attraction properties
+below, since on every compact set the factor is bounded away from zero.
+Equilibria are $(q,0)$ with $V'(q)=0$. Every local maximum of $V$ yields
+a hyperbolic saddle, since the Jacobian determinant there is $V''(q)<0$.
+
+\paragraph{Convention.}
+An attractor here is a nonempty compact invariant set $K$ whose basin
+\[
+ \Basin(K)=\{z:\dist(\phi_t z,K)\to0\text{ as }t\to+\infty\}
+\]
+contains an open neighborhood of $K$. Invariance means $\phi_tK=K$ for
+$t\ge0$. It guarantees entire orbits in $K$ by uniqueness.
+A set is hidden if every equilibrium has a neighborhood disjoint from
+$\Basin(K)$, equivalently if the closure of the basin contains no
+equilibrium. No connectedness, transitivity or minimality is imposed.
+We will obtain the same existence criterion if one requires Lyapunov
+stability or transitivity as well. We treat positive-measure attraction
+separately for the example.
+
+\section{The criterion}
+A regular oval of energy $E$ is specified by two simple turning points
+$l<r$ with $V(l)=V(r)=E$ and $V<E$ on $(l,r)$. It consists of the two
+graphs $v=\pm\sqrt{2(E-V(x))}$ over $[l,r]$. Call the maximal continuation
+of such an oval by energy a \emph{branch}, write $J=(\alpha,\beta)$
+for its domain, and denote its oval by $C_E$. This definition permits a
+critical point at the same energy on a different component. Place a mark
+at each root of $p$ \emph{inside} $J$, irrespective of multiplicity.
+
+\begin{theorem}\label{thm:test}
+For \eqref{eq:model} every nonconstant periodic orbit is a marked oval.
+A mark $e$ gives an attracting periodic orbit exactly if $p$ is negative
+immediately below $e$ and positive immediately above it. For such a mark,
+$C_e$ is hidden if and only if
+\begin{equation}\label{eq:test}
+ \exists\,d\in(\alpha,e)\quad p(d)=0,
+ \qquad
+ \beta=+\infty\quad\text{or}\quad \exists\,u\in(e,\beta)\quad p(u)=0 .
+\end{equation}
+A hidden attractor exists exactly when at least one attracting mark
+passes \eqref{eq:test}. In fact every hidden attractor contains such a cycle.
+\end{theorem}
+
+The strict inequalities in \eqref{eq:test} distinguish a regular
+blocking oval from a critical component through an equilibrium.
+A root at a critical value on a different branch can still provide a
+regular blocking oval on the branch under consideration.
+
+\begin{lemma}\label{lem:band}
+The ovals on a branch form an open annulus, and each finite end of the
+branch has an equilibrium in its closure. Between consecutive marks
+or ends, energy is strictly monotone along every trajectory as long as
+it remains in the band. If this motion points toward a bounding mark,
+the orbit tends to that entire cycle in the indicated time direction.
+\end{lemma}
+\begin{proof}
+The implicit function theorem continues both turning points. The left
+one moves left and the right one moves right as $E$ increases. On compact
+subintervals of $J$, the ovals are regular, vary continuously, and sweep
+a compact annulus including its two boundary curves. For instance,
+$\nabla H/\|\nabla H\|^2$ gives the local transport between levels, including
+at simple turning points. Gluing these annuli gives the open annulus.
+At a finite end the turning points have limits by monotonicity and
+confinement. If they coalesce, Rolle's theorem gives a critical point.
+Otherwise a limiting endpoint is critical or an interior point meets the
+limiting energy, in which case it is critical as well. Indeed, if neither
+occurs, two simple endpoints and a strict interior inequality would
+continue the branch. The corresponding $(q,0)$ belongs to the closure
+by the graph formula. This description also gives finitely many branches,
+since the intervals of $\{V<E\}$ can change topology only at the finitely
+many extrema of $V$.
+
+A zero of $p$ makes the entire corresponding energy level invariant
+by uniqueness and the Hamiltonian motion there. On the intervening
+open band the sign of $\dot H$ is fixed, with strict change over every
+nontrivial time interval. Otherwise $v$ would vanish throughout an
+interval, forcing an equilibrium. In the time direction pointing to a
+bounding mark, the orbit stays in the compact subannulus between its
+initial oval and that mark, so it exists for the required infinite time.
+The limiting energy exists and the limit set is nonempty and invariant.
+An interior limiting energy would give a constant-energy orbit in the
+open band, which we have excluded. The limit set is therefore on the
+bounding oval and equals it, since that oval is a single periodic orbit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:test}]
+An orbit off the zero levels cannot cross any of them. Unless stationary,
+it changes energy strictly, so a periodic orbit lies on a zero level.
+There the motion is Hamiltonian. Its nonstationary periodic components
+are exactly regular ovals. On any other component a nonstationary orbit
+runs along arcs whose closure contains a critical point. This follows
+directly from the two graphs over $V\le E$, since $x$ is monotone on
+each arc with $v\ne0$, simple turning points join arcs, and critical
+points cannot be crossed in finite time.
+
+The two signs stated in the theorem give attraction by
+Lemma~\ref{lem:band}, and nesting the surrounding closed subannuli also
+gives Lyapunov stability. A wrong sign on either side gives arbitrarily
+close points moving away in energy. Monotonicity between invariant zero
+levels precludes their return.
+
+For an attracting mark, every point of either adjacent open band
+approaches $C_e$. If a finite branch end occurs before any further
+mark on that side, the closure of the band meets an equilibrium.
+Conversely, under \eqref{eq:test} take the nearest lower and, when
+present, nearest upper marks. The annulus between them, extending to
+infinity if there is no upper mark, is precisely the basin. Indeed its
+finite boundary curves are invariant, and convergence to $C_e$ requires
+eventual entry into the annulus. Its closure contains no equilibrium.
+In the unbounded case this last assertion can be checked on compact
+energy subintervals because every finite point has finite energy.
+
+It remains to exclude extra hidden attracting sets. Suppose $K$ is one,
+so $K$ contains no equilibrium. Minimize $H$ on $K$. At a minimizer the
+entire orbit in $K$ must have constant energy, since otherwise one time
+direction gives smaller energies. It follows from the preceding graph
+description that $K$ contains a regular marked oval at this minimum.
+The sign immediately below it must be negative. A positive sign would
+give points arbitrarily close to $K$ whose energies stay below the minimum
+by a positive amount, contradicting neighborhood attraction.
+
+If the sign above is positive, the resulting attracting cycle is hidden
+because its basin is contained in $\Basin(K)$. Otherwise the sign above
+is negative. Every point of the next band above tends to the current
+oval \emph{backwards} by Lemma~\ref{lem:band}. The whole band thus
+belongs to $\Basin(K)$, since every such backward orbit enters the
+attracted neighborhood and the basin is forward invariant. A finite
+branch end next would contradict hiddenness. Escape to infinite energy
+without another mark is excluded by eventual positivity of $p$. Hence
+there is a next mark, and motion forward from the band accumulates on
+its entire oval, which must lie in $K$. The sign below this new mark
+is again negative. Repeating the argument through the finite list
+terminates at a hidden attracting cycle. Conversely any such cycle is
+itself a compact transitive asymptotically stable attractor.
+\end{proof}
+
+\paragraph{Test for a specified attracting set.}
+More generally, let $K$ be any compact invariant set attracting a
+neighborhood in our convention. It is hidden if and only if it contains
+no equilibrium and \emph{every} marked oval contained in $K$ satisfies
+\eqref{eq:test}, regardless of the local signs at that oval.
+
+Indeed, each of the two open bands adjacent to such an oval lies in
+$\Basin(K)$. If motion is toward the oval, use forward convergence.
+In the opposite case every point in the band has a backward orbit
+entering the attracted neighborhood, and the basin is forward invariant.
+An unblocked finite end therefore prevents hiddenness. An equilibrium
+in $K$ plainly does too.
+
+Conversely, the forward orbit of any basin point is precompact with a
+limiting energy, by boundedness and monotonicity or constancy. Its limit
+set is nonempty, invariant and contained in $K$. A constant-energy
+orbit there either includes an equilibrium in its closure or lies on a
+marked oval. The first possibility is excluded. The limit set equals
+one marked oval, since it is connected (intersect the nested compact
+connected closures of forward tails), and the finitely many possible
+ovals at that energy are disjoint. Thus the trajectory eventually
+enters the open annulus around that oval cut out by the nearest
+blocking marks, allowing an infinite upper end. It has always been
+in this annulus since the finite boundary curves are invariant.
+There are only finitely many such annuli. Their closures avoid every
+equilibrium, so the closure of the basin does too.
+
+\paragraph{Parameter computation.}
+For smooth input functions the finite test presupposes that the extrema, real roots and signs can be supplied. For fixed $V$ the branches are obtained by ordering its extrema and
+tracking the intervals between simple turning points. On each branch
+sort the real roots of $p$, test signs and apply \eqref{eq:test}.
+For polynomial $p_\mu(E)$ with coefficients polynomial in $\mu$,
+candidate changes for a fixed degree with generically simple roots occur
+at zeros of the leading coefficient, the discriminant, or $p_\mu$ at a
+finite branch end. Away from these events the order and local signs are
+constant by simple-root continuation. At events the mark test applies
+directly, including repeated roots. Identically vanishing event polynomials
+need separate handling, for instance by retaining persistent factors with
+their multiplicities. The pointwise criterion needs no genericity.
+
+\section{A fold and a loss of hiddenness}
+Take the double-well oscillator
+\begin{equation}\label{eq:double}
+ V(x)=(x^2-1)^2,\qquad p_\mu(E)=(E-a)^2-\mu,\qquad a>1.
+\end{equation}
+One may take $b=1$ to obtain polynomial equations. All conclusions hold
+for every smooth positive $b$, including smooth parameter dependence.
+There are two branches over $(0,1)$, one per well, and one outer branch
+over $(1,\infty)$. Indeed for $E>0$ the allowed $x$ satisfy
+$1-\sqrt E\le x^2\le 1+\sqrt E$. The saddle $(0,0)$ has energy $1$
+and Jacobian determinant $-4$ for every $\mu$. Both well bottoms
+$(\pm1,0)$ have energy zero and are sinks throughout the proposed
+hidden interval, since there $p_\mu(0)>0$ and $V''(\pm1)=8$.
+
+\begin{corollary}\label{cor:main}
+The exact set of parameters in \eqref{eq:double} admitting a hidden
+attractor is
+\[
+                 \boxed{\,0<\mu<(a-1)^2\,}.
+\]
+A saddle-node of periodic orbits occurs at $\mu=0$. At $\mu=(a-1)^2$
+the attracting cycle is still hyperbolic and is already self-excited.
+\end{corollary}
+
+\begin{proof}
+For $\mu<0$ there are no marks, and for $\mu=0$ the only one is
+one-sided attracting. For $\mu>0$ put
+\[
+ L=a-\sqrt\mu,\qquad U=a+\sqrt\mu .
+\]
+The only attracting mark is $U>1$. The lower root gives a regular
+blocking oval on the same branch precisely for $1<L$. Theorem~\ref{thm:test}
+now gives the asserted interval, including the exclusion of all possible
+other attracting sets. More explicitly,
+\begin{equation}\label{eq:squeeze}
+ \{H>\max(1,L)\}\subseteq\Basin(C_U)\subseteq\{H>L\}.
+\end{equation}
+The first inclusion follows from the two signs on the outer branch.
+For the second, the whole level $H=L$ is invariant if present, and a
+trajectory starting below it cannot cross it. Thus for $L>1$ the basin
+is exactly $\{H>L\}$. For $L\le1$ every $(0,v)$ with $v\ne0$ has energy
+$1+v^2/2>1$ and belongs to the basin. At $L=1$ the zero level of the
+damping at energy $1$ is a Hamiltonian figure eight through the saddle.
+The saddle itself stays fixed while points of the basin accumulate on it.
+
+To verify the local bifurcation, use the section $x=0$, $v>0$ with
+coordinate $E=1+v^2/2$ near $E=a$. Transversality gives a smooth
+return time $\tau(E,\mu)$ near the unperturbed period. Along that flight
+write $h(t)=H(x(t),v(t))$ and $w(t)=b(x(t),v(t))v(t)^2$. The equation
+for $p_\mu(h(t))$ is linear along the flight. Integration gives the
+return displacement exactly as
+\begin{align}
+ P_\mu(E)-E&=-p_\mu(E)I(E,\mu), \label{eq:return}\\
+ I(E,\mu)&=\int_0^{\tau(E,\mu)}w(t)
+  \exp\!\left(-\int_0^t p'_\mu(h(s))w(s)\,\dd s\right)\dd t>0 .\nonumber
+\end{align}
+Here the prime denotes differentiation in energy. Smoothness and
+positivity hold even at the fold. At $(a,0)$ the displacement and its
+energy derivative vanish, its second energy derivative is $-2I(a,0)$
+and its parameter derivative is $I(a,0)$. These are the nondegenerate
+fold conditions. At any regular marked oval with a transverse energy
+section the same identity gives the multiplier
+\[
+             \exp\!\left(-p'_\mu(e)\int_0^{\tau} w(t)\,\dd t\right).
+\]
+Indeed $h(t)=e$ on that orbit, and differentiation of
+\eqref{eq:return} gives $1-p'_\mu(e)I(e,\mu)$. For $e=U$ and $\mu>0$
+this lies strictly between zero and one, including at loss of hiddenness.
+\end{proof}
+
+\paragraph{If attraction is measured by volume.}
+For comparison, consider compact invariant sets with a basin of positive
+planar Lebesgue measure, optionally requiring that no proper compact
+invariant subset have the same basin modulo null sets (a Milnor
+convention). For \eqref{eq:double} the hidden range then becomes
+$[0,(a-1)^2)$. Indeed at $\mu=0$ the periodic orbit $C_a$ attracts
+exactly $\{H\ge a\}$, which is separated from all equilibria, and has
+no proper nonempty compact invariant subset. It fails neighborhood
+attraction because every slightly lower energy decreases.
+To see that no other parameters are added, take a point in the basin
+of a hidden set off the finitely many zero levels and equilibria, a
+null exceptional set. Its limiting energy exists. Its limit set lies
+in the hidden set and hence contains no equilibrium. By the constant-energy
+argument in the proof of Theorem~\ref{thm:test} the limit set must be
+a regular marked cycle. For $\mu<0$ none exists, and for $\mu>0$ the
+lower root repels on both sides wherever it is regular. The remaining
+cycle $C_U$ would put its entire basin into that of the proposed set.
+This is impossible when $L\le1$.
+
+\section{A hidden interval starting away from a fold}
+The same test can detect the onset of hiddenness on a pre-existing
+stable branch. Keep the potential in \eqref{eq:double} and take
+\begin{equation}\label{eq:quartic}
+ p_\mu(E)=\big((E-\tfrac25)^2-\mu\big)(E-\tfrac35)(E-2).
+\end{equation}
+Write $c=3/5$, $d=2$, and, when $\mu>0$, let $l=2/5-\sqrt\mu$,
+$u=2/5+\sqrt\mu$. Under the neighborhood convention the hidden marks
+are precisely those in the following table. An inner entry represents
+two cycles, one in each well.
+\[
+\begin{array}{c|cc}
+ \text{Parameter range} & \text{Inner hidden mark} & \text{Outer hidden mark}\\ \hline
+ 0<\mu<1/25 & u & \text{none}\\
+ 1/25<\mu<4/25 & c & \text{none}\\
+ 9/25<\mu<64/25 & \text{none} & d\\
+ \mu>64/25 & \text{none} & u\\
+ \text{all other values} & \text{none} & \text{none}
+\end{array}
+\]
+To verify completeness, each finite inner branch needs at least three
+distinct marks. This requires $l,u,c\in(0,1)$ distinct, hence
+$0<\mu<4/25$ with $\mu\ne1/25$. On these branches the middle root
+crosses from negative to positive and the other two bound its basin.
+For $\mu\le0$ the possible additional double root at $2/5$ cannot
+supply three marks. The outer branch needs two distinct marks there.
+This requires $u>1$ and $u\ne d$, and the larger root is attracting.
+Thus the double roots at $1/25$ and $64/25$ and the collisions with
+branch ends at $4/25$ and $9/25$ are all resolved by strict comparisons.
+
+In particular the orbit of energy $d$ is hyperbolically attracting on
+both sides of $\mu=9/25$ near that value, by \eqref{eq:return}.
+At equality there are points arbitrarily close to the saddle tending
+to it. Immediately above that parameter, $u$ becomes a regular
+repelling oval on the outer branch and separates the basin from the
+saddle. The attracting oval has not moved. This example distinguishes
+the parameter for creation of a periodic orbit from the parameter at
+which it becomes hidden.
+
+\paragraph{Scope and verification.}
+The result concerns \eqref{eq:model}. It gives no test for arbitrary
+forced or chaotic systems. The analytic arguments establish the annulus
+dynamics, the return formula and the reduction from general attracting
+sets. The accompanying Lean file checks the double-well energy identity,
+root signs, and the deduction of hiddenness and the parameter window
+from the two basin implications in \eqref{eq:squeeze}. A second Lean file proves uniform convergence into open target neighborhoods under the compact-band hypotheses. The ODE hypotheses and global classification remain written proofs. A separate rational-arithmetic
+script checks the parameter comparisons, including the endpoint cases.
+
+\paragraph{Disclosure.}
+OpenAI's Codex assisted in deriving the arguments, preparing the
+manuscript, and writing and testing the accompanying code and Lean proofs.
+
+\begin{thebibliography}{9}
+\bibitem{GX} X. Guan and Y. Xie,
+A review on methods for localization of hidden attractors,
+\emph{Nonlinear Dynamics} \textbf{113} (2025), 22223--22255.
+\href{https://doi.org/10.1007/s11071-025-11327-5}{doi:10.1007/s11071-025-11327-5}.
+
+\bibitem{SKLC} N. V. Stankevich, N. V. Kuznetsov, G. A. Leonov and
+L. O. Chua, Scenario of the birth of hidden attractors in the Chua
+circuit, \emph{International Journal of Bifurcation and Chaos}
+\textbf{27} (2017), 1730038.
+\href{https://arxiv.org/abs/1710.02677}{arXiv:1710.02677}.
+
+\bibitem{K} S. Kumarasamy, M. Banerjee, V. Varshney, M. D. Shrimali,
+N. V. Kuznetsov and A. Prasad,
+Saddle-node bifurcation of periodic orbit route to hidden attractors,
+\emph{Physical Review E} \textbf{107} (2023), L052201.
+\href{https://doi.org/10.1103/PhysRevE.107.L052201}{doi:10.1103/PhysRevE.107.L052201}.
+
+\bibitem{SET} F. Schweitzer, W. Ebeling and B. Tilch,
+Statistical mechanics of canonical-dissipative systems and applications
+to swarm dynamics (2001).
+\href{https://arxiv.org/abs/cond-mat/0103360}{arXiv:cond-mat/0103360}.
+\end{thebibliography}
+\end{document}

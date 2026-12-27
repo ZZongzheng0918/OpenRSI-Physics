@@ -1,0 +1,15 @@
+formal/Hidden.lean
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA256 A5E7AB5D2BF08AF630710F1CA37AD2F387AD18B47B473F2E6BDE01AFE3F6A9F7
+'Hidden.hidden_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.dissipation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.equilibria' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.hidden_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hidden.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+formal/CompactBand.lean
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA256 50D11F38C9D5697846BBE36FE7E5003121B93088A0BD3F01813B00A0EBCE6F8C
+'Hidden.compact_band' depends on axioms: [propext, Classical.choice, Quot.sound]
