@@ -7,6 +7,8 @@ The catalog specifies expert review. No official machine verification level is c
 Python 3.12.14, standard library replay with -I -B
 12 exact mesh certificates matched. Separate n=2 checks covered 256 endpoint designs for each profile and 31 interior samples for A. See records/certificates.json and records/sweep.txt.
 
+The corrected B proof verifies six exact optima using a margin test with an enlarged multiplier interval. All six C certificates, table rounding bounds and spatial counts replayed. A separate small-grid rational computation compared 768 upper bounds to 287 feasible designs. The paper covers the new proofs.
+
 Lean 4.35.0 with Mathlib
 FluxBound.lean and Shared.lean compiled. 10 theorems, 10 explicit axiom reports.
 Reported axioms are contained in propext, Classical.choice and Quot.sound.
