@@ -36,3 +36,9 @@ The [prior review](https://github.com/OpenRSI-Foundation/physics-commons/issues/
 [Fidelity.lean](formal/Fidelity.lean) proves the compactness and nested penalty equivalence for real factor equations and a weighted Gram identity. The correspondence with complex channels, rank bound, Hermite algebra, the moment formula and the Kraus argument remain written mathematics.
 
 See [the manuscript](submission/PC-15824.pdf) for the proofs and references and [the reproduction guide](README.md) for commands, local outputs and software.
+
+## Revision after [the review](https://github.com/OpenRSI-Foundation/physics-commons/issues/10157#issuecomment-8118988493)
+
+On 27 December 2026, approximately 13:26–13:46 UTC, we rechecked the prior Hermite, elimination and two-basis results. The old example has a perfect inferred basis. We derived a small qubit loss region using the real part of a four-column Gram matrix together with its complex three-column submatrix. Keeping the odd part gave the exact signed interval and a two-statistic supporting inequality. The equality example at r=2 has no perfect pure input. An eight-ray row reduction provides another exact boundary case.
+
+The original general arrays are too large to serve as an implementation. An initial nonlinear run hit its time limit on out-of-range data, then on the perfect-input case. We added direct range checks and the endpoint kernel equations in Section 7. Thirteen jobs then ran to completion. A separate reader checks the rational samples by principal minors. Independent review tested the signs, singular Gram completion and endpoint equations. The formal supplement and its historical compiler output are unchanged. This log remains a selective technical record.

@@ -11,3 +11,6 @@ Lean 4.35.0 with Mathlib
 Fidelity.lean and Planar.lean compiled. 26 theorems, 14 explicit axiom reports.
 Reported axioms are contained in propext, Classical.choice and Quot.sound.
 See records/lean.txt and records/planar-lean.txt. The README describes the boundary of the formal proofs.
+
+Revision for #10157, 27 December 2026
+Z3 4.15.4.0 with Python 3.12.14 classified 13 jobs (7 unique, 4 variable, 2 incompatible). The separate rational checker verified 15 samples and 99 equality-family cases. The exact solver run is separate from reproduce.py. The latter verifies the archived samples and does not prove unsatisfiability. The Lean files and compiler reports are unchanged and do not cover Sections 6–8.
