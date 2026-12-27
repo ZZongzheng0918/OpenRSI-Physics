@@ -1,0 +1,4 @@
+PASS half-line difference identity on a unisolvent 5 x 5 x 3 grid
+PASS width, detuning, trace and slow-mode lower bounds
+PASS normalized contour errors < 0.195 and 0.302
+PASS normalized -m_a > 0.197 at every zero

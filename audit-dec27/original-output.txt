@@ -1,0 +1,7 @@
+PASS 22 manifest entries
+PASS verify recorded output matched
+PASS check_edges recorded output matched
+PASS check_ode recorded output matched
+PASS check_modes recorded output matched
+PASS check_limits recorded output matched
+PASS 5 supporting scripts
