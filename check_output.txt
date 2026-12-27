@@ -1,0 +1,10 @@
+PC-13209 | Supplementary local checks
+
+no checking program for this problem
+
+Expert assessment requested for the written solution.
+Python 3.12.14, standard library, assertions enabled
+313 rational optical configurations and 20 degree counts passed.
+Lean 4.35.0, Mathlib, 16 theorems checked with explicit axiom reports.
+Only propext, Classical.choice and Quot.sound occur in those reports.
+See records/independent-lean.txt and README.md for limits of formal coverage.

@@ -1,0 +1,301 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,booktabs,fancyhdr}
+\usepackage[margin=25mm,headheight=15pt,headsep=7mm]{geometry}
+\definecolor{sea}{RGB}{0,100,96}
+\definecolor{ink}{RGB}{25,45,73}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,pdftitle={Finite mirror realizations of optical maps},pdfauthor={Zongzheng Zhang}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}GEOMETRIC OPTICS}
+\fancyhead[R]{\small\sffamily\color{ink}PHYSICS COMMONS \quad PC-13209}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang \quad / \quad Finite mirror realizations}
+\fancyfoot[R]{\small\sffamily\thepage}
+\newcommand{\secx}[1]{\section{\textcolor{ink}{#1}}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sig}{\operatorname{sig}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+
+\newcommand{\cd}{\mathbin{\cdot}}
+\newcommand{\df}{\mathrm d}
+\newcommand{\ang}{\langle}
+\newcommand{\en}{\rangle}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ran}{\operatorname{im}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cP}{\mathcal P}
+\newtheorem{lem}[thm]{Lemma}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Finite mirror realizations of optical maps}\\[6pt]
+{\large Contact tests on ray space, two reflections and jet obstructions}\\[9pt]
+Zongzheng Zhang \quad $\cdot$ \quad Tsinghua University\\[1pt]
+27 December 2026
+\end{center}
+
+\textbf{Abstract.} We give necessary and sufficient tests for a smooth map of open sets of oriented lines to be a product of finitely many transverse mirror reflections. A differential condition on incidence points recovers each reflecting hypersurface, including its single-intersection property on the prescribed domain. We eliminate the unknown smooth fields by a hierarchy of finite polynomial tests on sampled input and output lines with common integer bounds. For two separated reflections the entire local search reduces to two real constants and transport by a two-dimensional linear system computed from the map. Finally a quantitative jet obstruction gives an analytic symplectic germ outside every finite length, and a smooth nonoptical germ with the same infinite jet as a plane reflection.
+
+\secx{The problem and the form of the answer}
+Write a ray as $(q,u)$ with $|u|=1$, $q\cd u=0$. Its points are $q+t u$, $t\in\R$. Put $m=d-1\ge1$ and
+\[
+ \cL=\{(q,u)\},\qquad \lambda=-q\cd\df u,\qquad \omega=\df\lambda .
+\]
+Indeed $u\cd\df(q+t u)=\lambda+\df t$. We are given a smooth local symplectomorphism $\Phi:U\longrightarrow V$ with $\Phi(q,u)=(p,w)$. Physics Commons PC-13209 \cite{PC} asks for a characterization on this full $2m$-dimensional open set. The question appears in Plakhov, Tabachnikov and Treschev \cite{PTT} and again in \cite{survey}. Transport of one prescribed normal family concerns only $m$ parameters. Density of a reflection pseudogroup \cite{Glut} does not decide exact membership.
+
+We use the problem's convention of a smooth embedded reflecting patch meeting each incident line transversely once. Different connected parts of one smooth hypersurface may be used. For the map convention, reflection acts on the entire oriented line. For successive physical impacts require positive distances between impacts. We give both tests, and describe how to enforce unobstructed flight if all the patches are physically present together. For germs one can shrink the ray neighborhood. The prescribed-domain tests do not allow shrinking.
+
+\textbf{Main criteria.}
+For each $k\ge1$, Section~2 gives the geometric test and Section~3 a test using only the values of $\Phi$, an integer sequence and finite real polynomial inequalities. Take the union over $k$ and include the identity only if the empty word is allowed. This matters on large domains. On $U=\cL$, for instance, a line through two distinct patch points precludes a first mirror meeting every line only once. This is a countable-level characterization, with no bound on the regularity constants or claim of a terminating algorithm for arbitrary smooth data. Section~4 eliminates the last two impacts by projective transport. Section~5 proves that even the full jet at the central ray cannot suffice in the smooth category.
+
+\newpage
+\secx{A criterion on incident rays}
+Use $x\in U$ for the input. Seek smooth vector fields $X_1,\ldots,X_k$ and $u_1,\ldots,u_{k-1}$ on $U$, with $u_0=u$, $u_k=w$ and $X_0=q$. Write $\Pi_b=I-bb^{\mathsf T}$ for a unit $b$, and $n_i=u_{i-1}-u_i$. The following equations contain no mirror graphs or reflected-line maps:
+\begin{align}
+ &|u_i|=1,\quad n_i\ne0,\qquad
+ \Pi_{u_{i-1}}(X_i-X_{i-1})=0,\qquad
+ \Pi_w(X_k-p)=0,\label{eq:align}\\
+ &n_i\cd\df X_i=0 \quad (1\le i\le k).\label{eq:contact}
+\end{align}
+For a prescribed domain add the two-input condition
+\begin{equation}\label{eq:one}
+ \Pi_{u_{i-1}(x)}(X_i(y)-X_i(x))=0\quad\Longrightarrow\quad
+ X_i(y)=X_i(x)\qquad (x,y\in U).
+\end{equation}
+For successive physical impacts also impose
+\begin{equation}\label{eq:pos}
+ (X_i-X_{i-1})\cd u_{i-1}>0\qquad(2\le i\le k).
+\end{equation}
+
+\begin{thm}[Incidence criterion]\label{th:contact}
+The equations \eqref{eq:align}--\eqref{eq:one} are necessary and sufficient for a $k$-reflection factorization on $U$. For germs one may omit \eqref{eq:one}. In either case \eqref{eq:pos} selects positive successive flights. Each patch can be chosen to be exactly $X_i(U)$, after restriction in the germ case.
+\end{thm}
+\begin{proof}
+The implicit function theorem gives smooth impacts in any factorization. At a transverse specular reflection the difference of the two unit directions is a nonzero normal. This proves necessity, including \eqref{eq:one} by single incidence.
+
+For sufficiency, suppose by induction that the incoming line map $\Psi:U\to\cL$ is a local diffeomorphism, initially the identity. Denote its direction by $b$ and its perpendicular foot by $a$, so $X=X_i=a+t b$. On variations holding $b$ fixed, $\df a$ ranges over $b^\perp$ and $\Pi_b\df X=\df a$. Thus $\df X$ has rank at least $m$. Equation \eqref{eq:contact} bounds the rank by $m$. The local image is a smooth embedded hypersurface, and
+\[
+ n_i\cd b=1-u_i\cd b=|n_i|^2/2>0,\qquad
+ b-2\frac{b\cd n_i}{|n_i|^2}n_i=u_i .
+\]
+This gives transversality and reflection. The local reflected-line map is a diffeomorphism onto its image, since incidence and reflection at the same local sheet reverse the construction. This proves the induction. For germs one shrinks all finitely many patches and the ray neighborhood to get unique intersections by transversality.
+
+For the global assertion, fix $x$ and a local sheet from a small parameter neighborhood of $x$. Every point $P$ sufficiently near $X_i(x)$ lies on the incoming line of some $z$ in that neighborhood. In fact use the line of direction $b(x)$ through $P$ and invert $\Psi$ locally. If $P=X_i(y)$, condition \eqref{eq:one} forces $P=X_i(z)$. Hence no other sheet or accumulation can enlarge the image near that point. The whole image is embedded and meets each incident line only once. The end equation in \eqref{eq:align} gives precisely $\Phi$.
+\end{proof}
+
+\textbf{Other conventions.}
+For unique outgoing incidence also impose \eqref{eq:one} with $u_i(x)$ in place of $u_{i-1}(x)$. If all patches are physically present, exclude any other impacts on the open traveled segments. One may require disjoint images and test the initial and final half-lines as well. These extra constraints are separate from equality as maps on lines. Section~3 gives point tests for them.
+
+\textbf{One reflection.}
+Here solve $q+t u=p+s w$. For $u\ne\pm w$ the only possibility is
+\[
+ t=\frac{(p-q)\cd(u-(u\cd w)w)}{1-(u\cd w)^2}.
+\]
+Require $u\ne w$, a dense nonparallel set and smooth extension of this $t$ across $u=-w$. Check \eqref{eq:align}--\eqref{eq:one} for $X_1=q+t u$. Density is necessary since on an open antiparallel set incidence would give $p=q$, reversing the symplectic form. Thus the extension, if it exists, is unique.
+
+\secx{A characterization by finite point data}
+We eliminate all auxiliary smooth fields from the test. Uniform bounds across finite tests prevent loss of regularity, transversality or single incidence.
+
+Cover $U$ by interiors of compact coordinate boxes $K_j\subset U$, $j\ge1$. In each enumerate all points with rational normalized unit-cube coordinates. Let $S_N$ be the union of the first $N$ points from each of the first $N$ lists, identifying coincident rays. Write $Y$ for the tuple of unknown vectors in Section~2. At level $N$ put separate real variables $Y(x)$ at the finitely many $x\in S_N$.
+
+For positive integers $A_j,B_{j,h}$, impose \eqref{eq:align} on the samples. For each $j\le N$ and all samples $x,y$ in the \emph{union} $K_1\cup\cdots\cup K_j$, put $D_i=X_i(y)-X_i(x)$ and require
+\begin{align}
+ &|Y(x)|\le A_j,\qquad |n_i(x)|\ge 1/A_j,\label{eq:s1}\\
+ &|\Pi_{u_{i-1}(x)}D_i|\ge |D_i|/A_j,\label{eq:s2}\\
+ &|n_i(x)\cd D_i|\le A_j|D_i|^2.\label{eq:s3}
+\end{align}
+For positive flights require the left side of \eqref{eq:pos} to be at least $1/A_j$ there. In the coordinates of each individual box $K_j$ with $j\le N$, for all $1\le h\le N$ require
+\begin{equation}\label{eq:diff}
+ |\Delta_{v_1}\cdots\Delta_{v_h}Y(z)|\le B_{j,h}\prod_{\nu=1}^h|v_\nu|,
+ \qquad \Delta_vY(z)=Y(z+v)-Y(z),
+\end{equation}
+whenever all $2^h$ vertices are samples in the box. Allow arbitrary increments, repeated directions and coinciding vertices. There are finitely many choices since $z$ and $z+v_\nu$ are samples. For $h=1$ this includes all pairs, even points from different lists.
+
+These are finite polynomial feasibility tests with constant data from the lines, their images and chart coordinates. One can square the norm inequalities and use real quantifier elimination \cite{QE} to obtain Boolean sign conditions on the data alone at each level.
+
+\begin{thm}[Point-data criterion]\label{th:samples}
+For fixed $k$, a realization on $U$ exists if and only if there are positive integer sequences $A_j,B_{j,h}$ such that every finite level passes. The variables at distinct levels need not agree. For a germ use a single sufficiently small closed box around the central ray, interpreting sufficiency on its interior.
+\end{thm}
+\begin{proof}
+For necessity, compactness gives \eqref{eq:s1}. If the ratio in \eqref{eq:s2} for distinct image points approached zero, take limits of both parameters in the compact union. Distinct limiting image points contradict \eqref{eq:one}. At coincident limits a subsequence of unit chords converges to a tangent direction by local embeddedness. The ratio would make this direction parallel to the transverse incident line. The same compactness argument with a second-order Taylor bound on a local graph gives \eqref{eq:s3}. Finally integrate the mixed directional derivative over the parallelepiped spanned by the increments, which stays in the box by convexity, to get \eqref{eq:diff}.
+
+Conversely choose a passing array at each level. For each sample, all sufficiently late values lie in a fixed compact ball. Diagonal extraction yields a simultaneous limit on the countable union. All the closed inequalities on finite tuples persist. Within each box the first differences give a Lipschitz extension from the dense grid agreeing with every sample in the box. These extensions agree on overlapping interiors by density.
+
+By rational approximation the difference bounds hold on all parallelepipeds in each box interior. Mollify on a smaller box. Convolution preserves the bounds for steps and support small enough to remain inside. Divide by step lengths and pass to zero. Every mixed partial of the mollifications is uniformly bounded on compact subsets, with equicontinuity from one derivative more. Arzel\`a--Ascoli and diagonal extraction give a smooth limit, identifying derivatives by integration on segments. Uniform convergence identifies this limit with the extension. Thus $Y$ is smooth on $U$.
+
+By continuity \eqref{eq:align} and \eqref{eq:s1}--\eqref{eq:s3} persist everywhere. For pairs use boxes containing each point in their interiors and a union containing both boxes. Divide \eqref{eq:s3} along a curve through $x$ by the absolute parameter increment and pass to zero. This gives \eqref{eq:contact}. Equation \eqref{eq:s2} gives \eqref{eq:one}. Apply Theorem~\ref{th:contact}.
+\end{proof}
+
+Reverse incidence uses the analogous chord bound. Disjointness uses a distance lower bound $1/A_j$ for points on distinct patches on each compact union, enlarging $A_j$ as needed. To exclude any patch point from an open flight segment, use its distance to the closed subsegments with affine parameter in $[1/h,1-1/h]$, $3\le h\le N$, requiring lower bounds $1/C_{j,h}$ for additional common positive integers. Use distances along a unit ray in $[1/h,h]$ for open half-lines. Squared distances follow by projection and clamping. Necessity follows by compactness and sufficiency by continuity and exhaustion.
+
+The order of quantifiers is essential. This result uses a countable family of finite tests under a common choice of integer bounds. It does not assert that one finite level will decide membership, or that the integer sequences can always be computed.
+
+\secx{Two reflections from the target map alone}
+Here is a more efficient differential test. Work first in a star-shaped coordinate neighborhood of $x_*$. For a path with two impacts set
+\[
+ X=q+t u,\qquad Z=p+s w,\qquad Z-X=\ell v,\qquad
+ F=t+\ell-s,\qquad |v|=1 .
+\]
+Allow signed $\ell\ne0$ for the line-map version. Since $v\cd\df v=0$,
+\begin{equation}\label{eq:action}
+ \df F=\Phi^*\lambda-\lambda
+       +(u-v)\cd\df X+(v-w)\cd\df Z .
+\end{equation}
+Thus $F$ must be a primitive of $\Phi^*\lambda-\lambda$. The form is closed since $\Phi$ is symplectic. Choose the primitive $F_0$ vanishing at $x_*$ by integration on radial segments and set $F=F_0+c$. For each constant $c$ use only the known data to compute
+\begin{align*}
+ n&=u-w,\qquad a=1-u\cd w,\qquad E=p-q-Fw,\\
+ C&=a|E|^2+2(w\cd E)(u\cd E),\\
+ R_0&=n|E|^2+2(w\cd E)E,\\
+ R_1&=-2(n\cd E)n-2(w\cd E)n+2a E .
+\end{align*}
+Require $C>0$. Define a polynomial of one-forms
+\[
+ \alpha+\beta t+\gamma t^2
+ =-\frac{(R_0+t R_1)\cd(\df q+t\,\df u)}{C}.
+\]
+Choose a second real constant $t_*$. Along the radial segment from $x_*$ to $x$ transport a two-vector by the linear system
+\begin{equation}\label{eq:transport}
+ \df\binom{h}{g}
+ =\begin{pmatrix}\beta&\alpha\\-\gamma&0\end{pmatrix}
+       \binom{h}{g},\qquad (h,g)_{x_*}=(t_*,1).
+\end{equation}
+This equation is imposed only along each segment. It defines smooth functions of the endpoint by smooth dependence for linear ordinary differential equations. Require $g\ne0$ throughout and put $t=h/g$.
+
+\begin{thm}[Two constants]\label{th:ric}
+A two-reflection germ with positive flight exists precisely when some $c,t_*$ pass the preceding tests and the following tests on a neighborhood:
+\begin{equation}\label{eq:pass}
+ \df t=\alpha+\beta t+\gamma t^2\quad\text{as one-forms},\qquad
+ M=-w\cd(E-t n)>0.
+\end{equation}
+For nonzero signed flight replace $M>0$ by $M\ne0$. The two impacts are recovered by
+\begin{equation}\label{eq:recover}
+ N=E-t n,\quad \ell=\frac{|N|^2}{2M},\qquad
+ v=w+\frac{N}{\ell},\qquad s=\ell+t-F,\qquad
+ X=q+t u,\quad Z=p+s w .
+\end{equation}
+On a prescribed star-shaped domain also check \eqref{eq:one} at both recovered impacts and any additional visibility requirements. No unknown hypersurface or initial function occurs in this test.
+\end{thm}
+
+\begin{proof}
+In a realization $N=Z-X-\ell w=\ell(v-w)$, so $M=\ell(1-w\cd v)$. Transversality implies $M\ne0$, and taking squared lengths gives \eqref{eq:recover}. Conversely, when $M\ne0$ those formulas give $|v|=1$ by expansion, $v\ne w$, and $Z-X=\ell v$.
+
+The cancellation responsible for the two-dimensional system is
+\begin{align}
+ |N|^2(u-v)&=n|N|^2+2(w\cd N)N=R_0+t R_1,\notag\\
+ |N|^2(1-u\cd v)&=a|N|^2+2(w\cd N)(u\cd N)=C.\label{eq:cancel}
+\end{align}
+Indeed $n\cd u=a$, $n\cd w=-a$, $|n|^2=2a$. These cancel the quadratic term in the first line and both nonconstant terms in the second. Thus $C>0$ expresses first transversality. Expanding $(u-v)\cd\df X=0$ now gives exactly the first test in \eqref{eq:pass}.
+
+Any smooth solution with value $t_*$ must be the transported ratio on each radial path. To see that the denominator stays nonzero, solve $\df g=-\gamma t g$ on that path from $1$, then put $h=t g$ and use uniqueness in \eqref{eq:transport}. This proves necessity. Conversely the \emph{full} one-form test gives first tangency in every direction. Equation \eqref{eq:action} gives the second tangency because the prescribed $F$ is a primitive. Apply Theorem~\ref{th:contact}.
+\end{proof}
+
+The test does not require $u,w$ to be nonparallel. In particular $u=w$ gives $C=2(w\cd E)^2$. At zero flight $N=M=0$, so the division in \eqref{eq:recover} cannot be used. Theorems~\ref{th:contact} and \ref{th:samples} still apply to line-map products there. On non-simply-connected domains a primitive must exist globally. In each connected component one can replace radial integration by transport on all piecewise smooth paths from a basepoint, requiring the denominator never to vanish and the ratio to be independent of path. Local segments then give smoothness and the one-form equation. The primitive condition itself is necessary at every length by adding the first variations along the broken ray.
+
+\textbf{A finite restriction on the initial value.}
+For fixed $c$ define the following two-form polynomial using exterior derivatives on the ray chart:
+\[
+ \mathcal K(T)=\df\alpha+\alpha\wedge\beta
+ +T(\df\beta+2\alpha\wedge\gamma)
+ +T^2(\df\gamma+\beta\wedge\gamma).
+\]
+Taking $\df$ of the one-form test and substituting for $\df t$ yields $\mathcal K(t)=0$. Thus if any coefficient component of this polynomial in a basis of two-forms at $x_*$ is a nonzero polynomial, there are at most two candidate values of $t_*$ for that $c$. Each must still pass the transport and flight tests. Conversely if $\mathcal K(T)$ vanishes identically on the chart for all $T$, the distribution
+\[
+ \ker(\df T-\alpha-T\beta-T^2\gamma)
+\]
+on the chart times the real line is integrable. Indeed substituting $\df T=\alpha+T\beta+T^2\gamma$ in the differential of the defining form gives $-\mathcal K(T)$. The Frobenius theorem gives a local leaf through every initial value, a graph since the defining form takes value one on $\partial_T$. Hence wherever $C>0$ and $M>0$ at the initial point, this identically flat case admits a positive-flight germ. This last conclusion uses shrinking and says nothing about other rays on a larger domain.
+
+\textbf{Longer words.}
+For separated last impacts it suffices to choose $k-2$ unit direction fields on the original domain and finitely many constants per connected component. Given the incoming ray $(a,b)$ at a prefix step, choose a field $v\ne b$ and solve
+\[
+ \df t=-\frac{(b-v)\cd(\df a+t\,\df b)}{1-b\cd v}.
+\]
+As above, use the radial ordinary differential equation from one scalar value and check its full differential. Set $X=a+t b$ and the next line to $(\Pi_v X,v)$. This constructs a local diffeomorphism at each step by the rank argument of Theorem~\ref{th:contact}. Its pullback of $\lambda$ differs from the initial form by an exact form, by the single-impact identity $b\cd\df X=v\cd\df X$. Apply Theorem~\ref{th:ric} to the last two steps using these incoming data pulled back to the same domain, replacing $\lambda$ on the right of \eqref{eq:action} by the corresponding pullback. On a general domain require path independence for every prefix equation, using one initial value per component at each step. Check all flights and global conditions, including incidence between distinct components. This is an alternative to the point tests, with functional unknowns for $k>2$.
+
+\secx{Quantitative obstructions and two counterexamples}
+The dimension heuristic for mirrors is classical \cite{PTT,survey}. Here is a bound that detects individual germs. Use a rational stereographic chart $u=u(x)$ and the covector $y=-D u(x)^{\mathsf T}q$. Then
+\[
+ q=-D u(x)\big(D u(x)^{\mathsf T}D u(x)\big)^{-1}y,\qquad
+ \lambda=y\cd\df x .
+\]
+Both chart directions are rational. Use a similar target chart $(X,Y)$ in this section only.
+
+\begin{prop}[Jet cost]\label{pr:jet}
+At a rational source point the entries of the order-$r$ jet of a $k$-mirror map in these coordinates, including its value, generate a field of transcendence degree over the rationals at most
+\begin{equation}\label{eq:bound}
+ k\binom{m+r+1}{m}.
+\end{equation}
+The same holds for coefficients of degrees $1$ through $r+1$ in its type-two generating function whenever $(x,Y)$ are local coordinates on its graph.
+\end{prop}
+\begin{proof}
+At the central ray of each step adjoin its signed impact parameter and the derivatives of orders $1,\ldots,r+1$ of the mirror graph in a coordinate direction in which its normal has nonzero component. Center the graph at the impact, known after adjoining the parameter. This costs $\binom{m+r+1}{m}$ scalars including the parameter. Implicit differentiation of the intersection through order $r$ uses field operations only. The highest unknown derivative at each stage has nonzero transverse coefficient. Reflection uses the graph normal through the rational expression $2(b\cd n)n/(n\cd n)$. Projecting to the foot is rational too. Induction and chart changes prove the bound. For $\df S=y\cd\df x+X\cd\df Y$, jet reversion uses only field operations by repeated differentiation of the inverse identity, so reading off the nonconstant coefficients of $S$ costs no additional scalars.
+\end{proof}
+
+\begin{thm}[Analytic and flat obstructions]\label{th:flat}
+In every $d\ge2$ there is a real analytic local symplectomorphism outside all finite reflection lengths. There is also such a smooth germ whose full jet equals that of one plane reflection at the central ray.
+\end{thm}
+\begin{proof}
+With $z=(x,Y)$ near zero take
+\[
+ S(x,Y)=x\cd Y+H(z),\qquad H(z)=\sum_{|\nu|\ge3} c_\nu z^\nu .
+\]
+Choose algebraically independent reals $0<c_\nu<2^{-|\nu|}$. To specify them by nested rational intervals, enumerate all variables and all nonzero rational polynomials in finite subsets of them. At stage $j$ introduce at least the first $j$ variables and all those of polynomial $j$. Choose rational subboxes in the current open intervals of widths at most $2^{-j}$ whose closures avoid its zero set. A nonzero polynomial vanishes on no open box. One may search rational centers with nonzero value and shrink by interval bounds. Keep each closure inside the previous interior. The limits have the required independence.
+
+The series converges near zero. The relations $y=S_x$, $X=S_Y$ define an analytic local map fixing the origin with identity derivative, since the mixed Hessian is the identity there. Taking an exterior derivative gives symplecticity. Through degree $r+1$ the number of independent coefficients is
+\begin{equation}\label{eq:count}
+ \binom{2m+r+1}{2m}-\binom{2m+2}{2m},
+\end{equation}
+which outgrows \eqref{eq:bound} for every fixed $k$. This proves the first assertion.
+
+For the second choose centers $z_j=2^{-j}e_1$ along an $x$ coordinate and radii $\rho_j=2^{-j-4}$ for sufficiently large $j$. Replace $H$ by
+\[
+ \widetilde H(z)=\sum_j 2^{-j^2}\chi((z-z_j)/\rho_j)\,H(z-z_j),
+\]
+where $\chi$ is smooth, supported in the unit ball and equal to one near zero. The supports are disjoint. Each fixed order $b$ of derivatives is bounded on ball $j$ by $C_b 2^{-j^2}\rho_j^{-b}$, giving smooth extension flat at zero. The generated symplectic map has the identity jet there by implicit differentiation. At the rational centers the local Taylor coefficients of degrees at least three are the original ones times a nonzero rational factor. Each center is fixed, so Proposition~\ref{pr:jet} rules out a product on any neighborhood of zero. Postcompose with a plane reflection transverse to the central ray. A finite line-map factorization of the composite could be followed by the same plane reflection to recover the impossible germ. Thus even the more permissive line-map convention fails.
+\end{proof}
+
+For instance in the plane ($m=1$), order four gives 15 independent coefficients in \eqref{eq:count}, versus at most 12 for two mirrors. A finite-jet obstruction at some order for each fixed $k$ is compatible with smooth density when the length is unbounded.
+
+\secx{Checks on the criteria}
+\textbf{Parallel endpoint directions.}
+Take $e$ a coordinate unit vector and first reflect on $e\cd X=0$, then on $e\cd Z=-h$ for $h>0$. For $b=e\cd u>0$ this line-map product translates lines by $-2h e$. Directly,
+\[
+ t=-\frac{e\cd q}{b},\quad v=u-2be,\quad \ell=h/b,\quad
+ w=u,\quad p=q-2he+2hb u,\quad s=t+\ell-2hb .
+\]
+Thus $F=2hb$, $E=-2he$, $C=2F^2$ and the one-form equation becomes
+$b\,\df t=-e\cd(\df q+t\,\df u)$. In particular rejecting parallel input and output directions would discard realizable data. The calculation concerns ordered reflection maps, with no visibility assertion for two infinite parallel walls.
+
+\textbf{A global obstruction.}
+In dimension two let $u=(\cos\theta,\sin\theta)$, $q=-y\,\partial_\theta u$. On the full cylinder $\lambda=y\,\df\theta$. The symplectic map $(\theta,y)\mapsto(\theta,y+c)$, $c\ne0$, changes this primitive by $c\,\df\theta$. Its integral around a circle is nonzero. The global first-variation condition excludes any finite product on this domain. This particular obstruction disappears on a small chart.
+
+\textbf{Verification scope.}
+The supplementary code tests the two-impact reconstruction and cancellations over rational unit vectors and checks the jet counts. The Lean supplement covers vector identities, transversality, the scalar impact equation, the invariant $C$, and the first variation for differentiable curves. The geometric reconstruction, compactness, projective transport and germ obstructions are written proofs. OpenAI Codex assisted with the research, manuscript, checks and review. Independent assessment is requested.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{PC} OpenRSI Foundation. \href{https://openrsi.foundation/openrsi-physics/commons/p/PC-013209/}{Physics Commons PC-13209}. Characterization of local symplectomorphisms of oriented lines realized by finitely many mirrors.
+\bibitem{PTT} A. Plakhov, S. Tabachnikov and D. Treschev.
+\emph{Billiard transformations of parallel flows: a periscope theorem}.
+\href{https://arxiv.org/abs/1602.07961}{arXiv:1602.07961}, introduction.
+\bibitem{survey} B. Albach et al. \emph{Open problems in billiards and quantitative symplectic geometry}. \href{https://arxiv.org/abs/2602.12896}{arXiv:2602.12896}, pp.~19--20.
+\bibitem{Glut} A. Glutsyuk. \emph{Density of thin film billiard reflection pseudogroup in Hamiltonian symplectomorphism pseudogroup}. \href{https://arxiv.org/abs/2005.02657}{arXiv:2005.02657}.
+\bibitem{QE} S. Basu. \emph{Algorithms in real algebraic geometry: a survey}. \href{https://arxiv.org/abs/1409.1534}{arXiv:1409.1534}, Theorem~2.1.
+\end{thebibliography}
+\end{document}

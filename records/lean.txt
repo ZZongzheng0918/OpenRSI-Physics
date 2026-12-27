@@ -1,0 +1,19 @@
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+lean -DwarningAsError=true formal/Reflection.lean
+'Reflection.normal_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.incidence_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.incident_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.outgoing_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.specular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.pfaff_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.one_bounce_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.quadratic_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.gap_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.leg_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.two_bounce_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.first_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.last_tangency_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.ray_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.chord_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reflection.curve_last_tangency_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0

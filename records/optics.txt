@@ -1,0 +1,22 @@
+Two-impact checks by dimension 2,3,4,5: 73 80 80 80
+m 1 k 1 first order with excess 3
+m 1 k 2 first order with excess 4
+m 1 k 5 first order with excess 9
+m 1 k 10 first order with excess 18
+m 1 k 20 first order with excess 38
+m 2 k 1 first order with excess 2
+m 2 k 2 first order with excess 3
+m 2 k 5 first order with excess 4
+m 2 k 10 first order with excess 7
+m 2 k 20 first order with excess 12
+m 3 k 1 first order with excess 2
+m 3 k 2 first order with excess 2
+m 3 k 5 first order with excess 3
+m 3 k 10 first order with excess 5
+m 3 k 20 first order with excess 8
+m 4 k 1 first order with excess 2
+m 4 k 2 first order with excess 2
+m 4 k 5 first order with excess 3
+m 4 k 10 first order with excess 5
+m 4 k 20 first order with excess 7
+Passed vector, differential and jet arithmetic checks.
