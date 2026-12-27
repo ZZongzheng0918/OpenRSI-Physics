@@ -1,0 +1,8 @@
+PASS series, interpolation, angular form, matrices ready
+PASS [14, 28], 12 blocks, 3 angles each
+PASS [28, 56], 12 blocks, 3 angles each
+PASS [56, 112], 12 blocks, 3 angles each
+PASS [112, 224], 12 blocks, 3 angles each
+PASS [224, 448], 12 blocks, 3 angles each
+PASS [448, 784], 11 blocks, 3 angles each
+PASS comparison for all admissible supports on (14, 784) blocks 71 modes through 128 and infinite tail

@@ -1,0 +1,4 @@
+PASS x in [2.25,17], 1.12 <= r <= 1.17, all phases in [0,pi/2]
+boxes 61 spectral nodes per box 7424 frequency leaves 447
+minimum nodal surplus after interpolation allowance >= 95198369310536174 / 10000000000000000000000
+minimum accepted projected gap >= 1289762286 / 1000000000000000

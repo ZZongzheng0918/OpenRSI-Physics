@@ -1,0 +1,20 @@
+PASS Riccati barrier for k >= 7.5
+PASS reflection integral
+PASS k >= 165, d in hundred-thousandths <= 155 k^2*d >= 38
+PASS k >= 165, d in hundred-thousandths <= 640 k^2*d >= 50
+PASS k in thousandths 7500 8300 rows 2 scalar leaves 4401 frequency leaves 15
+PASS k in thousandths 8300 9000 rows 2 scalar leaves 4580 frequency leaves 8
+PASS k in thousandths 9000 9700 rows 2 scalar leaves 4443 frequency leaves 6
+PASS k in thousandths 9700 10850 rows 2 scalar leaves 4628 frequency leaves 12
+PASS k in thousandths 10850 12000 rows 2 scalar leaves 4990 frequency leaves 12
+PASS k in thousandths 12000 13000 rows 1 scalar leaves 2743 frequency leaves 5
+PASS k in thousandths 13000 14000 rows 1 scalar leaves 2765 frequency leaves 3
+PASS k in thousandths 14000 16000 rows 1 scalar leaves 3179 frequency leaves 7
+PASS k in thousandths 16000 21000 rows 1 scalar leaves 2714 frequency leaves 9
+PASS k in thousandths 21000 30000 rows 1 scalar leaves 2790 frequency leaves 7
+PASS k in thousandths 30000 46000 rows 1 scalar leaves 5000 frequency leaves 7
+PASS k in thousandths 46000 70000 rows 1 scalar leaves 6855 frequency leaves 5
+PASS k in thousandths 70000 105000 rows 1 scalar leaves 8207 frequency leaves 4
+PASS k in thousandths 105000 145000 rows 1 scalar leaves 10200 frequency leaves 3
+PASS k in thousandths 145000 175000 rows 1 scalar leaves 8224 frequency leaves 4
+PASS k in thousandths 175000 200000 rows 1 scalar leaves 14592 frequency leaves 2

@@ -1,0 +1,17 @@
+PASS disk bound for k >= 25
+PASS phase half-angle <= 33/1000 moments in millionths <= 197960 134486
+PASS phase half-angle <= 3/500 moments in millionths <= 194284 131579
+PASS phase half-angle <= 1/2000 moments in millionths <= 193542 130996
+PASS k >= 25 successive k^2*d bounds in thousandths 5625
+PASS k >= 30 successive k^2*d bounds in thousandths 4400 4000
+PASS k >= 40 successive k^2*d bounds in thousandths 3200 2800
+PASS k >= 48 successive k^2*d bounds in thousandths 2750 2400
+PASS k >= 64 successive k^2*d bounds in thousandths 2300 2020 2000
+PASS k >= 96 successive k^2*d bounds in thousandths 1920 1750
+PASS k >= 128 successive k^2*d bounds in thousandths 1660 1510
+PASS k >= 200 successive k^2*d bounds in thousandths 1520 1400
+PASS k >= 400 successive k^2*d bounds in thousandths 1370 1300
+PASS k >= 800 successive k^2*d bounds in thousandths 1300 1250
+PASS k >= 4000 successive k^2*d bounds in thousandths 1220 1200
+PASS k >= 18000 successive k^2*d bounds in thousandths 1000
+PASS universal threshold omega >= 500000000

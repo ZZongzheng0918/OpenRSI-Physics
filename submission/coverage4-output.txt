@@ -1,0 +1,5 @@
+PASS 215 contiguous frequency cells, signed directions and outer bounds, 16016 mass tests
+Smallest pair gap row in recorded units (15713, 15838, 570, -1, 122856)
+PASS curvature table and perimeter handoffs at 16, 22 and 25.5
+PASS four profile transfers, cubic and joint grids, overlap with analytic frequency range
+PASS interfaces only. See contact4.md for analytic implications.

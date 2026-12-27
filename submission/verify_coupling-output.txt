@@ -1,0 +1,5 @@
+PASS spectral endpoint, finite intervals: 129 and infinite tail
+PASS frequencies [232/32, 280/32], both directions, 16 mu intervals
+PASS frequencies [280/32, 304/32], both directions, 16 mu intervals
+PASS frequencies [304/32, 320/32], both directions, 16 mu intervals
+PASS coupled pairs 3..80, infinite pairs, and infinite cubic reserve

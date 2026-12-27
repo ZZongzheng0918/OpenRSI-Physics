@@ -1,0 +1,10 @@
+PASS k/0.001 4690 6000 cells 30 finite & tail sums times 10^8 491209873 328045313
+PASS k/0.001 6000 10000 cells 63 finite & tail sums times 10^8 478228879 309214039
+PASS k/0.001 10000 16000 cells 57 finite & tail sums times 10^8 412464551 287985918
+PASS k/0.001 16000 22000 cells 39 finite & tail sums times 10^8 416441408 282511504
+PASS k/0.001 22000 30000 cells 38 finite & tail sums times 10^8 432425428 283355133
+PASS k/0.001 30000 42000 cells 41 finite & tail sums times 10^8 459365481 287576361
+PASS k/0.001 42000 54000 cells 31 finite & tail sums times 10^8 487917007 292627763
+PASS k/0.001 54000 64000 cells 21 finite & tail sums times 10^8 511580476 297155646
+PASS k/0.001 64000 67500 cells 7 finite & tail sums times 10^8 520069971 298764846
+PASS k in [4.69,67.5], all cubic interactions

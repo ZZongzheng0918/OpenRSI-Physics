@@ -1,0 +1,6 @@
+PASS interpolation, trial bounds and kernels
+PASS 25 26 8 blocks, 4 angles, 45 mass intervals
+PASS 24 25 8 blocks, 4 angles, 45 mass intervals
+PASS 23 24 8 blocks, 4 angles, 45 mass intervals
+PASS 22 23 8 blocks, 4 angles, 45 mass intervals
+PASS 22 through 26 for all convex sections

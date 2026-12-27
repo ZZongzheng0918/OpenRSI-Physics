@@ -1,0 +1,2 @@
+PASS Bernstein inverse row norms 17/3, 503/15, node tails and integer budgets
+PASS all 430 signed frequency rows, conformal mass endpoints and interpolation error below 4.934e-8

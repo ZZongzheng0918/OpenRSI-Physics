@@ -1,0 +1,10 @@
+PASS spectral inequalities at 10 finite intervals: 427
+PASS spectral inequalities at 11 finite intervals: 463
+PASS spectral inequalities at 12 finite intervals: 477
+PASS spectral inequalities at 13 finite intervals: 512
+PASS spectral inequalities at 14 finite intervals: 638
+PASS inverse correction frequencies [320/32,384/32], 32 mu intervals
+PASS inverse correction frequencies [384/32,416/32], 32 mu intervals
+PASS inverse correction frequencies [416/32,432/32], 32 mu intervals
+PASS inverse correction frequencies [432/32,448/32], 32 mu intervals
+PASS mixed cubic and quartic bounds through n=90 and all higher modes

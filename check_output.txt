@@ -1,0 +1,47 @@
+PC-90962 | Author computations | No official checker
+Complete stdout for each verification is under submission/.
+The 27 original records were compared after newline normalization.
+
+Python 3.12.14 python-flint 0.9.0 numpy 2.3.5
+PASS integrity of the proof package
+PASS verify_conformal
+PASS verify_coupling
+PASS verify_curvature
+PASS verify_stronger
+PASS verify_tail
+PASS verify_heat_extra
+PASS verify_angles
+PASS verify_inverse
+PASS verify_contact
+PASS verify_hessian
+PASS verify_mixedband
+PASS verify_innerband
+PASS verify_outer2
+PASS verify_outer3
+PASS verify_bands
+PASS verify_extension
+PASS verify_cylinder
+PASS verify_triples
+PASS verify_profiles
+PASS verify_mixed2
+PASS verify_joint
+PASS verify_inner4_g
+PASS verify_inner4_profiles
+PASS verify_outer4
+PASS verify_mixed3
+PASS verify_inner4
+PASS verify_contact4
+PASS all 27 replays including profile regeneration
+PASS 215 contiguous frequency cells, signed directions and outer bounds, 16016 mass tests
+Smallest pair gap row in recorded units (15713, 15838, 570, -1, 122856)
+PASS curvature table and perimeter handoffs at 16, 22 and 25.5
+PASS four profile transfers, cubic and joint grids, overlap with analytic frequency range
+PASS interfaces only. See contact4.md for analytic implications.
+PASS Bernstein inverse row norms 17/3, 503/15, node tails and integer budgets
+PASS all 430 signed frequency rows, conformal mass endpoints and interpolation error below 4.934e-8
+PASS 353954 radial and diagonal entries
+PASS 1106175 signed cubic kernel entries
+PASS 568890 quartic entries, largest ceiling of error times 10^23: 85238
+PASS all 2029019 entries, verified by exact integer comparisons
+PASS second reserve recurrence, 430 directions and 16016 mass boxes, outputs 5 through 140 and infinite tails
+Smallest floor of exact pair margin times 10^10: 122856

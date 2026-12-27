@@ -1,0 +1,8 @@
+PASS matrices ready
+PASS 14 28 12 blocks
+PASS 28 56 12 blocks
+PASS 56 112 12 blocks
+PASS 112 224 12 blocks
+PASS 224 448 12 blocks
+PASS 448 784 11 blocks
+PASS general convex sections with omega * mu <= 0.18 through 784, 71 blocks, 3 directions, 128 modes and full tail

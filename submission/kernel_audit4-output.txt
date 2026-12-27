@@ -1,0 +1,4 @@
+PASS 353954 radial and diagonal entries
+PASS 1106175 signed cubic kernel entries
+PASS 568890 quartic entries, largest ceiling of error times 10^23: 85238
+PASS all 2029019 entries, verified by exact integer comparisons

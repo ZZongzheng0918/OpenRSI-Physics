@@ -1,0 +1,5 @@
+PASS analytic error, trial bounds, kernels ready
+PASS 16 17 8 blocks, three directions, 27 mass intervals
+PASS 15 16 8 blocks, three directions, 27 mass intervals
+PASS 14 15 8 blocks, three directions, 27 mass intervals
+PASS 14 through 17 including all higher modes

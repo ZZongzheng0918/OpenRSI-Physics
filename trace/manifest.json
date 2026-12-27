@@ -1,0 +1,27 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-90962",
+  "models": [
+    "GPT-6"
+  ],
+  "harness": "OpenAI Codex",
+  "started": "2026-12-26T16:02:21Z",
+  "ended": "2026-12-27T09:32:13Z",
+  "events": 464,
+  "events_with_time": 464,
+  "unreadable_lines": 0,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Selected timestamped scientific calls and results from the main research session, including earlier public excerpts, unsuccessful trials and superseded proof drafts. User messages, private reasoning, instructions, paths, identifiers, unrelated work, other worker sessions and administration are excluded. Long outputs can be excerpted. Wait identifiers are replaced with brackets.",
+    "This is a partial record of the discovery process. See log.md for later corrections and final checks. Use the versioned proof and programs for the result."
+  ],
+  "removed": {},
+  "sources": [
+    {
+      "file": "research-events5.jsonl",
+      "sha256": "e2b6e4251a1aaab8c690d09c06fdf3d8af71f64b25331ac600479fc4f609009e",
+      "records": 464
+    }
+  ]
+}

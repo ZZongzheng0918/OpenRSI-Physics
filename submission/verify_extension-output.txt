@@ -1,0 +1,6 @@
+PASS 1200 closed cells, 22<=k<=28, coefficient > 0.276 (n^2-1)/k
+PASS 5500 closed mode intervals, k >= 22
+PASS 5500 closed mode intervals, k >= 28
+row 1 cost incl. mean, upper / 1e6: 904766
+row 2 cost incl. mean, upper / 1e6: 952207
+PASS cost < 0.960 for all mixtures

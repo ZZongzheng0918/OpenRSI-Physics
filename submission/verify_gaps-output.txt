@@ -1,0 +1,12 @@
+PASS through 12 for cases reaching this frequency
+PASS through 17 for cases reaching this frequency
+PASS through 27 for cases reaching this frequency
+PASS through 31 for cases reaching this frequency
+PASS through 49 for cases reaching this frequency
+PASS 668 frequency subintervals, 42 angle blocks, n=4..239 and the full tail
+PASS m 3 p 3 cap 226 /1000, rate 375 /10000, omega through 12
+PASS m 4 p 1 cap 87 /1000, rate 245 /10000, omega through 17
+PASS m 4 p 4 cap 87 /1000, rate 195 /10000, omega through 27
+PASS m 5 p 1 cap 43 /1000, rate 165 /10000, omega through 31
+PASS m 5 p 5 cap 43 /1000, rate 113 /10000, omega through 49
+PASS m 6 p 1 cap 24 /1000, rate 115 /10000, omega through 49

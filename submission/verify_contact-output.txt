@@ -1,0 +1,6 @@
+PASS spectral majorants for 128 directions
+minimum nodal surplus after interpolation allowance >= 200000495786079536 / 1000000000000000000000000
+PASS k/0.1 in 37 55 r/0.001 >= 1040 or k(r-1) >= 0.182, r <= 1.055, leaves 856
+PASS k/0.1 in 55 63 r/0.001 >= 1030 or k(r-1) >= 0.182, r <= 1.055, leaves 61
+PASS k/0.1 in 63 70 r/0.001 >= 1020 or k(r-1) >= 0.182, r <= 1.055, leaves 70
+PASS k/0.1 in 70 75 r/0.001 >= 1015 or k(r-1) >= 0.182, r <= 1.055, leaves 64

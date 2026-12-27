@@ -1,0 +1,4 @@
+PASS torsion exclusion (267/1000 <= mu <= 18/25), rectangles: 238
+PASS omega in [0, 29/4], intervals: 234 max depth: 13
+PASS two phase endpoints, two mu endpoints, 3 <= n < 96 and n >= 96
+PASS kernel polynomial margins greater than 10^-9

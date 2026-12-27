@@ -1,0 +1,2 @@
+PASS second reserve recurrence, 430 directions and 16016 mass boxes, outputs 5 through 140 and infinite tails
+Smallest floor of exact pair margin times 10^10: 122856

@@ -1,0 +1,8 @@
+PASS 6000 closed mode intervals from 0 to 6
+row 1 cost incl. mean, upper / 1e6: 915976
+row 2 cost incl. mean, upper / 1e6: 869213
+row 3 cost incl. mean, upper / 1e6: 932147
+row 4 cost incl. mean, upper / 1e6: 840268
+row 5 cost incl. mean, upper / 1e6: 749613
+row 6 cost incl. mean, upper / 1e6: 831474
+PASS simultaneous cost < 0.940 for all mixtures

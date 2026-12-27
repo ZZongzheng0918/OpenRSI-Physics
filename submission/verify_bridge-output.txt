@@ -1,0 +1,5 @@
+PASS k in 28 48 closed cells 6080
+PASS k in 48 80 closed cells 16384
+PASS k in 80 104 closed cells 17664
+PASS k in 104 128 closed cells 22272
+PASS 62400 cells x 199 modes, lower constant 0.205

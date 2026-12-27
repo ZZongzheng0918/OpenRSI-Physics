@@ -1,0 +1,15 @@
+PASS concentrated in thousandths 80 150 cost (millionths) 924522
+PASS concentrated in thousandths 90 100 cost (millionths) 903535
+PASS concentrated in thousandths 100 70 cost (millionths) 955228
+PASS concentrated in thousandths 105 50 cost (millionths) 953543
+PASS concentrated in thousandths 110 30 cost (millionths) 946519
+PASS concentrated in thousandths 120 0 cost (millionths) 945644
+4690 6000 (955399, 4690, 3)
+6000 10000 (929381, 9995, 0)
+10000 16000 (929381, 15881, 0)
+16000 22000 (929381, 21910, 0)
+22000 30000 (999802, 22553, 92)
+30000 42000 (998568, 30000, 122)
+42000 54000 (997288, 44877, 182)
+54000 64000 (996719, 54000, 219)
+64000 67500 (996388, 66158, 268)
