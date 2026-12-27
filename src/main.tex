@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,booktabs,fancyhdr}
+\usepackage[margin=25mm,headheight=15pt,headsep=7mm]{geometry}
+\definecolor{sea}{RGB}{0,100,96}
+\definecolor{ink}{RGB}{25,45,73}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,pdftitle={When does an auxiliary bath save time?},pdfauthor={Zongzheng Zhang}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}NONEQUILIBRIUM RELAXATION}
+\fancyhead[R]{\small\sffamily\color{ink}PHYSICS COMMONS \quad PC-1363}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang \quad / \quad Auxiliary baths}
+\fancyfoot[R]{\small\sffamily\thepage}
+\newcommand{\secx}[1]{\section{\textcolor{ink}{#1}}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}When does an auxiliary bath save time?}\\[6pt]
+{\large\color{ink}A two-copy spectral test for a family of thermal protocols}\\[12pt]
+{\large Zongzheng Zhang}\\[3pt]
+Tsinghua University \quad $\cdot$ \quad 27 December 2026
+\end{center}
+
+\textbf{Abstract.}
+A hotter bath can accelerate cooling even after paying for the extra heating stage. We give a necessary and sufficient condition for this effect and its heating counterpart in a finite reversible Markov system. For each degree we construct one symmetric matrix from integrated one- and two-copy evolutions. Acceleration occurs exactly when one of these matrices has a positive eigenvalue. The test allows arbitrary accessible sets. For algebraically described families with fixed commensurate decay rates a finite algorithm resolves equality as well. In three states a common spectrum admits both outcomes. Even analytic dependence with a uniform spectral gap cannot guarantee a terminating decision from point evaluations alone.
+
+\secx{Question and answer}
+Let $E_j$ be fixed energies on $n$ states, $\pi(T)_j\propto\exp(-E_j/T)$ for positive $T$, and $L(T)$ an irreducible continuous-time generator reversible with respect to $\pi(T)$. We use columns, so $L_{ij}$ is the rate from $j$ to $i$ off the diagonal. Set
+\[
+ p=\pi(T_i),\qquad f=\pi(T_f),\qquad F=L(T_f).
+\]
+Write $\cG$ for the image of the allowed auxiliary baths under $L$. They satisfy $T_a<T_i<T_f$ in heating or $T_a>T_i>T_f$ in cooling. No continuity of this map is assumed. Write $\TV(a,b)=\norm{a-b}_1/2$. A protocol with $G\in\cG$ and hold $\tau>0$ finishes at the first elapsed time $\tau+s$ with $s\ge0$ and
+\[
+ \TV(\ee^{sF}\ee^{\tau G}p,f)\le\epsilon.
+\]
+Let $d$ denote the direct first entry time, with empty hitting sets assigned $+\infty$. We ask whether the protocol can finish strictly before $d$.
+
+\textbf{Results.} For $0<\epsilon<\TV(p,f)$, Theorem~\ref{th:main} gives a spectral condition on the whole family. Its inputs are joint moments, with no bath-dependent root finding. Section~\ref{sec:compute} reduces these moments to matrix exponentials and gives finite strict witnesses from polynomial moments. Theorem~\ref{th:cad} gives a terminating decision under a specified input model. Sections~\ref{sec:no}--\ref{sec:sharp} give a physical obstruction, exact examples and a limitation on algorithms.
+
+\medskip
+\textbf{A concrete gain.} In the three-state example the direct equilibration time is $\log 2$. One protocol is inside tolerance by time $\log(105/53)$ including its initial heating stage. An independent certificate integrates over the full accessible rectangle. A second family places the system exactly at the boundary of strict improvement. Both constructions keep the decay rates fixed at $0,1,6$.
+
+\newpage
+\textbf{Relation to earlier work.} The thermal protocol question arises in the study of Mpemba effects \cite{Teza,Nava,Peluso}. For Physics Commons PC-1363 \cite{pc}, Li's accepted solution \cite{Li} supplies a finite midpoint test for each fixed bath, including a proof in Lean. The clarification \cite{clarify} asks for conditions on the family beyond separate tests. We use the common deadline underlying that result and prove its equivalence here. Our family-wide argument uses positivity testing by polynomial squares as in Lasserre's moment methods \cite{Lasserre}. The application uses two copies to represent the square of a signed population difference. We also apply real quantifier elimination \cite{Basu}. These general mathematical tools are prior work.
+
+\begin{lemma}[Common deadline]\label{lem:deadline}
+For $0<\epsilon<\TV(p,f)$ there is a unique $d>0$ with $\TV(\ee^{dF}p,f)=\epsilon$. Put
+\begin{equation}\label{eq:P}
+ P(G,u)=\ee^{d(1-u)F}\ee^{duG}p,\qquad 0\le u\le1 .
+\end{equation}
+There is a speedup if and only if $\TV(P(G,u),f)<\epsilon$ for some $G\in\cG$ and $u\in[0,1]$.
+\end{lemma}
+\begin{proof}
+For $s>0$ the stochastic matrix $\ee^{sF}$ has strictly positive entries by irreducibility and the Poisson series. It makes the images of the two nonzero parts of a zero-sum vector overlap, strictly decreasing its $\ell^1$ norm. It is invertible, and convergence to equilibrium follows by iterating a strict contraction on the compact unit sphere of zero-sum vectors. This gives the direct crossing. After an early hit, the remaining positive time at $F$ produces strict inequality at $d$, including if the hit was exactly at the switch. Conversely $u=0$ gives equality. Strict improvement at $u=1$ persists at a nearby smaller $u$. For $0<u<1$, shorten the final evolution slightly, preserving strict inequality.
+\end{proof}
+
+\textbf{Other cases.} No improvement is possible if $\cG$ is empty, if $\epsilon\ge\TV(p,f)$, or if $\epsilon<0$. For $\epsilon=0$ with $p\ne f$, finite final evolution can only hit $f$ from $f$ by invertibility. Section~\ref{sec:no} shows that the allowed auxiliary evolution cannot reach $f$. The preceding cases also cover equal temperatures, constant energies and one-state systems.
+
+\secx{A spectral condition for all accessible baths}\label{sec:test}
+Assume that $\cG$ is nonempty and the tolerance lies strictly between zero and the initial distance. Select any probability measure $\mu$ of full relative support on $\cG$. Such a measure exists even for an irregular image, by placing positive summable masses on a countable dense subset. For continuous families a full-support law on accessible temperatures can be pushed forward. For discontinuous families the condition is on generators. A temperature law overlooking an isolated generator can lose a strict improvement.
+
+
+Let $\Delta$ be the probability simplex on $n$ coordinates with uniform probability measure $\sigma$. Use the product law $\dd\nu=\dd\mu(G)\dd u\dd\sigma(\eta)$, and the bounded coordinates
+\[
+ X=\left(\frac{G}{1+\norm G_{\mathrm F}},u,\eta\right).
+\]
+The first coordinate is a homeomorphism onto its image. On bounded families one can use $G$ itself. Let $v_m(X)$ list the monomials of total degree at most $m$, including $1$. With $r_j=P_j(G,u)-f_j$, set
+\begin{align}
+ a(\eta)&=\prod_{j=1}^n\eta_j,&
+ b(G,u,\eta)&=\sum_{j=1}^n r_j^2\prod_{i\ne j}\eta_i,\label{eq:ab}\\
+ A_m&=\int v_m v_m^{\mathsf T}a\dd\nu,&
+ B_m&=\int v_m v_m^{\mathsf T}b\dd\nu .\label{eq:AB}
+\end{align}
+Both matrices are positive semidefinite and have finite entries.
+
+\begin{thm}[Family criterion]\label{th:main}
+Writing $D_*=\inf_{G\in\cG,\,0\le u\le1}\TV(P(G,u),f)$, one has
+\begin{equation}\label{eq:main}
+ \boxed{\quad
+ \text{speedup}\quad\Longleftrightarrow\quad
+ \exists m\ge0:\ \lambda_{\max}(4\epsilon^2 A_m-B_m)>0 .
+ \quad}
+\end{equation}
+Moreover
+\begin{equation}\label{eq:limit}
+ 4D_*^2=\lim_{m\to\infty}
+ \inf_{c^{\mathsf T}A_mc>0}
+ \frac{c^{\mathsf T}B_mc}{c^{\mathsf T}A_mc}.
+\end{equation}
+The infima decrease weakly with $m$. Only two replicas with a common choice of bath and time are needed, independently of degree. Neither attainment of $D_*$ nor nonsingularity of $A_m$ is needed.
+\end{thm}
+\begin{proof}
+For interior $\eta$ the Cauchy--Schwarz inequality gives the lower bound in
+\begin{equation}\label{eq:eta}
+ \inf_{\eta\in\Delta^\circ}\sum_j r_j^2/\eta_j
+ =\left(\sum_j |r_j|\right)^2.
+\end{equation}
+For the reverse bound take $\eta_j$ proportional to $|r_j|+\delta$ and let $\delta$ decrease to zero. This also handles zero coordinates. On the boundary $a=0$ and $b\ge0$. Thus for any real $t$, $H_t=ta-b$ is positive somewhere precisely when $4D_*^2<t$.
+
+Suppose $H_t(X_0)>0$. In the relative topology $H_t$ is continuous and bounded. Take $R>0$ and $h>0$ such that $H_t\ge h$ on the intersection with the ball of radius $R$ about $X_0$. The ball of radius $R/2$ has mass $\rho>0$. Take $D$ larger than both $R$ and the diameter of the coordinate image. For $w_k(X)=(1-\norm{X-X_0}_2^2/D^2)^k$,
+\[
+ \int w_k^2 H_t\dd\nu\ \ge\
+ h\rho\left(1-\frac{R^2}{4D^2}\right)^{2k}
+ -\norm{H_t}_\infty\left(1-\frac{R^2}{D^2}\right)^{2k}.
+\]
+The right side is positive at a finite $k$. Conversely a positive integral against a polynomial square forces a positive value. With $w=c^{\mathsf T}v_m$ the integral is exactly $c^{\mathsf T}(t A_m-B_m)c$. For a positive value the denominator $c^{\mathsf T}A_mc$ must be positive. Taking $t=4\epsilon^2$ gives \eqref{eq:main}. Varying $t$ and using nested polynomial spaces gives \eqref{eq:limit}.
+\end{proof}
+
+\textbf{Formalized variant.} One can instead choose a single interior $\eta$ outside the integral. By \eqref{eq:eta}, some point passes the strict test if and only if some such $\eta$ gives a positive value of $4\epsilon^2-\sum_j r_j^2/\eta_j$ somewhere. Apply the same localization proof to this bounded continuous score on the bath and time coordinates alone. After rescaling the Euclidean metric to diameter at most one, this equivalence is \texttt{strict\_l1\_iff\_integrated\_peak} in the Lean supplement, with threshold $2\epsilon$. The extra simplex coordinates in \eqref{eq:AB} remove the outside search for $\eta$.
+
+\textbf{Use of the quantifiers.} The matrices are formed before the eigenvector is chosen. Degree controls localization over the bath family, time and simplex. A negative decision by this criterion alone requires nonpositivity at every degree. In fact $D_*\le\epsilon$ because $u=0$ is included, so equality is the entire no-speed case.
+
+\begin{cor}[Scalar certificate]\label{cor:rms}
+For any common probability law on $(G,u)$ supported on allowed protocols, the inequality
+\begin{equation}\label{eq:rms}
+ \sum_j\sqrt{\mathbb E\,(P_j-f_j)^2}<2\epsilon
+\end{equation}
+suffices. Starting with a fixed full-support product law, this is necessary as well if one permits reweighting by a polynomial square of positive integral in the bounded bath and time coordinates.
+\end{cor}
+\begin{proof}
+The expected $\ell^1$ distance is bounded by the displayed sum. Conversely concentrate the law by the polynomial squares of the proof around a strictly successful point, now omitting simplex coordinates. Normalized mass outside any given neighborhood tends to zero by the same two-ball estimate. Each bounded continuous squared residual converges in mean to its point value.
+\end{proof}
+
+\secx{Computing family overlaps}\label{sec:compute}
+\textbf{Integrating time exactly.} The simplex factors are explicit, since for a multi-index $\ell\ge0$ one has $\int\eta^\ell\dd\sigma=(n-1)!\prod_j\ell_j!/(n-1+|\ell|)!$ by successive beta integrals. The expanded square uses $1$, $P_j$ and $P_j^2$. For $k=1,2$ let $M^{[k]}$ be the sum of the $k$ copies of $M$ acting in separate tensor slots. Then
+\begin{equation}\label{eq:over}
+ \int_0^1 u^l P_j(G,u)^k\dd u
+ =(e_j^{\otimes k})^{\mathsf T}
+ \mathcal I_l(dF^{[k]},dG^{[k]})p^{\otimes k},
+ \qquad
+ \mathcal I_l(U,V)=\int_0^1 u^l\ee^{(1-u)U}\ee^{uV}\dd u .
+\end{equation}
+Here $e_j$ is a coordinate column. For example the two-copy inputs use $G\otimes I+I\otimes G$ for the same $G$. Drawing the two baths independently could replace a mean square by a square of means, spuriously cancelling signed errors.
+
+Let $C$ be block upper bidiagonal with diagonal $U,V,\ldots,V$ of length $l+2$ and identity superdiagonal. Then $\mathcal I_l=l!(\ee^C)_{1,l+2}$. Repeated variation of constants gives a time simplex, and splitting total duration $u$ into $l+1$ segments under $V$ contributes $u^l/l!$. Equivalently for spectral projectors $E_\lambda,D_\gamma$ of $U,V$, respectively, the same expression is
+\[
+ \sum_{\lambda,\gamma} E_\lambda D_\gamma\,\ee^\lambda
+ \int_0^1 u^l\ee^{u(\gamma-\lambda)}\dd u .
+\]
+Reversibility gives diagonalizability, and coincident rates give $1/(l+1)$ in the integral. These formulas require no joint eigenbasis. Multiply by the remaining bounded generator monomials and integrate against $\mu$. For noncompact families keep the spectral sum together. The stochastic expression is bounded even if individual projectors are poorly conditioned.
+
+\textbf{A finite certificate in raw moments.}
+Choose a positive integer $\Omega$ larger than the exit rates of $F$ and restrict $\mu$ to generators with maximum exit rate at most $\Omega$. Denote the resulting subprobability by $\mu_\Omega$. Use uncompressed $G$ coordinates on this bounded set. Let $K_M=I+M/\Omega$. Replace $P$ on this set by the subprobability vector
+\[
+ P_J=\ee^{-d\Omega}\sum_{h=0}^J\frac{(d\Omega)^h}{h!}
+ \sum_{l=0}^h \binom{h}{l}(1-u)^{h-l}u^l K_F^{h-l}K_G^l p.
+\]
+This follows by multiplying the two Poisson expansions in order. The $\ell^1$ error equals the scalar Poisson tail $b_J$ of mean $d\Omega$. Writing $H=H_{4\epsilon^2}$ and $H^{(J)}$ for the replacement, we have $|H-H^{(J)}|\le 2 b_J$, since $|P_i-f_i|,|(P_J)_i-f_i|\le1$. Consequently the following is another necessary and sufficient condition:
+\begin{equation}\label{eq:raw}
+ \exists\ \Omega,J,\ w\in\mathbb Q[G,u,\eta]\quad
+ \int w^2(H^{(J)}-2b_J)\dd\mu_\Omega\dd u\dd\sigma>0 .
+\end{equation}
+Indeed a positive integral forces a point with $H^{(J)}-2b_J>0$, hence $H>0$. Conversely a successful generator lies strictly below some cutoff and retains full local support there. Localize as above, perturb the finitely many coefficients to rationals while keeping strict positivity, then increase $J$.
+
+Every test uses finitely many truncated generator moments of degree at most $2\deg w+2J$, plus elementary time and simplex integrals. For a bounded family a single sufficient $\Omega$ works. Given effective enclosures for the moments and the other data, strict positivity can be detected by increasing precision, dovetailing the tests. The direct time is computable for computable $F,p,f,\epsilon$ in the strict tolerance range, by searching for arbitrarily short rational brackets with strict opposite signs. Moment access is an input hypothesis. An arbitrary set of temperatures does not automatically provide these data.
+
+
+\secx{Finite decisions and boundary cases}
+\begin{thm}[Exact decision on a continuous family]\label{th:cad}
+Suppose $p,f,F,\epsilon$ have specified real algebraic entries. The generator image $\cG$, possibly with parameter labels, is given by a finite semialgebraic description over real algebraic numbers. Suppose also that for a given $\delta>0$ all decay rates of $F$ and every $G$ lie in $\delta K$, where $K$ is a given finite set of nonnegative integers containing zero. The inputs $F/\delta,G/\delta$ must be algebraically described in these units. There is a terminating decision algorithm for the whole accessible set. For a yes answer one can recover a generator and a holding time.
+\end{thm}
+\begin{proof}
+Decide emptiness of the image by quantifier elimination and dispatch the trivial tolerances as in Section 1. In the remaining range, for $M=F$ or $G$, define the matrix polynomial
+\[
+ S_M(x)=\sum_{k\in K}x^k
+ \prod_{\substack{j\in K\\ j\ne k}}\frac{M/\delta+jI}{j-k}.
+\]
+On an eigenvector of eigenvalue $-\delta k$ this acts by $x^k$. Unused rates contribute zero and repeated eigenvalues need no case distinction. Hence $S_M(\ee^{-\delta t})=\ee^{tM}$.
+
+Compute the unique $x\in(0,1)$ for which $\TV(S_F(x)p,f)=\epsilon$. This is a real algebraic number by the common deadline lemma and effective real quantifier elimination. For example enumerate the $2^n$ subset masses of the signed difference, impose upper bounds $\epsilon$ on all, and equality on at least one. Their maximum is TV because the difference sums to zero.
+
+Put $k_*=\max K$. Run a single existential test for a generator in the given set and a real $x<y<1$ with
+\begin{equation}\label{eq:cad}
+ \sum_{j\in I}\left[y^{k_*}S_F(x/y)S_G(y)p-y^{k_*}f\right]_j
+ <y^{k_*}\epsilon\qquad\text{for all } I\subseteq\{1,\ldots,n\}.
+\end{equation}
+All expressions are polynomial after expansion. The common deadline lemma and the substitutions $x=\ee^{-\delta d}$ and $y=\ee^{-\delta\tau}$ prove equivalence. Effective quantifier elimination over real closed fields decides the sentence including exact ties. A sample point gives $\tau=-\log y/\delta$ and $G$. If physical temperature labels are needed, one may use the supplied parametrization or recover the temperature from a ratio of unequal Gibbs populations using the unique stationary distribution and known energies.
+\end{proof}
+
+The spectral restriction is substantive. It allows noncommuting generators and continuously varying eigenspaces. For instance integer energy levels and $z=\ee^{-1/T}$ give rational Gibbs probabilities, and Section~\ref{sec:ex} gives an analytic continuum example. Algebraic endpoints in the $z$ coordinate can correspond to transcendental temperatures. The theorem assumes an exact description in the chosen coordinates. It does not assume that an arbitrary oracle for $T\mapsto L(T)$ supplies one.
+
+\textbf{Variable rates with a margin.}
+Here is a complementary procedure without commensurability. Suppose the generator image has effectively compact closure with computable finite nets and computable data. Work on that closure by continuity. Assume also the zero pattern of $r^0=\ee^{dF}p-f$ is supplied, with positive lower bounds on the nonzero magnitudes. A direct minimization has a forced tie at $u=0$. Remove it by setting
+\[
+ W(G,u)=\frac{\TV(P(G,u),f)-\epsilon}{u},\qquad
+ Y(G,u)=\int_0^1 \partial_u P(G,su)\dd s ,
+\]
+where the derivative in the integral is with respect to the second argument, evaluated at $su$. Use the induced matrix $1$-norm. Choose
+\[
+ B\ge\max(1,d\sup_G\norm{G-F}_1),\qquad
+ C\ge d^2\sup_G(\norm F_1+\norm G_1)\norm{G-F}_1.
+\]
+Differentiating \eqref{eq:P} inserts $d(G-F)$ between the semigroups. Thus $\norm{Y}_1\le B$, and the second derivative of $P$ has norm at most $C$. Clip $r_j^0/u$ to $[-B,B]$ to obtain $c_j(u)$ with $c_j(0)=B\sgn(r_j^0)$. Then
+\begin{equation}\label{eq:clip}
+ W(G,u)=\tfrac12\sum_j (|c_j(u)+Y_j(G,u)|-|c_j(u)|).
+\end{equation}
+Indeed clipping leaves the increment unchanged since $|Y_j|\le B$. This defines the continuous extension at zero, including tied coordinates. A strictly negative value there persists at positive times. Hence speedup is equivalent to $\min W<0$.
+
+The Lipschitz constant in $u$ is at most $C/4+\sum_{r_j^0\ne0} B^2/|r_j^0|$, by integrating the second derivative with the factor $s$ and bounding the slopes of the clipped functions. In $G$ it is at most $d/2$, by the integral comparison of two matrix exponentials, using stochasticity on either side of $G-G'$ over time $du$. The latter bound extends to zero. Nets with these errors and certified function enclosures give a terminating decision whenever $\min W\ne0$, with an a priori stopping scale if a positive gap is supplied. In particular this can certify robust no answers even though the unscaled objective ties. The exact method of Theorem~\ref{th:cad} needs no such gap.
+
+\secx{An obstruction from energy order}\label{sec:no}
+Index states by increasing energy in cooling and decreasing energy in heating, breaking ties arbitrarily. Then $p/f$ is nondecreasing and $p/\pi(T_a)$ nonincreasing, with componentwise ratios. Write $a=\pi(T_a)$ and $K_{ij}=(\ee^{\tau G})_{ij}a_j=K_{ji}$. For increasing (weakly nondecreasing) $h$,
+\begin{equation}\label{eq:pair}
+ h^{\mathsf T}(\ee^{\tau G}p-p)=
+ \tfrac12\sum_{ij}K_{ij}(h_i-h_j)(p_j/a_j-p_i/a_i)\ge0.
+\end{equation}
+For $p\ne f$, applying this to $h=p/f$ gives $h^{\mathsf T}\ee^{\tau G}p\ge\sum p_j^2/f_j>1=h^{\mathsf T}f$, settling the zero-tolerance case.
+
+\begin{prop}\label{prop:order}
+If $\ee^{sF^{\mathsf T}}$ preserves increasing functions for $s\ge0$, no admissible preheating or precooling can speed up the process. Only the final generator needs this order property.
+\end{prop}
+\begin{proof}
+By reversibility $(\ee^{dF}p)/f=\ee^{dF^{\mathsf T}}(p/f)$ is increasing. Thus the positive set $I=\{j:(\ee^{dF}p)_j>f_j\}$ is an upper set. With $h=\ee^{(d-\tau)F^{\mathsf T}}\mathbf1_I$ increasing, \eqref{eq:pair} gives
+\[
+ h^{\mathsf T}\ee^{\tau G}p\ge h^{\mathsf T}p\ge h^{\mathsf T}\ee^{\tau F}p .
+\]
+The second comparison is the same pairing with $f$ in place of $a$, hence the opposite sign. The excess mass on $I$ is at least $\epsilon$ at the deadline.
+\end{proof}
+
+The condition has a finite test. Let $D$ take successive differences, and let $J$ recover a function with first value zero from its differences. Because $F^{\mathsf T}$ kills constants, the differences evolve with generator $D F^{\mathsf T}J$. Its exponential preserves the positive orthant exactly when its off-diagonal entries are nonnegative, by differentiation at zero and by adding a scalar matrix before exponentiation. This includes every nearest-neighbor birth--death final chain in this ordering, in particular every two-state system. In the birth--death case the off-diagonal coefficients in the difference equation are adjacent jump rates.
+
+
+\secx{An exactly soluble three-state family}\label{sec:ex}
+Use energies $0,1,2$ and write $z=\ee^{-1/T}$, $Z=1+z+z^2$, $\pi_z=(1,z,z^2)^{\mathsf T}/Z$. The initial and final coordinates are $1/2,1/4$, respectively, so
+\[
+ p=(4,2,1)^{\mathsf T}/7,\qquad f=(16,4,1)^{\mathsf T}/21 .
+\]
+The allowed auxiliary range will be $1/2<z\le b$, with $b\le3/4$. Define on $[1/4,b]$
+\begin{align}
+ \Pi_z&=\pi_z\mathbf1^{\mathsf T},& v&=(1-w,w,-1)^{\mathsf T},&
+ D_z&=\operatorname{diag}(1/\pi_z),\notag\\
+ R&=\frac{vv^{\mathsf T}D_z}{v^{\mathsf T}D_z v},&
+ L_z&=\Pi_z-I-5R,& 0&\le w=w(z)\le1 .\label{eq:L}
+\end{align}
+Use $w(1/4)=0$. Here $R$ is a rank-one projector annihilating $\pi_z$, and $\Pi_zR=R\Pi_z=0$. Column sums vanish and $L_z\operatorname{diag}(\pi_z)$ is symmetric. The only off-diagonal pair needing a check is the first two states. Strict positivity follows from
+\begin{equation}\label{eq:pos}
+ 5w(1-w)<\frac{z(1-w)^2+w^2+1/z}{Z}.
+\end{equation}
+The right side is at least $1/[z(1+z)]$ by minimizing the quadratic in $w$. It is at least $4/3$ up to $z=1/2$. For $1/2<z\le3/4$ we will have $w\ge7/8$, so the left side is at most $35/64<16/21$. Thus all generators used here are irreducible. The spectrum is always $0,-1,-6$, and for every probability column $q$,
+\begin{equation}\label{eq:exp}
+ \ee^{tL_z}q=(1-x)\pi_z+xq+(x^6-x)Rq,\qquad x=\ee^{-t}.
+\end{equation}
+Only the displayed temperature range is needed. One may use Gibbs reset generators outside it if other temperatures must be assigned.
+
+At $F=L_{1/4}$ the middle coordinate relaxes with rate one. With $\epsilon=1/21$ the direct time is $d=\log 2$, since \eqref{eq:exp} gives
+\begin{equation}\label{eq:sign}
+ \ee^{dF}p-f=(-265/5712,\ 1/21,\ -1/816)^{\mathsf T}.
+\end{equation}
+In particular the only positive residual is the middle one and the other signs are strict.
+
+\begin{prop}[Exact overlap threshold]\label{prop:J}
+Set $a=z/Z$, $K=1+zw^2+z^2(1-w)^2$. For a given allowed bath there is a strict speedup exactly when
+\begin{equation}\label{eq:J}
+ 5J>a-f_2,\qquad J=(Rp)_2=\frac{w(2z-1)(1+2z(1-w))}{7K}.
+\end{equation}
+Thus on this class a rational function of the rotating fast eigenspace decides the question.
+\end{prop}
+\begin{proof}
+Substitute \eqref{eq:exp} in the middle coordinate at the common deadline. Twice its signed excess above $\epsilon$ equals
+\[
+ h(\tau)=(a-f_2)(\ee^\tau-1)-J(1-\ee^{-5\tau}).
+\]
+Here $J\ge0$ and $a>f_2$. The function is strictly convex with $h(0)=0$. If $h'(0)\ge0$, the middle coordinate prevents a strict gain at any hold. If $h'(0)<0$, small positive holds reduce this excess and the other two signs persist by \eqref{eq:sign}. Lemma~\ref{lem:deadline} gives the assertion.
+\end{proof}
+
+\textbf{A finite implementation.} For a rational function $w=N/D$ with $D>0$, clear the positive denominators in \eqref{eq:J} and test whether the resulting polynomial is positive somewhere on $(1/2,b]$. The supplied \texttt{checks/decision.py} uses the right-hand sign at $1/2$. If it is negative, an odd-multiplicity root strictly inside the interval is necessary and sufficient. The program isolates the odd part by square-free decomposition and counts its roots by Sturm variations using one-sided signs. It handles rational endpoints and the exact cubic endpoint in Section~\ref{sec:sharp}. This is a specialization of the decision problem, with the hold already eliminated.
+
+\textbf{Individual and global certificates.}
+First take $b=3/4$ and $w=1-(3/2-2z)^3$. On the auxiliary range $w\ge7/8$. Choose $z=3/4$ and $\ee^{-\tau}=20/21$. With $\ee^{-s}=53/100$ the protocol already has
+\begin{equation}\label{eq:early}
+ \tau+s=\log(105/53)<\log 2,\qquad
+ \TV(\ee^{sF}\ee^{\tau L_z}p,f)=
+ \frac{182669373562}{3887349434325}<\frac1{21}.
+\end{equation}
+Equation \eqref{eq:exp} gives this by rational arithmetic. The final stage at the common deadline would instead use $\ee^{-s}=21/40$.
+
+Here is a second, integrated proof over the entire auxiliary rectangle. Put $y=\ee^{-\tau}$, $D=ZK$, and use density proportional to
+\[
+ (4z-2)^6(2y-1)^6\,H^2,\qquad H=64\cdot17\cdot21\,y^6 D
+\]
+against $\dd z\dd y$ on $(1/2,3/4]\times[1/2,1]$. This has full relative support. Define columns
+\begin{align*}
+ U&=7(1-y)K(1,z,z^2)^{\mathsf T}+7yDp
+ +(y^6-y)Z(2z-1)(1+2z(1-w))v,\\
+ V&=(16(U_1+U_3),17U_2,U_1+U_3)^{\mathsf T},\\
+ W&=32y^5(3V-17D(16,4,1)^{\mathsf T})+3(17U-V).
+\end{align*}
+Then $U/(7D)$ is the auxiliary output and $W/H=P-f$ at the deadline. In particular $H$ cancels inside the second-moment numerators. Integrating polynomials gives
+\begin{equation}\label{eq:cert}
+ \sqrt{\mathbb E\,r_j^2}<\frac{b_j}{100000},
+ \qquad (b_1,b_2,b_3)=(4677,4728,102).
+\end{equation}
+For a reproducible arithmetic rule set $z=(2+s)/4$, $y=(1+t)/2$. Integrate each expanded monomial $s^i t^j$ of $W_l^2$ or $H^2$ with factor $1/((i+7)(j+7))$, and divide each numerator by the common denominator. The exact integer comparisons are in \texttt{checks/exact.py}. Since $9507/100000<2/21$, Corollary~\ref{cor:rms} certifies the whole family has a successful protocol. The argument needs no prior identification of which bath succeeds.
+
+\secx{What an algorithm must know}\label{sec:sharp}
+We give a yes/no boundary on a connected interval with an unchanging spectrum. This tests whether regularity alone can replace a finite exact description.
+
+\begin{thm}\label{th:limit}
+There are real analytic reversible families on a common compact temperature interval, with the same Gibbs curve, initial and target temperatures, tolerance, accessible interval and spectrum $0,-1,-6$, for which speedup is equivalent to strict positivity of one scalar parameter $r\in[0,1/16]$. Consequently no algorithm on arbitrary computable real coefficient names can always decide the question. Even exact point and finite derivative queries do not suffice uniformly over analytic families of unrestricted degree.
+\end{thm}
+\begin{proof}
+Let $b$ be the unique positive root of $34b^3+2b^2+2b-11=0$. Direct substitution and monotonicity give $0.6<b<0.7$. In \eqref{eq:L} take
+\[
+ s=\frac{b-z}{b-1/4},\qquad w=(1-r)(1-s^4).
+\]
+At the target $w=0$. On $1/2<z\le b$, $s<4/9$, hence $w\ge(15/16)(1-(4/9)^4)>7/8$. These are rational functions of $z$ with algebraic constants when $r$ is algebraic. For the estimates below $r$ may even vary with $z$ within the stated bounds.
+
+Put $D_0=(2z-1)/(7(1+z))>0$, $\delta=1-w$, $c_*=(a-f_2)/D_0$. Two useful identities follow by expansion:
+\begin{align}
+ \frac J{D_0}-1
+ &=\frac{(2z^2+3z-1)\delta-3z(1+z)\delta^2}{K},\label{eq:ratio}\\
+ c_*-5
+ &=\frac{[34(b^2+bz+z^2)+2(b+z)+2](b-z)}
+ {3(1+z+z^2)(2z-1)}.\label{eq:cstar}
+\end{align}
+In the second identity we used the defining cubic. For $r=0$, $\delta=s^4$. The right side of \eqref{eq:cstar} is at least $11(b-z)$ by $z\in(1/2,0.7)$ and $b>0.6$. By \eqref{eq:ratio},
+\[
+ 5J/D_0\le 5+15s^4\le5+4(b-z)\le c_*,
+\]
+since $15(4/9)^3/(0.6-1/4)<4$. This includes equality at $b$. Proposition~\ref{prop:J} excludes speedup. For $r>0$ at $z=b$ we have $\delta=r$, and $2b^2+3b-1>1$ while $3b(1+b)r<1$. Thus $5J/D_0>5=c_*$ and there is a speedup.
+
+A real coefficient given by approximations of error at most $2^{-m}$ can encode $r=2^{-k-4}$ if a specified program halts at step $k$, and zero otherwise. Simulating $m$ steps computes such an approximation. All these families are uniformly computable with the stated promises. A total decision on such data would decide halting. This does not apply to coefficients provided as exact algebraic numbers with effective sign tests.
+
+For the point-query claim, run a proposed deterministic terminating algorithm on the $r=0$ family. Let $A$ be the finite set of queried coordinates in $[1/4,b]$, and choose $2l$ greater than every queried derivative order. Replace $r$ by
+\[
+ r_M(z)=\frac{1-(1-\prod_{a'\in A}(z-a')^{2l})^M}{16}.
+\]
+This polynomial stays in $[0,1/16]$, and all requested derivatives agree, including after the change to temperature coordinates. The target is unchanged. At an unqueried $z'$ sufficiently close to $b$, the constant $1/16$ gives strict improvement by continuity. As $M$ grows, $r_M(z')\to1/16$, so the same is true for a finite $M$. Identical answers to every query force the same output for two different correct decisions.
+\end{proof}
+
+\textbf{Conclusion.}
+Theorem~\ref{th:main} is a necessary and sufficient condition in terms of aggregate spectral overlaps. Theorem~\ref{th:cad} supplies a finite decision with exact algebraic data. Theorem~\ref{th:limit} explains why smoothness and spectral gaps alone cannot turn every presentation of a family into a finite search. The physical distinction is visible in \eqref{eq:J}. The fast mode's overlap with both the preparation and a measured population changes while every relaxation rate remains fixed.
+
+
+\newpage
+\section*{\color{ink}Verification guide}
+\textbf{Family-wide results.} Start at the common deadline in Lemma~\ref{lem:deadline} and check the support, simplex and localization arguments in Theorem~\ref{th:main}. Equation~\eqref{eq:over} integrates time before forming a matrix over the whole family. Theorem~\ref{th:cad} has separate, stronger hypotheses on the presentation. Theorem~\ref{th:limit} addresses the two weaker forms of access.
+
+\textbf{Independent checks.} The exact arithmetic script derives the common-denominator polynomials in Section~\ref{sec:ex} and compares them with the two successive transition maps on 20 rational inputs. It then evaluates the squared moments using rational arithmetic. The decision script includes strict and tied thresholds. A separate floating-point check compares 24 block exponential evaluations to time quadrature, and evaluates the three-state integrated certificate directly from generator matrices. In the latter check the three root mean squares are approximately $0.04676206$, $0.04727389$ and $0.00101454$. Only the exact inequalities \eqref{eq:cert} enter the certificate.
+
+\textbf{Provenance and verification.}
+This work addresses the family-wide question left open in PC-1363. OpenAI Codex assisted with derivations, drafting, code and critical review. The official Lean verifier tests only the earlier per-bath theorem. We reproduce Li's original file \cite{Li} under its stated license, with credit, to document that scope. No claim of a new proof of that registered milestone is made. Our independent Lean supplement proves the strict weighted $\ell^1$ identity, the localization step and their combined integral criterion for a bounded continuous family of residuals. The Markov reduction, spectral matrices and algorithmic results require review of the written argument.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{pc} OpenRSI Foundation. \href{https://openrsi.foundation/openrsi-physics/commons/p/PC-001363/}{Physics Commons PC-1363}, \emph{Necessary and sufficient conditions for pre-cooling or pre-heating protocols to accelerate equilibration}.
+\bibitem{Li} R. Li. \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/237}{Physics Commons issue 237}, verified finite midpoint test, and \href{https://github.com/ruoguli/physics-commons-solutions/blob/cafaf620aeb2d1b0083ab8eac10ae2e8c10ec6fa/problems/PC-1363/submission/Solution.lean}{pinned Lean proof}.
+\bibitem{clarify} Physics Commons. \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/2062}{Issue 2062}, scope of the verified per-bath criterion and remaining task.
+\bibitem{Teza} G. Teza, J. Bechhoefer, A. Lasanta, O. Raz and M. Vucelja. \emph{Speedups in nonequilibrium thermal relaxation: Mpemba and related effects}. \href{https://arxiv.org/abs/2502.01758}{arXiv:2502.01758}.
+\bibitem{Nava} A. Nava and R. Egger. \emph{Pontus-Mpemba effects}. \href{https://arxiv.org/abs/2505.14622}{arXiv:2505.14622}.
+\bibitem{Peluso} M. Peluso, R. Egger and A. Nava. \emph{Optimal speed-up of multi-step Pontus-Mpemba protocols}. \href{https://arxiv.org/abs/2602.17296}{arXiv:2602.17296}.
+\bibitem{Lasserre} J. B. Lasserre. \emph{A new look at nonnegativity on closed sets and polynomial optimization}. \href{https://arxiv.org/abs/1009.0125}{arXiv:1009.0125}.
+\bibitem{Basu} S. Basu. \emph{Algorithms in real algebraic geometry: A survey}. \href{https://arxiv.org/abs/1409.1534}{arXiv:1409.1534}.
+\end{thebibliography}
+\end{document}

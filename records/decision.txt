@@ -1,0 +1,2 @@
+root tests: 9 passed (repeated roots and endpoint ties included)
+5 continuous families passed (yes, no, tie/no, yes, yes)

@@ -1,0 +1,5 @@
+# Scope of upstream material
+
+The file [submission/Solution.lean](submission/Solution.lean) is the **unchanged proof by Ruogu Li (DEEPCURVE)** from [Physics Commons #237](https://github.com/OpenRSI-Foundation/physics-commons/issues/237), [source at cafaf620aeb2d1b0083ab8eac10ae2e8c10ec6fa](https://github.com/ruoguli/physics-commons-solutions/blob/cafaf620aeb2d1b0083ab8eac10ae2e8c10ec6fa/problems/PC-1363/submission/Solution.lean). It is included solely to reproduce the earlier scoped benchmark under the [upstream license](https://github.com/ruoguli/physics-commons-solutions/blob/cafaf620aeb2d1b0083ab8eac10ae2e8c10ec6fa/LICENSE). See [Apache 2.0](LICENSES/Apache-2.0.txt) and [the upstream notice](LICENSES/upstream-NOTICE.md). The registered definitions belong to the original challenge.
+
+No credit for that proof or the per-bath result is sought here. The contribution of this submission is the family-wide criterion and associated results in the paper. The official comparator has no target for those results.

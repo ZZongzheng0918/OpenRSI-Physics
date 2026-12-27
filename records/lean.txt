@@ -1,0 +1,8 @@
+Lean 4.35.0. File release/formal/Localization.lean. SHA256 074f618bb7fcbf649507f2a79d830b91a7dfa89fb0a165b527cdce453b7be46c
+Local lean.exe with LEAN_PATH pointing to cached Mathlib and its dependencies.
+'ThermalWitness.strict_l1_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalWitness.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalWitness.positive_iff_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalWitness.strict_l1_iff_integrated_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0. Verified a temporary copy, then recompiled the identical file at its final path.
+These supplementary results are distinct from the fixed-bath challenge.
