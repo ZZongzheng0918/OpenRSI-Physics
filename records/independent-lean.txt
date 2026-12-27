@@ -1,0 +1,22 @@
+formal/Readout.lean
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA256 91DD742C9C1F7287804E0750F3012AADB1E3A14016E0D4E6BE33BD02CB1205B3
+'Readout.weight_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readout.local_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readout.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readout.mean_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readout.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readout.ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readout.weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readout.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+formal/Fisher.lean
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Source SHA256 3BBC78C06D67177DB7B35F6779967768094955F5FEBE282FECC397AB8DEDCA08
+'Fisher.centered_likelihood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fisher.zero_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fisher.retained_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fisher.full_likelihood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fisher.signed_sine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fisher.parity_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fisher.parity_information' depends on axioms: [propext, Classical.choice, Quot.sound]

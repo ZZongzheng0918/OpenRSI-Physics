@@ -1,0 +1,29 @@
+PC-005966 | Finite full-likelihood Fisher information and parity slope
+
+Environment
+Lean 4.35.0 (leanprover/lean4:v4.35.0), with matching prebuilt Mathlib.
+Run from the release directory with Mathlib and its dependencies on LEAN_PATH.
+  lean formal/Fisher.lean
+Exit code 0.
+
+Scope
+The likelihood sums are over the full finite outcome type. Null outcomes
+contribute zero, and a differentiable nonnegative probability at a zero has
+zero derivative. The centered bound permits the mean as its center.
+The spectral weights need only be nonnegative. The signed sine inequality
+is proved from Real.mul_le_sin and Real.sin_le_mul for the full stated
+phase interval. The combined result takes the weighted-slope relation as
+an input. The retained fraction follows from a positive operating edge
+and a quadratic ideal information floor.
+
+The formal results do not derive the detector law, the construction of
+bounded weights, or the spectral slope representation of an optical state.
+
+Lean output
+'Fisher.centered_likelihood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fisher.zero_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fisher.retained_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fisher.full_likelihood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fisher.signed_sine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fisher.parity_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fisher.parity_information' depends on axioms: [propext, Classical.choice, Quot.sound]
