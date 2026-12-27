@@ -1,0 +1,6 @@
+PASS Taylor remainders, disk derivative, phase limits and spectral interpolation
+PASS D3, finite cells 131 and infinite tail
+PASS I2, 30 spectral rows, finite cells 2802 and infinite tails
+PASS C6, rational rectangles 41 and I4, I10, P2 constants
+PASS triangular pair counts 3081 and 3916, D7 and harmonic tails
+PASS subordination caps and restricted resonance counts through i+j=180
