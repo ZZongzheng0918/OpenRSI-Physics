@@ -1,0 +1,13 @@
+PC-15824 | local verification summary
+
+no checking program for this problem
+
+The catalog specifies expert review. No official machine verification level is claimed.
+
+Python 3.12.14, standard library replay with -I -B
+4 planar cases, 44 sampled realizations with repetitions, 4 reduced sign tests and 5 moment suites passed. See records/exact.txt.
+
+Lean 4.35.0 with Mathlib
+Fidelity.lean and Planar.lean compiled. 26 theorems, 14 explicit axiom reports.
+Reported axioms are contained in propext, Classical.choice and Quot.sound.
+See records/lean.txt and records/planar-lean.txt. The README describes the boundary of the formal proofs.

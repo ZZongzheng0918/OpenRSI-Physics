@@ -1,0 +1,26 @@
+PC-15824 | Exact qubit planar criterion
+File: formal/Planar.lean
+Compiler: Lean 4.35.0 with locally cached Mathlib v4.35.0
+Reproduction in a matching Mathlib environment: lake env lean /path/to/formal/Planar.lean
+
+Local invocation used lean.exe with Mathlib on LEAN_PATH.
+Compiled as PlanarStage3.lean, then copied byte-for-byte.
+SHA-256: 97bdb6b4d71019a04e8782df989952c09617ce4d6d3f9aa63e94427c1c9c83d4
+'Planar.minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.block_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.noisy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Planar.broad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code: 0. The 10 theorems include both rational examples.
+
+Scope. The input is a real symmetric loss matrix [[a,b],[b,c]].
+A full 3 by 3 real covariance with two unspecified cross terms must
+be positive semidefinite on all real vectors and have trace x in [0,1].
+The formal proof checks exactly when this completion exists. It derives
+the sharp interval for f=1-x and the determinant or unit-top-eigenvalue
+criterion for uniqueness given compatibility. The larger eigenvalue
+is represented by its explicit quadratic formula. The physical relation
+to Kraus amplitudes, general probe reconstruction and realization by
+unitary mixtures remain in the paper.

@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,booktabs,fancyhdr}
+\usepackage[margin=25mm,headheight=15pt,headsep=7mm]{geometry}
+\definecolor{sea}{RGB}{0,100,96}
+\definecolor{ink}{RGB}{25,45,73}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,pdftitle={Exact process fidelity from probe data},pdfauthor={Zongzheng Zhang}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}QUANTUM CHANNELS}
+\fancyhead[R]{\small\sffamily\color{ink}PHYSICS COMMONS \quad PC-15824}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang \quad / \quad Exact fidelity}
+\fancyfoot[R]{\small\sffamily\thepage}
+\newcommand{\secx}[1]{\section{\textcolor{ink}{#1}}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sig}{\operatorname{sig}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Exact process fidelity from incomplete probes}\\[7pt]
+{\large A polynomial sign formula and a sharp planar qubit law}\\[10pt]
+Zongzheng Zhang \quad $\cdot$ \quad Tsinghua University\\[2pt]
+27 December 2026
+\end{center}
+
+\textbf{Abstract.}
+Given compatible survival probabilities or their specified averages, we characterize exactly when every compatible quantum channel has the same process fidelity. Our finite formula compares two sign variations computed from the rays and the observations alone. It works at rank-deficient boundary data without finding a feasible channel, a supporting face or a compatible rank. Its worst-case size is large. A complementary formula uses contractions of probe projectors and yields the fidelity itself when it is determined. For qubits and a spanning menu of planar antipodal probes we give the entire fidelity interval in terms of a two-by-two real matrix. All measured survival probabilities can lie strictly between zero and one while an incomplete menu determines a strictly intermediate process fidelity.
+
+\secx{Measurement model and the missing case}
+Work in the target frame, incorporating the inverse ideal unitary into the channel. In dimension $d\ge2$ let $D=d^2$, $\ket\Omega=d^{-1/2}\sum_i\ket{ii}$, $T=\ket\Omega\langle\Omega\rvert$ and $J=(I\otimes\mathcal E)(T)$. For a menu of projectors $P_k=\ket{\psi_k}\langle\psi_k\rvert$, form
+\begin{equation}\label{eq:inputs}
+ A_\ell=d\sum_k w_{\ell k}\,\overline{P_k}\otimes P_k,\qquad
+ y_\ell=\sum_k w_{\ell k} f_k,\qquad F(J)=\Tr(TJ).
+\end{equation}
+Rows select individual survivals or specified averages. Transposing on the input in the defining basis gives $f_k=d\,\Tr[(\overline P_k\otimes P_k)J]$. The compatible set is
+\[
+ \mathcal C=\{J\succeq0:\ \Tr_2 J=I_d/d,\quad \Tr(A_\ell J)=y_\ell\}.
+\]
+We assume compatibility, as in PC-15824 \cite{pc}. Thus $\mathcal C$ is compact and nonempty. The Choi constraints are exact: a positive factorization gives Kraus operators by reshaping the columns and multiplying by $\sqrt d$, and the marginal gives trace preservation. A finite list suffices even for an infinite menu, by taking a basis of the real measurement span and using consistency. The finite size bounds below concern a given finite list.
+
+Mayer and Knill \cite{MK} asked which data give exact fidelity. Qian \cite{prior} showed that one can find the compatible support by facial reduction and test a compressed span. The remaining issue is a formula on the inputs themselves even at singular data. Lin and Li \cite{Lin} study a related certification-cost question. We distinguish pointwise uniqueness for specified observations from uniform identification by a geometry.
+
+\secx{A finite sign formula in the input data}
+Every matrix in the next construction is specified by $d$, the row weights, and \eqref{eq:inputs}. The formal letters used to build coefficient arrays will be eliminated by fixed arithmetic operations. In particular the final sign tests have no channel variables.
+
+Let $m$ be the number of rows and put
+\[
+ r=\min\{D,\lfloor\sqrt{d^2+m}\rfloor\},\qquad
+ n=4Dr,\qquad M=5^n .
+\]
+One can always use $r=D$ instead. Arrange $n$ formal real coordinates $x_i$ as the real and imaginary parts of two $D$ by $r$ arrays $B,C$ in a fixed order. For $X=BB^*$, $Y=CC^*$ define the real polynomials
+\begin{align}
+ p(X)&=\norm{\Tr_2X-I_d/d}_{\rm F}^2+
+            \sum_{\ell=1}^m(\Tr(A_\ell X)-y_\ell)^2,\notag\\
+ P&=p(X)+p(Y),\qquad Q=(\Tr(T(X-Y)))^2,\label{eq:pq}\\
+ H&=P-sQ+st+s^2\sum_{i=1}^n x_i^6 .\notag
+\end{align}
+Use $s,t$ only as formal coefficient markers. Here and below complex conjugation leaves the real coordinates fixed.
+
+\textbf{Step 1.} Index rows and columns by the set $\mathcal B=\{0,1,2,3,4\}^n$. In a monomial replace a factor $x_i^5$ by
+\begin{equation}\label{eq:rewrite}
+ -\frac{\partial_i P-s\,\partial_i Q}{6s^2}
+\end{equation}
+whenever possible, using the least such index. Extend by linearity until every exponent is at most four. Write $L_i$ for the matrix whose column $\alpha$ is the resulting coefficient array for $x_i x^\alpha$. The replacements lower total degree by at least two. Each column takes at most $2n+1$ successive replacements along any branch. All entries are Laurent polynomials in $s$ independent of $t$.
+
+\textbf{Step 2.} For $j=1,2$ form symmetric $M$ by $M$ arrays
+\begin{equation}\label{eq:herm}
+ (K_j)_{\alpha\beta}
+ =\Tr\left(L^{\alpha+\beta}\,H(L)^j\right),\qquad
+ C_j(z)=\det(zI-K_j).
+\end{equation}
+Use index order in the products $L^\alpha$. Replace each coefficient of $C_j$ by a sign. For a nonzero coefficient take the smallest power of $s$ present, then the smallest power of $t$ in that term, and take the sign of its scalar coefficient. Assign zero to a zero coefficient. All cancellations are performed after inserting the actual data.
+
+
+\textbf{Step 3.} Let $V(C)$ count changes of sign in descending powers using that rule and deleting zeros. Put $S(C)=V(C(z))-V(C(-z))$.
+\begin{thm}[Ray-and-data test]\label{th:sign}
+For every compatible input, including boundary data,
+\begin{equation}\label{eq:test}
+ \boxed{\qquad F_e\text{ is unique}\quad\Longleftrightarrow\quad S(C_2)=S(C_1).\qquad}
+\end{equation}
+The right side is a finite combination of signs of real polynomials in the probe projectors, averaging coefficients and observed numbers, with rational constants. It needs no root isolation, semidefinite solves or choice of numerical tolerance.
+\end{thm}
+
+Here is a uniform size bound. Each $L_i$ has $s$-exponents between $-4n-2$ and zero. For $K_j$ at most $8n+12$ such factors occur per product. Thus in either determinant it suffices to store $s$-powers between $-M(8n+12)(4n+2)$ and $4M$, and $t$-powers from zero to $2M$. Equivalently use $s=t^{2M+1}$ for sign extraction, since distinct exponent blocks cannot overlap. These ranges and array dimensions are independent of the numerical data. This eliminates all auxiliary quantifiers at a very high size cost. We make no efficiency claim. For arbitrary exact reals, effective evaluation requires access to exact signs.
+
+\secx{Proof of the sign formula}
+\textbf{Rank bound.} The extrema of $F$ can be taken at extreme points of $\mathcal C$. A feasible rank-$k$ matrix with $k^2>d^2+m$ admits a nonzero Hermitian perturbation on its support annihilating all marginal and measurement rows, by dimension. Both small signs are feasible since the matrix is positive definite on its support. Thus every extreme point factors with at most $r$ columns. Nonuniqueness is equivalent to a real zero of $P$ with $Q>0$. The sign formula does not require computing either extreme.
+
+\textbf{Why the coefficient order works.}
+For fixed $s,t>0$ the sextic term makes $H$ coercive. Let $a=\Tr X$, $b=\Tr Y$. Positivity gives
+\[
+ P\ge ((a-1)^2+(b-1)^2)/d
+ \ge (a^2+b^2)/(2d)-2/d,\qquad
+ Q\le(a+b)^2\le2(a^2+b^2).
+\]
+For $s\le1/(8d)$ a negative $H$ therefore forces $a^2+b^2<8$. This bounds the real coordinates since $a+b=\norm x_2^2$.
+
+If $P=0$ and $Q>0$ somewhere, fix any $t$ strictly between zero and that $Q$. There $H<0$ for all sufficiently small positive $s$. Conversely, if for some fixed $t>0$ one finds negative values along $s\downarrow0$, compactness gives a convergent subsequence. Along it $P<sQ$ and $Q>t$, so the limit has $P=0$ and $Q\ge t>0$. In the unique case no negative values occur for sufficiently small $s$ at each fixed $t>0$. The order of smallness matters.
+
+\textbf{Critical point algebra.}
+For real $s,t>0$ the quotient by $\partial_1H,\ldots,\partial_nH$ has basis the monomials in $\mathcal B$. The rewriting rules terminate. A choice between indices $i,j$ on one monomial is reconciled by replacing both original disjoint factors $x_i^5,x_j^5$, giving the same product of right sides. Two choices for the same index are identical. Induction on degree gives a unique linear normal form. Multiples of each relation reduce to zero, and linear combinations of normal monomials are already reduced. This proves independence and spanning. Thus $L_i$ are commuting multiplication matrices. A negative value exists precisely when a real critical point with $H<0$ exists, since a global minimum is attained.
+
+
+\textbf{Trace signs, including multiple roots.}
+We include the argument behind the multivariate Hermite form \cite{Herm}. For a real polynomial $g$ the trace pairing is $(u,v)\mapsto\Tr(M_{guv})$, where $M$ denotes multiplication in the quotient. Complexify and simultaneously triangularize the commuting multiplication matrices by taking a common eigenvector and inducting on the quotient space. Each diagonal character is evaluation at a common zero of the relations. Every zero occurs: evaluation at it gives a common left eigenvector, and a generic linear combination separates its eigenvalue from any finite list of other points. Thus for distinct complex zeros $\xi$ and positive multiplicities $m_\xi$ the trace is
+\[
+ \sum_\xi m_\xi\,g(\xi)u(\xi)v(\xi).
+\]
+Conjugate zeros have equal multiplicities by the real structure. Evaluation onto the list of values at distinct zeros is surjective by polynomial interpolation in a separating linear form. Conjugate-symmetric values are realized by real polynomials after averaging with the conjugate. Each real zero gives a single sign $\sgn g(\xi)$, each nonreal pair gives neutral signature (the real part of a complex square times a constant), and the evaluation kernel contributes only zeros.
+
+For $g=H^j$ the matrix is $K_j$. Consequently the number of distinct real critical points with $H<0$ is
+\[
+ \tfrac12(\sig K_2-\sig K_1).
+\]
+Vanishing critical values contribute zero to both. For a symmetric matrix the characteristic roots are all real. Descartes' sign rule is exact here. After dropping any zero roots the positive and negative counts are bounded by the two variations, whose sum is at most the remaining degree. Indeed across a gap of length $l$ in the nonzero coefficients the two variations contribute one for odd $l$ and at most two for even $l$. Both bounds must be equalities.
+
+The signs of a finite list of Laurent polynomials equal their specified leading signs for all sufficiently small $t>0$, followed by all sufficiently small $s>0$ depending on $t$. Apply this to both characteristic polynomials. The compactness argument now proves \eqref{eq:test}.\hfill$\square$
+
+\secx{A formula from contractions of the rays}
+We give a complementary invariant that also returns the fidelity when it is forced. This construction is independent of critical point algebra. Include Hermitian marginal rows $H_i\otimes I_d$ with targets $\Tr(H_i)/d$ for a real basis of Hermitian $H_i$. Together with \eqref{eq:inputs} denote all row-target pairs by $(B_i,b_i)$. Write $L_B$ for a formal linear symbol. Form
+\[
+ R=\sum_i (L_{B_i}-b_i)^2,\qquad W=1-R/C,\qquad
+ C=1+\sum_i(\norm{B_i}_{\mathrm F}+|b_i|)^2 .
+\]
+Define a scalar functional on monomials of degree $h$ by
+\begin{equation}\label{eq:contraction}
+ \mathcal M\left(\prod_{i=1}^h L_{G_i}\right)=
+ \frac{\sum_{\pi\in S_h}D^{\#\text{cycles}(\pi)}
+       \prod_{(i_1\cdots i_a)\subset\pi}
+       \Tr(G_{i_1}\cdots G_{i_a})}
+      {\prod_{j=0}^{h-1}(D^2+j)}.
+\end{equation}
+The product is over the disjoint cycles including fixed points. Set $\mathcal M(1)=1$ and extend linearly. These are explicit contractions of the known rows and $T$. For example a word consisting of individual measurement projectors $\overline P_k\otimes P_k$ has trace equal to the squared modulus of the cyclic product of ray overlaps. Set
+\[
+ z_k=\mathcal M(W^k),\qquad
+ f_k'=\mathcal M(W^k L_T)/z_k,\qquad
+ v_k=\mathcal M(W^k L_T^2)/z_k-(f_k')^2 .
+\]
+\begin{thm}\label{th:moment}
+The fidelity is unique if and only if $v_k\to0$. In that case its value is $\lim f_k'$. Otherwise $\liminf v_k>0$, even for compatible sets of zero ambient volume.
+\end{thm}
+\begin{proof}
+Take a uniform unit vector on $\C^D\otimes\C^D$ and trace out its second factor, obtaining $\rho$. Formula \eqref{eq:contraction} is expectation with $L_G=\Tr(G\rho)$. Indeed write the uniform vector as an independent standard circular complex Gaussian divided by its norm. Expanding the Gaussian moment pairs each unconjugated entry with a conjugated one in all permutation patterns, by scalar moments $\mathbb E|Z|^{2a}=a!$ and phase symmetry. Each ancilla cycle contributes $D$ and each system cycle its trace. Dividing by the radial moment gives the denominator since the squared radius is a sum of $D^2$ independent mean-one exponentials.
+
+This law is uniform Lebesgue measure on the trace-one positive cone section. For completeness, before trace normalization the Gaussian square $GG^*$ for a square complex Gaussian matrix has Laplace transform $\det(I+S)^{-D}$ for $S\succeq0$, by integration column by column. The density proportional to $\exp(-\Tr X)$ on positive Hermitian matrices has the same transform by congruence with $(I+S)^{-1/2}$. Its Jacobian is $\det(I+S)^{-D}$ by diagonalizing and counting one real diagonal coordinate and two real coordinates per off-diagonal pair. The density is integrable by trace domination of the norm. Uniqueness of Laplace transforms and radial scaling $X=t\rho$ give the assertion.
+
+Now $0<W\le1$ and its maximizing set is exactly $\mathcal C$. The probability law tilted by $W^k$ concentrates on each neighborhood of this set by compactness and positive volume of every relative neighborhood. Hence uniqueness gives the claimed limits.
+
+For the converse let $J_-,J_+$ attain a positive fidelity gap $g$. For either choice $J_*$, contract the entire trace-one section by $\rho\mapsto(1-\lambda)J_*+\lambda\rho$ with $\lambda=g/4$. The image is within $\lambda$ of $F(J_*)$ in fidelity, its volume factor is $\lambda^{D^2-1}$, and $R$ scales by $\lambda^2$. Thus $W^k$ only increases and each image has tilted probability at least $\lambda^{D^2-1}$. Their fidelity separation is at least $g/2$. Using half the expected squared difference of two independent copies yields
+\[
+ v_k\ge \lambda^{2(D^2-1)}g^2/4
+\]
+for every $k$. This argument does not assume an interior compatible channel.
+\end{proof}
+
+
+\secx{A sharp and small boundary test for qubit probes}
+A direct answer can be much smaller than the general arrays. On a qubit let $n_i$ be unit Bloch directions in a fixed plane, use the two opposite rays on each axis, and record just their mean survival $1-e_i$. Assume the real dyads $n_i n_i^{\mathsf T}$ span the symmetric two-by-two matrices in the plane. Recover the unique real symmetric $L$ by the linear equations $n_i^{\mathsf T}L n_i=e_i$.
+
+\begin{thm}[Planar interval]\label{th:plane}
+For compatible values the entire possible interval is
+\begin{equation}\label{eq:planar}
+ \boxed{\qquad
+ \max(0,1-\Tr L)\ \le F_e\le\ 1-\lambda_{\max}(L).
+ \qquad}
+\end{equation}
+Consequently uniqueness holds exactly when $\det L=0$ or $\lambda_{\max}(L)=1$. If instead both antipodal survivals are known individually and coincide on each axis, the same statement holds.
+\end{thm}
+\begin{proof}
+Expand Kraus operators as $K_\alpha=c_\alpha I+v_\alpha\cdot\sigma$ using Pauli matrices, and put
+\[
+ B=\Re\sum_\alpha v_\alpha v_\alpha^*,\qquad x=\Tr B.
+\]
+The trace of completeness gives $\sum|c_\alpha|^2+x=1$. The first summand equals $F_e$ by the Kraus trace formula, a direct consequence of the definition of $T$. On antipodes the amplitudes are $c_\alpha\pm n\cdot v_\alpha$, so the mean loss is $x-n^{\mathsf T}Bn$. Thus $B\succeq0$ over the reals, $0\le x\le1$, and its planar block equals $xI_2-L$. The normal diagonal entry must be $\Tr L-x$. Hence $\lambda_{\max}(L)\le x\le\min(1,\Tr L)$. In particular $0\preceq L\preceq I$.
+
+Conversely take any such $x$ and use the block diagonal matrix with these two blocks. Spectrally decompose it as $B=\sum b_j u_j u_j^{\mathsf T}$. The mixture of identity with probability $1-x$ and conjugations by $u_j\cdot\sigma$ with probabilities $b_j$ is trace preserving, has the required data and gives equal survivals within each pair. This realizes every value in \eqref{eq:planar}. Equality of the two ends is exactly the stated disjunction.
+\end{proof}
+
+\textbf{Strictly noisy yet unique.}
+Use $n_1=(1,0)$, $n_2=(0,1)$, $n_3=(1,1)/\sqrt2$. The losses $(8/25,9/50,1/100)$ give
+\[
+ L=\begin{pmatrix}8/25&-6/25\\-6/25&9/50\end{pmatrix},
+ \qquad \det L=0,\qquad F_e=1/2 .
+\]
+Every survival is strictly between zero and one. A realizing channel mixes identity and the Pauli rotation about $(3,4,0)/5$ equally. The geometry alone is insufficient: changing all three losses to $1/4$ gives $L=I_2/4$ and the whole interval $[1/2,3/4]$. This contrasts with a two-axis example in \cite{prior} where the fidelity is forced to zero.
+
+\textbf{A frame test in arbitrary dimension.}
+For a tight weighted menu $\sum w_kP_k=I/d$ with $w_k\ge0$, put $A=d\sum w_k\overline P_k\otimes P_k$ and $y=\Tr(AJ)$. Then $A\ket\Omega=\ket\Omega$, $A\succeq T$ and $A\preceq I$ (bound the second projector by $I$). Let $\rho$ be the largest eigenvalue of its compression to $\Omega^\perp$. If $\rho<1$, then
+\[
+ (y-\rho)/(1-\rho)\le F_e\le y .
+\]
+The lower endpoint from one menu meeting the upper from another suffices for exact determination. For a uniform regular simplex of $d+1$ rays the nonzero eigenvalues of $A$ are those of the Gram matrix with diagonal $d/(d+1)$ and off-diagonal $1/(d(d+1))$. Thus $\rho=(d-1)/d$. The simplex lower bound is $1-d(1-y)$ and a basis mean supplies an upper bound. In the example of Mayer and Knill \cite[discussion following Eq.~(16)]{MK}, $y=1-\epsilon$ and the first basis mean equals $1-d\epsilon$. This recovers their equality without reconstructing a channel.
+
+\textbf{Scope and checks.} Theorem~\ref{th:sign} is the finite general criterion. Theorem~\ref{th:moment} supplies a separate reconstruction by known contractions. Equation~\eqref{eq:planar} needs only three real matrix entries but assumes the stated geometry. The accompanying checks exercise the sign extraction on small polynomial systems and the exact planar formulas. Lean checks the real factor penalty equivalence and a weighted Gram identity. A second Lean file checks the planar positive semidefinite completion, interval, uniqueness criterion and both examples. The complex channel reduction, Kraus construction, rank, Hermite and moment proofs are on paper. No construction of the full general arrays at realistic dimensions is claimed. The analytical argument requires independent review. OpenAI Codex assisted with the research, manuscript, checks and review.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{pc} OpenRSI Foundation, \href{https://openrsi.foundation/openrsi-physics/commons/p/PC-015824/}{Physics Commons PC-15824}, \emph{Which pure-state fidelity data determine the process fidelity uniquely?}
+\bibitem{MK} K. Mayer and E. Knill, \emph{Quantum process fidelity bounds from sets of input states}, \href{https://arxiv.org/abs/1805.04491}{arXiv:1805.04491}.
+\bibitem{prior} Q. Qian, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/6515}{Physics Commons issue 6515}, \href{https://github.com/QingyunQian/OpenProblemHunter/blob/e392ba1892808afc52181dd31f1200a785295524/problems/PC-015824-result/proof.md}{facial reduction proof} and \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/6515#issuecomment-8034698645}{scope clarification}.
+\bibitem{Lin} R. Lin and G. Li, \emph{Probe geometry and the cost of quantum gate certification}, \href{https://arxiv.org/abs/2611.40682}{arXiv:2611.40682}.
+\bibitem{Herm} V. Oleksiyuk, \emph{The multivariate Hermite method for counting real and complex solutions to polynomial systems}, \href{https://arxiv.org/abs/2510.23897}{arXiv:2510.23897}. The signature argument above is classical and is included for completeness.
+\end{thebibliography}
+\end{document}

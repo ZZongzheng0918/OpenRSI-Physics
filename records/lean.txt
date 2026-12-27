@@ -1,0 +1,31 @@
+PC-15824 | Independent Lean supplement
+File: formal/Fidelity.lean
+SHA-256: b81ae76b7af04f0a1a69eb89033418253b0c6d37fe27746dbbd113101756c81f
+Compiler: Lean 4.35.0 with locally cached Mathlib v4.35.0
+Local invocation: lean.exe with LEAN_PATH set to the Mathlib build and its dependencies.
+Reproduction in a matching Mathlib environment: lake env lean /path/to/formal/Fidelity.lean
+
+The file has 16 proved declarations. Axiom checks for seven of them follow.
+'Fidelity.zero_iff_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fidelity.paired_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fidelity.overlap_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fidelity.marginal_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fidelity.fidelity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fidelity.quadratic_fidelity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fidelity.gram_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code: 0
+
+Scope. The proof starts with a finite list of real quadratic equations and
+the diagonal marginal constraints on a Choi factor. W indexes the real
+and imaginary parts of the columns. Fidelity.quadratic_fidelity_iff proves
+that constancy of the normalized maximally entangled overlap on these
+factors is equivalent to global nonnegativity of the sextic for all
+sufficiently small positive t and then sufficiently small positive s
+depending on t. The proof includes compactness, the trace estimate and
+the overlap bound. Fidelity.gram_identity supports the conversion of
+sums of squared amplitudes to real quadratic forms.
+
+The complex Choi correspondence, probe substitutions, optional rank
+reduction, Hermite matrices, coefficient sign extraction and other
+results of the paper are outside this supplement. This is a local
+verification report and not an official benchmark verdict.

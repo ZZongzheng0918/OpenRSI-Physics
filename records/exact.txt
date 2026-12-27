@@ -1,0 +1,6 @@
+F interval 1/2 1/2 reduced signatures 1 1
+F interval 1/2 3/4 reduced signatures -1 3
+F interval 0 0 reduced signatures 1 1
+F interval 0 1/8 reduced signatures -1 3
+4 planar fibers, 44 attainable samples, 4 reduced sign tests and 5 moment suites passed.
+The reduced tests do not instantiate the large general determinant.
