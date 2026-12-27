@@ -38,7 +38,7 @@
 \noindent{\small AI-assisted solution for \href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-4750}{PC-4750}. No external validation is claimed.}
 
 \SC{Answer and scope}
-\textbf{Yes, with a velocity closure on the fluid side.} A translated cell remembers where inside the cell a charge sits. Its first moment enters the field sampled by that charge with a plus sign. It enters the reconstructed physical source with a minus sign. Combining the two translations gives an exact identity for the system truncated at degree two,
+\textbf{Yes, under the field and velocity assumptions below.} In the resolved kinetic model the self-consistent fields are exactly those of the monopole system for the reconstructed distribution $f=\R_0m$. The nine higher reconstructed moments per species are passively transported. Their role is to recover cell observables. The raw dipole and quadrupole enter $f$ itself. This separation follows from the exact degree-two identity
 \begin{equation}
                  \boxed{\quad \R\T_b M=b\,\R M. \quad}                 \label{key}
 \end{equation}
@@ -170,14 +170,14 @@ Use ten unknowns $m_\alpha$ per species with the closed evolution and physical M
  \partial_t m+\diver_x(v m)+\diver_p\T_F m&=0,\nonumber\\
  (\rho_h,j_h)&=\sum_s q_s\int (1,v_s)\R_0 m_s .                  \label{k}
 \end{align}
-Apply any fixed profile as in Section~\ref{sc}. Charge continuity holds exactly. Each common-field microscopic solution has a matched solution of \eqref{k} with identical physical fields and $O(h^3)$ weak error in all the retained moments and fluxes.
+Use the same profile and field data as in Section~\ref{sc}. The pair consisting of $f=\R_0m$ and the fields obeys the monopole equations. The other reconstructed rows are passive. Charge continuity holds exactly. Each common-field microscopic solution has a matched solution of \eqref{k} with identical physical fields and $O(h^3)$ weak error in all the retained moments and fluxes.
 \end{thm}
 \begin{proof}
 Apply $\R$. Every $S_\alpha=(\R m)_\alpha$ satisfies
 \begin{equation}
  \partial_t S_\alpha+\diver_x(v S_\alpha)+\diver_p(F S_\alpha)=0. \label{passive}
 \end{equation}
-Only $S_0$ sources Maxwell. Integration over $p$ gives continuity. Conversely, define the lift
+Only $S_0$ sources Maxwell. Integration over $p$ gives continuity. In particular, fix a solution for $S_0$ and the fields. Varying any higher $S_\alpha$ by a solution of \eqref{passive} leaves that subsystem unchanged. Holding $m_0$ fixed instead need not preserve the source, by \eqref{source}. Conversely, define the lift
 \begin{equation}
  \LL_\alpha(f)=\big[\R^{-1}(c_\gamma f)_\gamma\big]_\alpha
     =\sum_{|\beta|\le2-|\alpha|}c_{\alpha+\beta}

@@ -2,9 +2,17 @@
 
 [Problem page](https://openrsi.foundation/openrsi-physics/#commons/p/PC-4750) · [Research manuscript](output/pdf/PC-4750.pdf) · [中文导读](ProofGuide.md) · [Source](src/main.tex)
 
-Zongzheng Zhang, Tsinghua University. AI-assisted research manuscript, 27 December 2026. This is a candidate answer for expert review. No project decision or priority claim is implied.
+Zongzheng Zhang, Tsinghua University. AI-assisted research manuscript, 27 December 2026. [OpenRSI #9464](https://github.com/OpenRSI-Foundation/physics-commons/issues/9464) is listed as AI-checked. The [submitted version](https://github.com/ZZongzheng0918/pc-4750-quadrupole-closure/tree/9779ce8d28032ff01fdce37f85dc638f27cef7b5) remains available. This revision spells out the scope of Theorem 2.
 
 ## Result
+
+**What drives the field?** In the resolved kinetic closure, the self-consistent fields are exactly those of the monopole equations with the same initial fields, history and charge profile and with
+
+$$
+f=\mathcal R_0 m=m_0-\partial_a m_a+\tfrac12\partial_a\partial_b m_{ab}.
+$$
+
+Only this reconstructed distribution enters the Maxwell sources. The other nine reconstructed components per species are transported passively along the same characteristics. Holding the raw density $m_0$ fixed does not fix $f$. The contribution of the quadrupole closure is to recover the cell moments and their fluxes through second order while conserving charge. Equations (13)–(16) separate the exact statement about the truncated system from the weak error estimate for microscopic averages.
 
 A triangular change of moment variables sends truncated Taylor multiplication to ordinary multiplication. For every prescribed regular common-field evolution the construction matches the translated averages through spatial degree two. It preserves continuity for reconstructed Maxwell sources. The kinetic part accommodates resolved momentum, a nonzero fixed ball or box in momentum, or jointly small cells. The fluid part supplies a finite-stream closure and a moving-frame pressure correction. A bounded-multiplicity reconstruction is an additional nonlocal option for discrete particles.
 

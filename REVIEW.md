@@ -1,6 +1,8 @@
 # PC-4750 · Adversarial review and scope
 
-The claim is a full answer to the posted **construction** problem under explicit assumptions on velocity fluxes and multiparticle correlations. The statement asks for those assumptions and for agreement under them. A claim for arbitrary singular configurations and unrestricted instantaneous fluid statistics would be false. The two interpretations lead to different checks.
+The claim is a full answer to the posted **construction** problem under explicit assumptions on velocity fluxes and multiparticle correlations. Theorem 2 gives exactly monopole field dynamics for $f=\mathcal R_0m$. The higher reconstructed rows are passive. This claim concerns spatial cell moments in the resolved kinetic model and leaves the separate fluid assumptions in force. The statement asks for those assumptions and for agreement under them. A claim for arbitrary singular configurations and unrestricted instantaneous fluid statistics would be false. The two interpretations lead to different checks.
+
+**A check on the word “passive”.** At fixed $f=\mathcal R_0m$, the higher reconstructed components can be transported without changing the field solution. Fixing $m_0$ alone would give a different test. Take a uniform spatial window on $[-h,h]$ and compare the densities $1$ and $1+\tfrac14\cos(kx)$ with $kh=2\pi$. Both raw zeroth moments equal one everywhere. The multiplier in Section 19 equals $-2$ on the cosine, so the reconstructed densities are $1$ and $1-\tfrac12\cos(kx)$. Both remain positive and they give different charge sources. This is a comparison of input arrays at one instant. The wavelength scales with the window, so the example gives no uniform accuracy claim as $h$ tends to zero.
 
 ## 1. Does the self-consistent field assume the conclusion?
 
