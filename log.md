@@ -9,6 +9,10 @@ UTC, 27 December 2026. This is a timestamped technical summary, not a complete a
 - **03:36–03:40** · Tested the rational algebra and 9 root configurations plus 5 continuous-family decisions. Compared block exponentials with quadrature and checked both copies use the same labels. The largest observed discrepancy was 1.67e-16. Completed a separate Lean proof of the localization argument and combined strict criterion. Verified all four declarations with the three standard axioms listed in records/lean.txt.
 - **03:40–03:43** · Rebuilt the 10-page paper with Tectonic and inspected its output with Poppler. Replayed all three Python programs, recompiled the supplementary proof and compared the fixed-bath file with the upstream Git blob. Prepared the reproducibility package and a separate public preview. The official checker only validates the previous fixed-bath result.
 
+## Revision for [the review of #10149](https://github.com/OpenRSI-Foundation/physics-commons/issues/10149#issuecomment-8118787492)
+
+- **13:27–13:33 UTC** · Narrowed the claim to a partial result. Checked the hypotheses of Lasserre, Theorem 3.2 and Lafferriere, Pappas and Yovine, Corollary 3.10 and the following paragraph. Added the characteristic-polynomial argument for constant spectrum and a proof ruling out a uniform degree cutoff for the fixed sampling law in Section 7. The latter uses uncompressed coordinates and controls the entire numerator space to allow rank changes. Rebuilt and inspected the ten pages. Verified that both Lean files retain their original hashes.
+
 ## Commands
 
 ```text

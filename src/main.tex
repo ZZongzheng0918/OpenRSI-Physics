@@ -27,13 +27,13 @@
 \begin{document}
 \begin{center}
 {\LARGE\bfseries\color{ink}When does an auxiliary bath save time?}\\[6pt]
-{\large\color{ink}A two-copy spectral test for a family of thermal protocols}\\[12pt]
+{\large\color{ink}Partial results on thermal protocols and two-copy spectral tests}\\[12pt]
 {\large Zongzheng Zhang}\\[3pt]
 Tsinghua University \quad $\cdot$ \quad 27 December 2026
 \end{center}
 
 \textbf{Abstract.}
-A hotter bath can accelerate cooling even after paying for the extra heating stage. We give a necessary and sufficient condition for this effect and its heating counterpart in a finite reversible Markov system. For each degree we construct one symmetric matrix from integrated one- and two-copy evolutions. Acceleration occurs exactly when one of these matrices has a positive eigenvalue. The test allows arbitrary accessible sets. For algebraically described families with fixed commensurate decay rates a finite algorithm resolves equality as well. In three states a common spectrum admits both outcomes. Even analytic dependence with a uniform spectral gap cannot guarantee a terminating decision from point evaluations alone.
+We study finite reversible Markov dynamics with the auxiliary stage counted in the total time. Lasserre's localizing-matrix test rewrites a strict gain at the direct deadline as a positive eigenvalue at some finite degree. The entries integrate over the whole bath family. A negative answer requires all degrees, and even a three-state example with a fixed spectrum rules out a uniform cutoff. We give a separate finite decision for algebraically specified families with a fixed finite set of commensurate rates. This forces constant spectrum on each connected continuous family. A margin method covers some varying rates. We leave the case of variable rates with a vanishing margin unresolved.
 
 \secx{Question and answer}
 Let $E_j$ be fixed energies on $n$ states, $\pi(T)_j\propto\exp(-E_j/T)$ for positive $T$, and $L(T)$ an irreducible continuous-time generator reversible with respect to $\pi(T)$. We use columns, so $L_{ij}$ is the rate from $j$ to $i$ off the diagonal. Set
@@ -46,13 +46,13 @@ Write $\cG$ for the image of the allowed auxiliary baths under $L$. They satisfy
 \]
 Let $d$ denote the direct first entry time, with empty hitting sets assigned $+\infty$. We ask whether the protocol can finish strictly before $d$.
 
-\textbf{Results.} For $0<\epsilon<\TV(p,f)$, Theorem~\ref{th:main} gives a spectral condition on the whole family. Its inputs are joint moments, with no bath-dependent root finding. Section~\ref{sec:compute} reduces these moments to matrix exponentials and gives finite strict witnesses from polynomial moments. Theorem~\ref{th:cad} gives a terminating decision under a specified input model. Sections~\ref{sec:no}--\ref{sec:sharp} give a physical obstruction, exact examples and a limitation on algorithms.
+\textbf{Scope.} For $0<\epsilon<\TV(p,f)$, Theorem~\ref{th:main} reformulates Lemma~\ref{lem:deadline} by integrated overlaps of at most two copies with shared bath and time. Section~\ref{sec:compute} gives finite strict witnesses with suitable moment access. Theorem~\ref{th:cad} has stronger input assumptions. Sections~\ref{sec:no}--\ref{sec:sharp} give an order obstruction, examples and limits of finite sampling.
 
 \medskip
 \textbf{A concrete gain.} In the three-state example the direct equilibration time is $\log 2$. One protocol is inside tolerance by time $\log(105/53)$ including its initial heating stage. An independent certificate integrates over the full accessible rectangle. A second family places the system exactly at the boundary of strict improvement. Both constructions keep the decay rates fixed at $0,1,6$.
 
 \newpage
-\textbf{Relation to earlier work.} The thermal protocol question arises in the study of Mpemba effects \cite{Teza,Nava,Peluso}. For Physics Commons PC-1363 \cite{pc}, Li's accepted solution \cite{Li} supplies a finite midpoint test for each fixed bath, including a proof in Lean. The clarification \cite{clarify} asks for conditions on the family beyond separate tests. We use the common deadline underlying that result and prove its equivalence here. Our family-wide argument uses positivity testing by polynomial squares as in Lasserre's moment methods \cite{Lasserre}. The application uses two copies to represent the square of a signed population difference. We also apply real quantifier elimination \cite{Basu}. These general mathematical tools are prior work.
+\textbf{Relation to earlier work.} For this Mpemba protocol \cite{Teza,Nava,Peluso}, Li's accepted PC-1363 solution \cite{pc,Li} supplies a finite midpoint test per bath and a Lean proof. We use its common deadline. The family question \cite{clarify} motivates the following application of Lasserre's test \cite[Theorem 3.2]{Lasserre} and of real quantifier elimination \cite{LPY,Basu}.
 
 \begin{lemma}[Common deadline]\label{lem:deadline}
 For $0<\epsilon<\TV(p,f)$ there is a unique $d>0$ with $\TV(\ee^{dF}p,f)=\epsilon$. Put
@@ -84,7 +84,8 @@ The first coordinate is a homeomorphism onto its image. On bounded families one 
 \end{align}
 Both matrices are positive semidefinite and have finite entries.
 
-\begin{thm}[Family criterion]\label{th:main}
+\newpage
+\begin{thm}[Localizing matrices]\label{th:main}
 Writing $D_*=\inf_{G\in\cG,\,0\le u\le1}\TV(P(G,u),f)$, one has
 \begin{equation}\label{eq:main}
  \boxed{\quad
@@ -117,9 +118,9 @@ Suppose $H_t(X_0)>0$. In the relative topology $H_t$ is continuous and bounded. 
 The right side is positive at a finite $k$. Conversely a positive integral against a polynomial square forces a positive value. With $w=c^{\mathsf T}v_m$ the integral is exactly $c^{\mathsf T}(t A_m-B_m)c$. For a positive value the denominator $c^{\mathsf T}A_mc$ must be positive. Taking $t=4\epsilon^2$ gives \eqref{eq:main}. Varying $t$ and using nested polynomial spaces gives \eqref{eq:limit}.
 \end{proof}
 
-\textbf{Formalized variant.} One can instead choose a single interior $\eta$ outside the integral. By \eqref{eq:eta}, some point passes the strict test if and only if some such $\eta$ gives a positive value of $4\epsilon^2-\sum_j r_j^2/\eta_j$ somewhere. Apply the same localization proof to this bounded continuous score on the bath and time coordinates alone. After rescaling the Euclidean metric to diameter at most one, this equivalence is \texttt{strict\_l1\_iff\_integrated\_peak} in the Lean supplement, with threshold $2\epsilon$. The extra simplex coordinates in \eqref{eq:AB} remove the outside search for $\eta$.
+\textbf{Relation to Lasserre's test.} Theorem~\ref{th:main} rewrites Lemma~\ref{lem:deadline} using the localizing-matrix positivity test of \cite[Theorem 3.2(a)]{Lasserre} to $b-4\epsilon^2a$. On a compact generator image this is exactly the continuous-function version, using moment matrices of the weighted measure. The proof above works on a merely bounded coordinate image without assuming continuous extension to its closure. The simplex lift makes the score quadratic in populations.
 
-\textbf{Use of the quantifiers.} The matrices are formed before the eigenvector is chosen. Degree controls localization over the bath family, time and simplex. A negative decision by this criterion alone requires nonpositivity at every degree. In fact $D_*\le\epsilon$ because $u=0$ is included, so equality is the entire no-speed case.
+\textbf{Limits of the test.} Each degree requires integrals over the entire family. One degree can certify a gain. Excluding it this way requires every degree. Since $u=0$ is allowed, $D_*\le\epsilon$ and every negative answer has $D_*=\epsilon$.
 
 \begin{cor}[Scalar certificate]\label{cor:rms}
 For any common probability law on $(G,u)$ supported on allowed protocols, the inequality
@@ -167,9 +168,10 @@ Every test uses finitely many truncated generator moments of degree at most $2\d
 
 
 \secx{Finite decisions and boundary cases}
-\begin{thm}[Exact decision on a continuous family]\label{th:cad}
+\begin{thm}[Decision with finitely many commensurate rates]\label{th:cad}
 Suppose $p,f,F,\epsilon$ have specified real algebraic entries. The generator image $\cG$, possibly with parameter labels, is given by a finite semialgebraic description over real algebraic numbers. Suppose also that for a given $\delta>0$ all decay rates of $F$ and every $G$ lie in $\delta K$, where $K$ is a given finite set of nonnegative integers containing zero. The inputs $F/\delta,G/\delta$ must be algebraically described in these units. There is a terminating decision algorithm for the whole accessible set. For a yes answer one can recover a generator and a holding time.
 \end{thm}
+\textbf{Scope.} On any connected parameter set with continuous $G$, the characteristic polynomial has continuous coefficients and finitely many possible values. It is constant, so even the multiplicities are fixed. Eigenspaces can rotate. Generic temperature-dependent rates require a different argument, such as the margin test below with its extra data and nonzero margin.
 \begin{proof}
 Decide emptiness of the image by quantifier elimination and dispatch the trivial tolerances as in Section 1. In the remaining range, for $M=F$ or $G$, define the matrix polynomial
 \[
@@ -188,7 +190,7 @@ Put $k_*=\max K$. Run a single existential test for a generator in the given set
 All expressions are polynomial after expansion. The common deadline lemma and the substitutions $x=\ee^{-\delta d}$ and $y=\ee^{-\delta\tau}$ prove equivalence. Effective quantifier elimination over real closed fields decides the sentence including exact ties. A sample point gives $\tau=-\log y/\delta$ and $G$. If physical temperature labels are needed, one may use the supplied parametrization or recover the temperature from a ratio of unequal Gibbs populations using the unique stationary distribution and known energies.
 \end{proof}
 
-The spectral restriction is substantive. It allows noncommuting generators and continuously varying eigenspaces. For instance integer energy levels and $z=\ee^{-1/T}$ give rational Gibbs probabilities, and Section~\ref{sec:ex} gives an analytic continuum example. Algebraic endpoints in the $z$ coordinate can correspond to transcendental temperatures. The theorem assumes an exact description in the chosen coordinates. It does not assume that an arbitrary oracle for $T\mapsto L(T)$ supplies one.
+\textbf{Prior reachability result.} Lafferriere, Pappas and Yovine \cite[Corollary 3.10(2)]{LPY} decide reachability for diagonalizable rational matrices with rational real eigenvalues. Their following discussion already allows rationally related rates and notes families with unchanged eigenstructure. We specialize this method to two successive, possibly noncommuting flows. Polynomial projectors treat the semialgebraic generator image uniformly, and the algebraic deadline ties the two clock factors by a product. Subset inequalities encode strict total variation. For integer energies, $z=\ee^{-1/T}$ can give an algebraic description even with transcendental temperature endpoints.
 
 \textbf{Variable rates with a margin.}
 Here is a complementary procedure without commensurability. Suppose the generator image has effectively compact closure with computable finite nets and computable data. Work on that closure by continuity. Assume also the zero pattern of $r^0=\ee^{dF}p-f$ is supplied, with positive lower bounds on the nonzero magnitudes. A direct minimization has a forced tie at $u=0$. Remove it by setting
@@ -339,18 +341,21 @@ For the point-query claim, run a proposed deterministic terminating algorithm on
 This polynomial stays in $[0,1/16]$, and all requested derivatives agree, including after the change to temperature coordinates. The target is unchanged. At an unqueried $z'$ sufficiently close to $b$, the constant $1/16$ gives strict improvement by continuity. As $M$ grows, $r_M(z')\to1/16$, so the same is true for a finite $M$. Identical answers to every query force the same output for two different correct decisions.
 \end{proof}
 
-\textbf{Conclusion.}
-Theorem~\ref{th:main} is a necessary and sufficient condition in terms of aggregate spectral overlaps. Theorem~\ref{th:cad} supplies a finite decision with exact algebraic data. Theorem~\ref{th:limit} explains why smoothness and spectral gaps alone cannot turn every presentation of a family into a finite search. The physical distinction is visible in \eqref{eq:J}. The fast mode's overlap with both the preparation and a measured population changes while every relaxation rate remains fixed.
+\textbf{No uniform degree cutoff, even with a fixed sampling law.}
+Take the constant-$r$ families above. Use uncompressed generator coordinates in Theorem~\ref{th:main} and push forward uniform probability on $(1/2,b]$ in $z$. For every fixed degree $m$ there is a rational $r>0$ giving speedup but no positive eigenvalue through degree $m$.
+
+Indeed write $H_r=4\epsilon^2a-b(G,u,\eta)$ for this family, using the function $b$ in \eqref{eq:ab}. At $r=0$ the signed score is strictly negative almost everywhere. For each $(z,u)$ the distance is at least $\epsilon>0$, and equality in \eqref{eq:eta} occurs for at most one interior simplex point. Use the fixed product law in $(z,u,\eta)$. By \eqref{eq:L}, $Q_r=ZK$ clears the generator denominators and is at least one. Thus every degree-$m$ test polynomial pulls back to $q/Q_r^m$ with $\deg q\le C_m$ independent of $r$. Eliminate $\eta_3=1-\eta_1-\eta_2$. On the entire finite-dimensional numerator space the form $\int q^2H_r/Q_r^{2m}$ is negative definite at zero, since nonzero polynomials are nonzero almost everywhere. Its entries are continuous in $r$ by bounded convergence, so it remains negative definite for small positive $r$. This argument allows dependencies among the original monomials. Theorem~\ref{th:limit} gives the gain.
+
 
 
 \newpage
 \section*{\color{ink}Verification guide}
-\textbf{Family-wide results.} Start at the common deadline in Lemma~\ref{lem:deadline} and check the support, simplex and localization arguments in Theorem~\ref{th:main}. Equation~\eqref{eq:over} integrates time before forming a matrix over the whole family. Theorem~\ref{th:cad} has separate, stronger hypotheses on the presentation. Theorem~\ref{th:limit} addresses the two weaker forms of access.
+\textbf{Scope.} Check Lemma~\ref{lem:deadline} and the simplex lift in Theorem~\ref{th:main}. In the Lean variant fix an interior $\eta$ before integration and use $4\epsilon^2-\sum_j r_j^2/\eta_j$. Equation~\eqref{eq:eta} and the same localization argument give equivalence after existentially quantifying $\eta$. Scale the coordinate metric to diameter at most one. The matrix test integrates over $\eta$ instead.
 
 \textbf{Independent checks.} The exact arithmetic script derives the common-denominator polynomials in Section~\ref{sec:ex} and compares them with the two successive transition maps on 20 rational inputs. It then evaluates the squared moments using rational arithmetic. The decision script includes strict and tied thresholds. A separate floating-point check compares 24 block exponential evaluations to time quadrature, and evaluates the three-state integrated certificate directly from generator matrices. In the latter check the three root mean squares are approximately $0.04676206$, $0.04727389$ and $0.00101454$. Only the exact inequalities \eqref{eq:cert} enter the certificate.
 
 \textbf{Provenance and verification.}
-This work addresses the family-wide question left open in PC-1363. OpenAI Codex assisted with derivations, drafting, code and critical review. The official Lean verifier tests only the earlier per-bath theorem. We reproduce Li's original file \cite{Li} under its stated license, with credit, to document that scope. No claim of a new proof of that registered milestone is made. Our independent Lean supplement proves the strict weighted $\ell^1$ identity, the localization step and their combined integral criterion for a bounded continuous family of residuals. The Markov reduction, spectral matrices and algorithmic results require review of the written argument.
+This is a partial result. OpenAI Codex assisted with derivations, drafting, code and critical review. The official Lean checker tests only the earlier per-bath theorem. Its verdict belongs to Ruogu Li's unchanged file \cite{Li}, included with attribution under Apache-2.0. Our separate Lean supplement proves the weighted $\ell^1$ identity, localization and the combined integral criterion for bounded continuous residuals. The Markov reduction, spectral matrices, cutoff argument and algorithms require review of the manuscript.
 
 \begin{thebibliography}{9}\small\raggedright
 \bibitem{pc} OpenRSI Foundation. \href{https://openrsi.foundation/openrsi-physics/commons/p/PC-001363/}{Physics Commons PC-1363}, \emph{Necessary and sufficient conditions for pre-cooling or pre-heating protocols to accelerate equilibration}.
@@ -360,6 +365,7 @@ This work addresses the family-wide question left open in PC-1363. OpenAI Codex 
 \bibitem{Nava} A. Nava and R. Egger. \emph{Pontus-Mpemba effects}. \href{https://arxiv.org/abs/2505.14622}{arXiv:2505.14622}.
 \bibitem{Peluso} M. Peluso, R. Egger and A. Nava. \emph{Optimal speed-up of multi-step Pontus-Mpemba protocols}. \href{https://arxiv.org/abs/2602.17296}{arXiv:2602.17296}.
 \bibitem{Lasserre} J. B. Lasserre. \emph{A new look at nonnegativity on closed sets and polynomial optimization}. \href{https://arxiv.org/abs/1009.0125}{arXiv:1009.0125}.
+\bibitem{LPY} G. Lafferriere, G. J. Pappas and S. Yovine. \href{https://doi.org/10.1006/jsco.2001.0472}{Symbolic reachability computation for families of linear vector fields}. \emph{J. Symbolic Comput.} 32 (2001), 231--253, Corollary 3.10 and following paragraph.
 \bibitem{Basu} S. Basu. \emph{Algorithms in real algebraic geometry: A survey}. \href{https://arxiv.org/abs/1409.1534}{arXiv:1409.1534}.
 \end{thebibliography}
 \end{document}

@@ -4,7 +4,11 @@ This is a self-audit and a record of independent AI-assisted review passes. Revi
 
 ## Scope
 
-The accepted per-bath theorem [#237](https://github.com/OpenRSI-Foundation/physics-commons/issues/237) has the quantifier “for every allowed auxiliary bath” outside its finite time partition. Our condition has one finite matrix for each degree. A positive answer is a strict sign of one eigenvalue at some finite degree. The entries use aggregate moments and never require the per-bath partition. The absence of a speedup in the general criterion is a universal condition over degrees. A separate theorem gives a finite two-sided decision under explicit algebraic input assumptions. This addresses [the clarification](https://github.com/OpenRSI-Foundation/physics-commons/issues/2062).
+The accepted per-bath theorem [#237](https://github.com/OpenRSI-Foundation/physics-commons/issues/237) has the quantifier “for every allowed auxiliary bath” outside its finite time partition. Our condition has one finite matrix for each degree. A positive answer is a strict sign of one eigenvalue at some finite degree. The entries use aggregate moments and never require the per-bath partition. The absence of a speedup in the general criterion is a universal condition over degrees. A separate theorem gives a finite two-sided decision under explicit algebraic input assumptions. This is a **partial result** on [the clarification](https://github.com/OpenRSI-Foundation/physics-commons/issues/2062).
+
+Theorem 2 rewrites Lemma 1 using [Lasserre, Theorem 3.2](https://arxiv.org/pdf/1009.0125#page=5). The compact theorem applies directly on compact images. The two-ball estimate handles bounded coordinate images that need not be closed. In Section 7 the denominator argument controls the full numerator space, so changes in the rank of a monomial basis cannot give a uniform finite degree cutoff.
+
+Theorem 4 applies [Lafferriere, Pappas and Yovine, Corollary 3.10(2) and the following paragraph](https://www.georgejpappas.org/wp-content/uploads/2024/04/JSC01.pdf#page=20) to the two-stage deadline with algebraically given generators and polynomial spectral projections. A connected continuous family under these assumptions has constant spectrum. Variable rates remain outside this exact procedure.
 
 | Test or argument | Main failure mode addressed | Coverage |
 | --- | --- | --- |
