@@ -58,7 +58,7 @@ Zongzheng Zhang \quad $\cdot$ \quad Tsinghua University\\[1pt]
 \end{center}
 
 \textbf{Abstract.}
-A spatial splitter bank and binary detectors on one output of a Mach--Zehnder interferometer suffice for a quadratic Fisher information guarantee. For two pulses of $N/2$ photons, split that output into $M\ge N^2$ equal channels. An explicit statistic of the total number of clicks recovers mean parity exactly despite missed photons, repeated hits, and independent dark counts. Its range stays bounded when $N$ times the loss and $M$ times the dark probability stay bounded. This gives a lower bound for the full likelihood on a phase interval of width proportional to $1/N$, with no rejected shots. We derive a mode-overlap guarantee for a Dicke cascade, quantify control tolerances, and describe how a fixed amount of number resolution can reduce the splitter count.
+A balanced splitter bank with binary detectors on one Mach--Zehnder output can give quadratic Fisher information. For two incident pulses of $N/2$ photons, split this output into $M\ge N^2$ equal channels. A statistic of the total clicks recovers mean parity despite uniform loss, repeated hits and independent dark counts. Bounded $N(1-\eta)$ and $Md$ bound its range for all sufficiently large $N$. With a positive overlap floor we obtain a lower bound on the full likelihood over a phase interval of width proportional to $1/N$. We give a Dicke overlap estimate, control tolerances and finite-size limits.
 
 \secx{The readout and its guarantee}
 Physics Commons PC-5966 \cite{PC} asks how to extract the metrological advantage of two independently emitted superradiant pulses under the required loss scaling. The motivation is collective optical emission \cite{road}; the ideal multimode interferometry and quantum information were studied in \cite{paul,perl}. Multiplexed click detection and inversion of photon statistics are established techniques \cite{click}. Our goal is a direct, uniformly bounded statistic for phase readout together with a guaranteed sensitivity for the complete observed count law.
@@ -68,7 +68,7 @@ Write $N=2n\ge2$. The two independent inputs have exactly $n$ photons apiece, wi
  \tau=\Tr(\gamma_a\gamma_b),\qquad
  \fq=N+\tfrac12 N^2\tau,\qquad \chi=\fq/N^2 .
 \]
-Section~2 derives the quantum Fisher information $\fq$ and the parity response. Use balanced, mode-independent mixing, a calibrated phase bias and the inverse mixing. Distribute just one output into $M$ equal bins with vacuum in unused inputs. Give each bin an on/off detector. Assume independent uniform end-to-end photon survival $\eta>0$ and independent dark probability $0\le d<1$ per empty bin per gate. Uniform loss commutes through passive mixing, so $\eta$ includes delivery, interferometer, splitter and quantum efficiency losses. No mode sorter or local oscillator is required.
+Section~2 derives $\fq$ and the parity response. Use balanced mode-independent mixing, a calibrated phase bias and the inverse mixing. Split one output into $M$ equal bins with vacuum in unused inputs and an on/off detector per bin. Assume independent uniform transmission $0<\eta\le1$ from the incident pair through detection and independent dark probability $0\le d<1$ per empty bin. Uniform loss commutes through passive mixing. Section~5 defines the source boundary.
 
 For an observed total $D$ of clicks, calculate real weights as follows:
 \begin{align}
@@ -92,7 +92,7 @@ $0<a<b\le\pi/2$ throughout $a/N\le|\theta|\le b/N$,
  \FI_D(\theta)\ \ge\ \frac{4\theta^2\fq^2}{\pi^2 W^2}
  \ \ge\ \frac{4a^2\chi}{\pi^2 W^2}\fq .}
 \end{equation}
-The same lower bound holds for the complete click pattern. In particular if $\tau\ge\tau_0>0$, $M\ge N^2$, $1-\eta\le L/N$ and $d\le D_0/M$ for fixed finite $L,D_0$, the information is of order $N^2$. The constants need not tend to zero.
+The same lower bound holds for the full pattern. For fixed $\tau_0>0$ and finite $L,D_0\ge0$, suppose $\tau\ge\tau_0$, $M\ge N^2$, $1-\eta\le L/N$ and $d\le D_0/M$. Then the information is $\Theta(N^2)$ uniformly for even $N\ge\max(2,2L)$ with $M\ge2D_0$, hence for all sufficiently large even $N$.
 \end{thm}
 
 Indeed, writing $r=(N-1)/M$ and using $\log(1+x)\le x$ gives
@@ -101,7 +101,9 @@ Indeed, writing $r=(N-1)/M$ and using $\log(1+x)\le x$ gives
  \left(\frac{N(1-\eta)}{\eta}+\frac{N(N-1)}{2M}\right)
  +\frac{2Md}{1-d}.
 \end{equation}
-For example, let $M$ be the smallest power of two at least $N^2$, $L=1/4$, $D_0=1/20$. Then $r\le1/4$, $\eta\ge7/8$, $d\le1/80$ and $W<10$. The interval $[1/(2N),3/(2N)]$ retains at least $\tau_0/2000$ of $\fq$. This deliberately conservative fraction is independent of $N$.
+In the stated range, $r\le1/4$, $\eta\ge1/2$ and $d\le1/2$. Thus $\log W\le(8/3)(2L+1/2)+4D_0$, and $\chi\ge\tau_0/2$. Alternatively positive uniform floors on $\eta$ and $1-d$ suffice for all sizes under the other scaling assumptions. Equation~\eqref{eq:fi} itself applies at every size. Section~8 explains the distinction.
+
+For $M$ the smallest power of two at least $N^2$, $L=1/4$, $D_0=1/20$, one has $\eta\ge7/8$, $d\le1/80$ and $W<10$. The interval $[1/(2N),3/(2N)]$ retains at least $\tau_0/2000$ of $\fq$ for every even $N\ge2$.
 
 \secx{Multimode interference over a finite working interval}
 For an orthonormal mode basis let $A=\sum_i a_i^\dagger b_i$, $G=(A-A^\dagger)/(2\mathrm i)$ with $\mathrm i^2=-1$. The interferometer acts by $\exp(-\mathrm i\theta G)$ up to phase conventions. On the fixed photon sector this generator is a sum of $N$ one-particle port spins of norm $1/2$, so $\|G\|\le N/2$. This bound also defines the operator for infinitely many internal modes by second quantization.
@@ -187,13 +189,15 @@ For a nonnegative delay, the translated overlap equals the integral of $\gamma(t
 
 For instance choose $p\ge 9/10$, $\Gamma n|\Delta|\le \log(4/3)$ and
 $|\Omega|\le\Gamma(n+1)/(108\sqrt{12})$. Then $\tau\ge1/60$.
-These are sufficient tolerances. Direct calibration of overlap can replace these conservative inequalities. A lower bound is essential. Completely disjoint one-particle supports give $\fq=N$, ruling out quadratic scaling even before detection.
+Direct overlap calibration can replace these tolerances. Inhomogeneous emitters and dephasing require a separately verified overlap floor for independent fixed-number pulses. We give no microscopic bound for them. Disjoint one-particle supports give $\fq=N$.
 
 \secx{Physical budget, stability and alternatives}
 Use a balanced splitter tree of depth $h=\lceil\log_2 N^2\rceil$, $M=2^h$ binary gates per pulse, and a common phase bias $1/N$ with a prior residual error at most $1/(2N)$. One detector is needed per spatial bin. It only needs to report whether it fired during the gate. Dead time within a gate is compatible with this model. Reset between trials is required. The fan-out needs $M-1$ two-port splitters, with only $h$ on any one optical path. The probability model uses the total click count as in \eqref{eq:law}, with no high-resolution timing inside the gate.
 
 \textbf{Transmission.}
-A sufficient allocation is detector inefficiency $\le L/(3N)$, total common loss before fan-out $\le L/(3N)$ and loss per splitter stage $\le L/(3Nh)$, balanced across paths. The product transmission is at least $1-L/N$ by the union bound. One cannot keep the per-stage insertion loss fixed. For dark rate $\delta$ and gate length $T_g$ it suffices that $\delta T_g\le D_0/M$ for independent Poisson dark arrivals. These requirements include the cost of multiplexing.
+Count resources per incident pulse pair. Allocate loss $\le L/(3N)$ each to detection and common delivery including the interferometer, and $\le L/(3Nh)$ per splitter stage, balanced across paths. The union bound gives $\eta\ge1-L/N$. For independent Poisson dark arrivals of rate $\delta$ require $\delta T_g\le D_0/M$ per gate.
+
+Preparation yield and collection before the incident pair are outside this allocation. To count per emitted pair, any independent uniform collection loss must share the delivery budget, with total survival the product including collection. A fixed collection efficiency below one then fails the scaling requirement. An independent, phase-blind herald with success probability $p_{\rm ok}$ and uninformative failures gives $p_{\rm ok}\FI_D$ per attempt.
 
 \textbf{A finite gate and perturbation tests.}
 For the ideal cascade let $T_{\rm end}$ be the last emission time. The waiting-time formula and $-\log(1-x)\le2x$ on $[0,1/2]$ give
@@ -208,7 +212,7 @@ For two pulses aligned in a common window (enlarged by the delay allowance) take
 \]
 apart from that allowance. The probability of any photon outside the window is at most $\epsilon$ by Markov's inequality. This is a bound on the input outside the all-in-window subspace. The internal-mode independent port rotation commutes with its projection, as do integrated count measurements with or without the time cut. The two measurements can use the same gates and dark law on the in-window subspace. On the complement alone their weighted expectations differ in derivative by at most $2WN\epsilon$, since for any bounded observable $O$ the commutator norm is at most $2\|G\|\|O\|$. This argument uses no conditioning on an observed early emission.
 
-A separate phase-independent detector error with conditional total variation at most $\xi$ for every ideal port population changes the slope by at most $2WN\xi$. Indeed the effective diagonal observable changes in norm by at most $2W\xi$. This applies to errors represented by a classical count kernel. For instance if per-bin dark probabilities deviate by at most $\delta_d$, the total survival by $\delta_\eta$, and the bin distribution per surviving photon by total variation $\delta_s$, a coupling gives
+A phase-independent detector error of conditional total variation $\le\xi$ at each ideal port population changes the slope by at most $2WN\xi$, since the effective diagonal observable changes in norm by at most $2W\xi$. This classical kernel bound excludes interferometer imbalance and unequal arm or input losses. If dark probabilities deviate by at most $\delta_d$, common survival by $\delta_\eta$, and the fan-out distribution per survivor by total variation $\delta_s$, coupling gives
 $\xi\le M\delta_d+N(\delta_\eta+\delta_s)$.
 
 With both errors the slope stays at least half of \eqref{eq:slope} throughout the working interval if
@@ -280,7 +284,21 @@ The table uses the same $\theta=1/N$. Column A uses the scaling specifications f
 \textbf{A finite hardware target.}
 Xiao et al.\ \cite{bank} report 100 channels with system detection efficiencies of 80.1--98.3 percent and dark rates below 300 per second. Column B uses 64 such channels as a component benchmark. For example, at 94 percent upstream transmission including fan-out, the worst listed efficiency would give $0.94\cdot0.801>0.75$. Calibrated attenuation can equalize a narrow spread or trim better channels to the target. A 100 ns gate would give dark probability below $3\cdot10^{-5}$ per channel under the Poisson assumption. Independent random bits on empty gates can raise known lower rates to a common $5\cdot10^{-5}$. One must still match wavelength, bandwidth and pulse duration, verify independent response, and account for the finite gate tails of Section~5. This comparison uses component specifications, without assuming a demonstrated end-to-end system.
 
-The fixed array loses a growing fraction in these examples. A possible transition to the resource scaling of Theorem~1 uses $\eta_N=\max(3/4,1-4/N)$, $M_N$ the least power of two above or equal to $\max(64,N^2/4)$ and $d_N=\min(1/20000,1/(20M_N))$. Equation~\eqref{eq:Wb} is still uniformly bounded, although its constant is large. For $N\le16$ this agrees with B. For fixed $\Gamma$ and fixed tail budget a gate of order $\log N/(\Gamma N)$ requires dark rates of order at most $\Gamma/(N\log N)$ for this budget. A larger timing margin tightens the requirement. The scaling guarantee is conditional on meeting the system specifications, including collection and routing.
+The fixed array loses a growing fraction in these examples. A transition to quadratic scaling uses $\eta_N=\max(3/4,1-4/N)$, $M_N$ the least power of two at least $\max(64,N^2/4)$ and $d_N=\min(1/20000,1/(20M_N))$. Although $M_N$ can be below $N^2$, \eqref{eq:Wb} is still uniformly bounded since $N^2/M_N\le4$ and $(N-1)/M_N\le1/4$. For $N\le16$ this agrees with B. For fixed $\Gamma$ and tail budget a gate of order $\log N/(\Gamma N)$ requires dark rates of order at most $\Gamma/(N\log N)$ under this budget. Timing margins tighten that target.
+
+\newpage
+\secx{Finite-size limits and optical errors}
+\textbf{Two ways to lose the signal.} For any size,
+\[
+ \FI_D\le [1-(1-\eta)^N](1-d^M)\fq .
+\]
+To see this, assign independent survival bits to all $N$ photons, including those in the ignored port, and independent dark bits to all bins, including occupied ones. Reveal whether all photons were lost and whether all dark bits fired. The flags are phase-independent. Either event removes all phase information. Otherwise the conditional law remains a fixed stochastic map of $J$, so its information cannot exceed $\fq$. Dropping the flags only decreases information by Cauchy--Schwarz. Thus at $N=2$ and $L\ge2$ one may let $\eta\downarrow0$ and lose any uniform fraction. At $M=4$ and $D_0\ge4$ the same holds as $d\uparrow1$.
+
+For example, at $N=2$, $M=4$, $\theta=\pi/6$ with identical one-photon inputs, $J$ has probabilities $(1/8,3/4,1/8)$ and derivatives $(\sqrt3/4)(1,-2,1)$. Equation~\eqref{eq:law} gives $\FI_D/\fq\approx2.81\times10^{-7}$ at $\eta=10^{-3}$ and $d=0$. The code \texttt{small\_size.py} checks the upper bound by rational arithmetic.
+
+\textbf{A separate sufficient test for passive optical errors.} Theorem~1 assumes balanced mixing and uniform loss. For a calibrated perturbation compare the ideal and actual one-particle isometries $V,\widetilde V$ into a common space including loss modes. Suppose
+$\|V'\|\le1/2$ in the symmetric phase convention, $\|\widetilde V-V\|\le e$ and $\|\widetilde V'-V'\|\le e'$ over the working interval. On the $N$-particle sector the tensor powers differ by at most $Ne$. Their derivatives differ by at most $Ne'+N(N-1)e/2$, by telescoping the undifferentiated factors in each term with the ideal derivative. For the same weighted detector of norm at most $W$, differentiating its expectation thus costs at most
+$2WN[e'+(N-1/2)e]$ in slope. Add the bracket to the Section~5 error budget. If only the two fixed lossless interferometer splitters change and their operator errors sum to $\delta$, the product rule gives $e\le\delta$, $e'\le\delta/2$, so a sufficiently small $\delta=O(1/N)$ suffices. Unequal losses require separate bounds on the dilated maps. The common scalar transmission alone gives no such guarantee.
 
 \textbf{Checks and disclosure.}
 The Lean files cover the occupancy recurrence and its mean, a weight bound, the likelihood inequality and the finite spectral slope argument. The optical model, dark inversion, Dicke overlap and robustness analysis are written proofs. OpenAI Codex assisted with research, drafting, computation and verification. We request independent expert review.

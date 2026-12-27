@@ -22,6 +22,10 @@ A balanced spatial splitter and threshold detectors on just one port support a b
 3. Uniform end-to-end transmission includes insertion loss and collection. Total-variation tolerances assume a calibrated phase-independent error law. They do not follow from marginal efficiencies alone in the presence of correlated faults.
 4. A fixed 64-channel example makes the finite-resource limitation explicit. The component report cited in the manuscript does not establish operation of the complete proposed interferometer. The working range and gate, delay, transmission, false-count and jitter tolerances are part of the theorem's implementation conditions.
 
+## Clarification after the public verification report
+
+* 13:33–13:37 UTC, 27 December 2026. Delimited the finite-size and asymptotic bounds. Added the small-size upper bound and tested 15 two-photon examples by exact rational arithmetic. Specified the start of the transmission budget, overlap assumptions and detector-kernel restrictions. Added a separate tensor-product estimate for calibrated passive optical deviations. Rebuilt the eight-page document and inspected the output. The two formal source files are unchanged.
+
 ## Scope and replay
 
 The precision is local and per incident pulse pair. It requires a phase lock, mode control and end-to-end performance that improves with N. A fixed array with 75% transmission has markedly smaller information at N = 16. The hardware numbers describe design requirements and a component comparison. No experiment or unlimited scaling of current devices is claimed.

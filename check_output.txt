@@ -2,9 +2,10 @@ PC-5966 | Supplementary local checks
 
 no checking program for this problem
 
-Expert assessment requested for the written solution.
+The original paper was listed as AI-checked in issue #10220. This clarification has local checks.
 Python 3.12.14, standard library, assertions enabled
 Exact parity identities passed for every input count in seven examples. Complete Fock and Dicke likelihoods are archived, including fixed and scaling detector budgets.
+Fifteen additional two-photon tests of the Section 8 upper bound passed with exact fractions.
 Lean 4.35.0, Mathlib, 15 theorems checked with explicit axiom reports.
 Only propext, Classical.choice and Quot.sound occur in those reports.
 See records/independent-lean.txt and README.md for limits of formal coverage.
