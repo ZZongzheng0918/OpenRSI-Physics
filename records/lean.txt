@@ -1,0 +1,13 @@
+Local supplementary Lean check for PC-5523
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Input formal/FluxBound.lean
+SHA256 2F64A9E6D73370B4DBD8E3E3CD29CE5342178A693EDF5CFFC624B05CBBBAF661
+Mathlib v4.35.0 available on LEAN_PATH
+Exit status 0
+
+'FluxBound.clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FluxBound.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FluxBound.sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FluxBound.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FluxBound.equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FluxBound.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]

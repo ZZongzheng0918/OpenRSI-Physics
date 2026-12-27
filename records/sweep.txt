@@ -1,0 +1,3 @@
+n=2, transverse profile 1/4 1/3 endpoint designs 256 max 15/64 min -17/64
+n=2, transverse profile 5/8 5/8 endpoint designs 256 max 15/64 min -17/64
+31 additional interior-box tests passed on A

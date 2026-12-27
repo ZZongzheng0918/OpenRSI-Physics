@@ -1,0 +1,11 @@
+Local supplementary Lean check for PC-5523
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Input formal/Shared.lean
+SHA256 0963C7D5258C4B3502BD99C4C7BCB465D362D3F66203E4509895DE0E1C91AC31
+Mathlib v4.35.0 available on LEAN_PATH
+Exit status 0
+
+'Shared.twoCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.sector_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.matrixForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.local_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

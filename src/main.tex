@@ -1,0 +1,287 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,booktabs,fancyhdr}
+\usepackage[margin=24mm,headheight=15pt,headsep=7mm]{geometry}
+\definecolor{sea}{RGB}{0,100,96}
+\definecolor{ink}{RGB}{25,45,73}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,pdftitle={Certified performance bounds for overlapping stiffness elements},pdfauthor={Zongzheng Zhang}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}FINITE ELEMENTS \quad / \quad OPTIMAL DESIGN}
+\fancyhead[R]{\small\sffamily\color{ink}PHYSICS COMMONS \quad PC-5523}
+\fancyfoot[L]{\small\sffamily\color{ink}Zongzheng Zhang \quad / \quad Stiffness certificates}
+\fancyfoot[R]{\small\sffamily\thepage}
+\newcommand{\secx}[1]{\section{\textcolor{ink}{#1}}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\E}{\mathcal E}
+\newcommand{\inn}[2]{\langle #1,#2\rangle}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Certified performance bounds for\\[5pt]overlapping stiffness elements}\\[11pt]
+{\large Zongzheng Zhang}\\[3pt]
+Tsinghua University \quad $\cdot$ \quad 27 December 2026
+\end{center}
+
+\textbf{Abstract.}
+We bound the maximum of a quadratic field objective when each material parameter multiplies an entire finite-element stiffness matrix. Element fluxes give local matrix inequalities before assembly. A second-moment relaxation uses these inequalities without any rank or disjoint-support requirement on the element matrices. Subdivision converges for each fixed mesh. For two-dimensional conduction we derive a smaller certificate using a trial adjoint and $2\times2$ semidefinite multipliers. It bounds the full relaxation and can be checked by integer arithmetic after an inexact sparse solve. A sign-changing transfer problem is solved exactly on every even mesh. For a second, unweighted transverse load the certified upper bound is within $0.0030\%$ of a feasible value at $131\,072$ elements. We report both construction and verification times.
+
+\secx{Problem and scope}
+Let $z\in\R^N$ denote the free field after imposing essential conditions or a gauge. Consider
+\begin{equation}\label{eq:model}
+ K(\theta) z=b,\quad K(\theta)=K_0+\sum_{e=1}^m \theta_e K_e,\qquad
+ \ell_e\le\theta_e\le u_e .
+\end{equation}
+The matrices are real symmetric and $K(\theta)\succ0$ on this closed box. Fixed parameters can be absorbed into $K_0$. For any real $a$, $l\in\R^N$ and symmetric $Q$, we seek an upper bound on
+\[
+ V=\max_{\theta}\ \Phi(z),\qquad
+ \Phi(z)=a+2l^{\mathsf T}z+z^{\mathsf T}Qz .
+\]
+This maximum exists by compactness. Overlap is essential in applications. For two adjacent triangles the same vertex temperature can enter both gradients, and each triangle has only one conductivity for both components of its gradient.
+
+The question is Physics Commons PC-5523 \cite{PC}. Dalklint, Christiansen and Sigmund \cite{DCS} discuss the difficulty of retaining locality for stiffness design and the possibility of a mixed formulation. Tyburec et al.\ \cite{TZKH} study a polynomial hierarchy for compliance. Angeris \cite{Ang} gives a general affine-design elimination via quadratic inequalities. We retain element variables explicitly. This permits a finite local relaxation and a direct way to certify the numerical results by a sum of small matrix inequalities. We make no priority claim for semidefinite lifting or the scalar sector inequality.
+
+\newpage
+\secx{A mixed semidefinite bound for the full box}
+Choose one reference endpoint $t_e$ per element, put $\Delta_e=u_e-\ell_e>0$ and take $\sigma_e=1$ at the lower endpoint and $-1$ at the upper. Write
+\[
+ K_*=K(t),\qquad K_e=H_e^{\mathsf T}G_e,\qquad
+ s_e=\delta_e G_ez,\qquad \delta_e=\sigma_e(\theta_e-t_e)\in[0,\Delta_e].
+\]
+Both $G_e,H_e$ map into $\R^{r_e}$. One can always take $G_e=I$, $H_e=K_e$. For positive semidefinite elements use equal factors, often local strain or gradient maps with quadrature weights. The equations become
+\begin{align}
+ K_*z+\sum_e \sigma_e H_e^{\mathsf T}s_e&=b,\label{eq:balance}\\
+ (G_ez)s_e^{\mathsf T}&=s_e(G_ez)^{\mathsf T},\qquad
+ \sym((G_ez)s_e^{\mathsf T})-\Delta_e^{-1}s_e s_e^{\mathsf T}\succeq0 ,
+ \label{eq:sector}
+\end{align}
+where $\sym A=(A+A^{\mathsf T})/2$. Indeed the last matrix is $\delta_e(1-\delta_e/\Delta_e)(G_ez)(G_ez)^{\mathsf T}$. Conversely, for any vector perpendicular to $G_ez$, the inequality forces its inner product with $s_e$ to vanish. Thus $s_e=0$ if $G_ez=0$, and otherwise $s_e$ is a multiple of $G_ez$ with multiplier in the stated interval. This enforces a shared material parameter before relaxation.
+
+Let $\alpha>0$ satisfy $K(\theta)\succeq\alpha I$ throughout the box. Such a bound can be certified at the corners by convexity, or at the lower corner alone for positive semidefinite elements. This corner argument is a finite existence procedure and can be expensive. In the benchmark below a path estimate suffices.
+
+\begin{thm}[Mixed moment bound]\label{th:moment}
+Set $R_0=\norm b_2/\alpha$. On polynomials of degree at most two in $z,(s_e)_e$, take a linear functional $\E$. Write $Y=(1,z,(s_e)_e)^{\mathsf T}$ as a stacked column, and $L$ for the left side of \eqref{eq:balance} minus $b$. Maximize $\E\Phi(z)$ under
+\begin{align}
+ &\E1=1,\quad \E[YY^{\mathsf T}]\succeq0,\quad
+ \E[LY^{\mathsf T}]=0,\quad \E\norm z_2^2\le R_0^2, \label{eq:moment}\\
+ &\E[(G_ez)s_e^{\mathsf T}-s_e(G_ez)^{\mathsf T}]=0,\qquad
+ \E[\sym((G_ez)s_e^{\mathsf T})-\Delta_e^{-1}s_e s_e^{\mathsf T}]\succeq0 .
+ \label{eq:blocks}
+\end{align}
+Its finite maximum $U_{\rm mix}$ is a certified upper bound on $V$. The same bound applies to elasticity and conduction.
+\end{thm}
+
+\begin{proof}
+Every design supplies a feasible evaluation functional. Positive semidefiniteness gives Cauchy--Schwarz for affine expressions, by testing all linear combinations. We will write $\norm X_{\E}=(\E\norm X_2^2)^{1/2}$ for the resulting seminorm, allowing vector-valued affine $X$. Taking traces in \eqref{eq:blocks} and using Cauchy--Schwarz yields
+\[
+ \norm{s_e}_{\E}^2\le\Delta_e \norm{s_e}_{\E}\norm{G_ez}_{\E},
+ \qquad
+ \norm{s_e}_{\E}\le\Delta_e\norm{G_e}_{\rm op} R_0 .
+\]
+Thus every diagonal moment is bounded, hence so is every matrix entry. The feasible set is closed and bounded and the objective linear.
+\end{proof}
+
+\begin{prop}[Refinement in material space]\label{prop:refine}
+Use the same factors and lower bound on every subbox. For $x=K_*^{-1}b$ at the reference corner of one subbox with side lengths $\Delta_e$, its relaxation satisfies
+\begin{equation}\label{eq:gap}
+ 0\le U_{\rm mix}-\Phi(x)\le
+ \frac{2R_0}{\alpha}(\norm l_2+\norm Q_{\rm op}R_0)
+ \sum_e\Delta_e\norm{H_e}_{\rm op}\norm{G_e}_{\rm op}.
+\end{equation}
+Taking the maximum of the upper bounds and the maximum of the feasible values therefore brackets $V$ with a vanishing gap under uniform subdivision at fixed mesh.
+\end{prop}
+\begin{proof}
+Equation \eqref{eq:moment} implies $\norm L_{\E}=0$. Thus
+$\norm{z-x}_{\E}\le\alpha^{-1}\sum_e\norm{H_e}_{\rm op}\norm{s_e}_{\E}$.
+Apply Cauchy--Schwarz to
+$\Phi(z)-\Phi(x)=(2l+Q(z+x))^{\mathsf T}(z-x)$ and use $\norm{x}_2\le R_0$.
+\end{proof}
+
+\textbf{What needs certification.}
+A feasible primal objective in a maximization SDP is generally a lower estimate of the relaxed maximum. It cannot by itself certify a performance ceiling. The right side of \eqref{eq:gap} supplies one conservative route. In the next section we instead give explicit inequalities valid on every relaxed solution. This second certificate also applies if the ball constraint and skew equations are omitted. Only the trace against positive element multipliers and the equilibrium moment equations are needed.
+
+\secx{A smaller certificate for conduction}
+Use quadrature weights $\omega_e>0$ and gradient matrices $B_e$ with $K_e=\omega_e B_e^{\mathsf T}B_e$, $K_0=0$. Take $1\le\theta_e\le4/3$. Define
+\[
+ \inn{g}{h}_\omega=\sum_e\omega_e g_e^{\mathsf T}h_e,\quad
+ Bz=(B_ez)_e,\quad B^*g=\sum_e\omega_e B_e^{\mathsf T}g_e,\quad
+ K_*=B^*tB .
+\]
+Here $t$ acts by elementwise scalar multiplication. Use $s_e=\delta_e B_ez$, moving the weight into assembly. This is the previous formulation with $G_e=B_e$, $H_e=\omega_e B_e$. The field difference $v=z-x$, $x=K_*^{-1}b$, obeys in the lifted equations
+\begin{equation}\label{eq:v}
+ K_*v=-B^*\sigma s .
+\end{equation}
+Write $X_e=B_ex$. Take a readout $c^{\mathsf T}z$, a trial adjoint $y$, and a block multiplier $M$ satisfying
+\begin{equation}\label{eq:mult}
+ \tfrac12 I\preceq M_e\preceq2I,\qquad
+ r_e=M_e X_e-\sigma_e B_ey,\qquad
+ d=c-K_*y.
+\end{equation}
+Choose certified quantities $R,E\ge0$ with
+\begin{equation}\label{eq:err}
+ \norm r_\omega\le R,\qquad
+ |d^{\mathsf T}w|\le E\norm{Bw}_\omega\quad\text{for every free column }w .
+\end{equation}
+The letter $E$ denotes a real error bound and $\E$ the moment functional.
+
+\begin{thm}[Residual certificate]\label{th:cert}
+Every feasible lifted point satisfies
+\begin{equation}\label{eq:cert}
+ \E[c^{\mathsf T}z]\le c^{\mathsf T}x+\tfrac12(R+E)^2.
+\end{equation}
+For $\Phi(z)=2c^{\mathsf T}z-(c^{\mathsf T}z)^2$ and $c^{\mathsf T}x=1/8$, this yields
+\begin{equation}\label{eq:perf}
+ \boxed{\quad \tfrac{15}{64}\le V\le U_{\rm mix}\le
+ \tfrac{15}{64}+\tfrac78(R+E)^2 .\quad}
+\end{equation}
+\end{thm}
+\begin{proof}
+Use \eqref{eq:v} tested against $v$. Since $t_e\ge1$,
+\[
+ \E\norm{Bv}_\omega^2\le-\E\inn{Bv}{\sigma s}_\omega
+ \le(\E\norm{Bv}_\omega^2)^{1/2}(\E\norm s_\omega^2)^{1/2}.
+\]
+Set $S=\E\inn{s}{Ms}_\omega$. Including the case of zero energy, we obtain
+\[
+ \E\norm{Bv}_\omega^2\le\E\norm s_\omega^2\le2S,\qquad
+ \E\inn{Bv}{MBv}_\omega\le4S.
+\]
+The sector constraint \eqref{eq:blocks}, traced against $\omega_e M_e$ and summed, gives $\E\inn{Bz}{Ms}_\omega\ge3S$. In particular both gradient components use the same multiplier block. Applying \eqref{eq:v} to $y$ gives
+\begin{align*}
+ \E[c^{\mathsf T}v]
+ &= -\E\inn{Bx}{Ms}_\omega +\E\inn{r}{s}_\omega+\E[d^{\mathsf T}v]\\
+ &\le -3S+\E\inn{Bv}{Ms}_\omega+(R+E)\sqrt{2S}\\
+ &\le -S+(R+E)\sqrt{2S}\le\tfrac12(R+E)^2 .
+\end{align*}
+The penultimate step is Cauchy--Schwarz in the $M$ metric. The error inequality \eqref{eq:err} passes to lifted second moments because its squared form is a positive semidefinite quadratic inequality. Finally,
+\[
+ \Phi(z)=\tfrac{15}{64}+\tfrac74 c^{\mathsf T}v-(c^{\mathsf T}v)^2 .
+\]
+The last term has nonpositive expectation after its minus sign. The reference design itself gives the lower bound.
+\end{proof}
+
+\textbf{Semidefinite implementation.}
+For the mesh below we may use $E\ge2\sqrt n\,\norm{c-K_*y}_1$. Minimize the right side of \eqref{eq:perf} over $M_e,y,R,E$ with \eqref{eq:mult}, this error inequality and $\norm r_\omega\le R$. This is an SDP by using linear epigraphs for absolute values and second-order cones for the Euclidean norm and square epigraph. For example
+\[
+ \begin{pmatrix}U-15/64&R+E\\R+E&8/7\end{pmatrix}\succeq0
+\]
+is the epigraph for \eqref{eq:perf}. Every feasible choice is an upper certificate. We construct one directly without optimizing this secondary SDP. The matrices of the large moment SDP never need to be stored.
+
+
+\secx{Two overlapping finite-element benchmarks}\label{sec:bench}
+Divide each coordinate of the unit square into $n$ equal intervals with $n$ even. Cut every square along the diagonal from northwest to southeast. Use continuous piecewise affine temperatures, pin the southwest vertex to zero and leave all other vertices free. Take $B_e$ to be the constant physical gradient on triangle $e$ and $\omega_e=1/(2n^2)$. Every triangle has its own scalar conductivity in $[1,4/3]$. The energy $\norm{Bz}_\omega^2$ is the sum of squared differences across horizontal and vertical edges, weighted by one in the interior and one half on the boundary. Each vertex can be reached from the pin in at most $2n$ steps. Cauchy--Schwarz along a path gives
+\begin{equation}\label{eq:path}
+ \norm z_\infty\le 2\sqrt n\,\norm{Bz}_\omega,\qquad
+ \alpha=1/(4nN)\ \text{is valid},\qquad N=(n+1)^2-1 .
+\end{equation}
+This proves positive definiteness, and \eqref{eq:err} holds with $E=2\sqrt n\,\norm d_1$. Interior elements have rank two and a shared edge produces overlapping element matrices. The material box still has all $2n^2$ free parameters.
+
+Write $(\xi,\eta)$ for position. Define $L_s(z)=\int_0^1z(s,\eta)\,d\eta$. The source is a unit macroscopic horizontal flux, $b^{\mathsf T}z=L_1(z)-L_0(z)$. For a prescribed transverse profile $g$ take the readout
+\begin{equation}\label{eq:readout}
+ c^{\mathsf T}z=2L_{1/2}(z)-L_0(z)-L_1(z)
+  +\int_0^1g(\xi)\,[z(\xi,1)-z(\xi,0)]\,d\xi .
+\end{equation}
+It measures a midline temperature contrast combined with the top-to-bottom drop. We maximize $1-(1-c^{\mathsf T}z)^2$. The objective, boundary flux and profiles are fixed before optimizing the material. We use
+\[
+ \begin{array}{c|cc}
+  &0<\xi<1/2&1/2<\xi<1\\ \hline
+  g_A&1/4&1/3\\
+  g_B&5/8&5/8
+ \end{array}
+\]
+Values exactly on the interface are immaterial. Let $\sigma=+1$ in the left half and $-1$ in the right. Then $c=B^*C$ for $C_e=(\sigma_e,g_e)$ by piecewise integration. All conductivities equal to one give zero readout. The split design below gives a larger value. Interchanging the two materials gives a negative readout. Thus the same material change has opposite effects on the two sides.
+
+\textbf{Feasible reference.}
+Set $t=1$ on the left and $4/3$ on the right. The exact solution is
+\[
+ x(\xi,\eta)=\min(\xi,1/2)+\tfrac34(\xi-1/2)_+ .
+\]
+Indeed $t_e B_e x=(1,0)$, so testing against any field gives precisely the boundary load. Since $c^{\mathsf T}x=1/2-3/8=1/8$, \eqref{eq:perf} applies to both readouts.
+
+\textbf{Optimal local multiplier for a fixed adjoint.}
+Write $X_e=(a,0)$ with $a=1/t_e>0$, and $Y_e=B_ey$. The image of $X_e$ under the interval $\tfrac12 I\preceq M_e\preceq2I$ is exactly the closed disk of center $(5/4)X_e$ and radius $3a/4$. The norm bound gives inclusion. To obtain a prescribed displacement $d'=(d'_1,d'_2)$ of length at most $3a/4$, set
+\begin{equation}\label{eq:block}
+ M_e=\tfrac54 I+\frac1a
+ \begin{pmatrix}d'_1&d'_2\\d'_2&-d'_1\end{pmatrix}.
+\end{equation}
+The perturbation squares to $(\norm{d'}_2/a)^2 I$. Thus clipping $\sigma_eY_e-(5/4)X_e$ radially to length $3a/4$ when necessary minimizes the element residual. Scalar multiples of $I$ cannot match a nonzero transverse component.
+
+\begin{prop}[Exact optimum for A]\label{pr:A}
+On every even mesh the optimum and the mixed SDP maximum for A both equal $15/64$.
+\end{prop}
+\begin{proof}
+Take the continuous piecewise affine adjoint
+\[
+ y(\xi,\eta)=\min(\xi,1/2)-\tfrac34(\xi-1/2)_++\eta/4 .
+\]
+Then $t_eY_e=(\sigma_e,g_A)$, so $d=0$. Moreover $\sigma_eY_e-(5/4)X_e=(-a/4,\sigma_e/4)$ has norm at most $3a/4$ since $a\ge3/4$. The choice \eqref{eq:block} gives $R=0$. Apply \eqref{eq:perf}.
+\end{proof}
+
+\textbf{A rational certificate for B.}
+The fixed transverse profile now does not track the material jump. Solve $K_*y=c$ approximately and round the resulting nodal values to integer multiples of $1/P$ with $P=2^{44}$. This is only a proposal. For the rounded $y$, write $w=\sigma_eY_e-(5/4)X_e$. Let $L_e$ be its length rounded upward to a multiple of $1/(4P)$ using an integer square root. If $L_e\le 3a/4$ set $d'=w$, otherwise set $d'=(3a/(4L_e))w$. The block is feasible and $\norm{r_e}_2\le (L_e-3a/4)_+$. Compute
+\[
+ R^2_{\rm raw}=\sum_e\omega_e (L_e-3a/4)_+^2,\qquad
+ E^2_{\rm raw}=4n\norm{c-K_*y}_1^2 .
+\]
+Take $R,E$ equal to the respective square roots rounded upward to multiples of $1/P$. Both squared quantities are rational. The pin row is removed before measuring the residual. The checks on both boundary loads, primal equilibrium and the final gap require no assumptions about sparse-solver accuracy.
+
+
+\secx{Results and reproduction}\label{sec:results}
+The feasible lower value is $15/64=0.234375$ in both cases. The table gives upper values for B rounded up at ten decimals. The last column is $100(U-15/64)/(15/64)$ in percent, rounded up at six decimals. The exact fractions are in \texttt{records/certificates.json}. The clipped count is the number of elements with $L_e>3a/4$.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & free DOFs & elements & clipped & B upper & gap (\%)\\
+\midrule
+8   &80     &128       &6    &0.2343954216 &0.008714\\
+16  &288    &512       &25   &0.2343873250 &0.005259\\
+32  &1\,088 &2\,048    &95   &0.2343838815 &0.003790\\
+64  &4\,224 &8\,192    &371  &0.2343825751 &0.003233\\
+128 &16\,640&32\,768   &1\,481&0.2343821202 &0.003038\\
+256 &66\,048&131\,072  &5\,932&0.2343820008 &0.002987\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For A every row has no clipped elements and zero gap. For B this is a certified gap to one feasible design. The exact optimum for B could lie anywhere in the bracket.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+ &\multicolumn{2}{c}{A (milliseconds)}&\multicolumn{2}{c}{B (milliseconds)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$n$ & proposal & certificate & proposal & certificate\\
+\midrule
+8   &0.085&0.699&603.595&0.768\\
+16  &0.212&2.472&1.791&2.490\\
+32  &0.623&8.543&6.077&8.166\\
+64  &1.528&34.702&23.556&41.544\\
+128 &7.288&137.178&118.198&158.242\\
+256 &32.746&569.451&580.614&692.416\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are single wall-clock measurements on Windows AMD64, Python 3.12.14, NumPy 2.3.5 and SciPy 1.18.1, with OpenMP, MKL and OpenBLAS thread counts requested as one. The first B proposal includes loading SciPy sparse routines. Proposal time includes assembling and solving the sparse system for B or evaluating the analytic formula for A. Certificate time includes the rational checks. Neither includes record compression or file I/O. Timings are single-run observations. At fixed precision the certificate uses $O(n^2)$ scalar operations and storage, with integer bit sizes growing logarithmically with $n$ for polynomially bounded nodal values. The largest uncompressed moment matrix would have order $1+66\,048+2\cdot131\,072=328\,193$.
+
+\textbf{Validation and limits.}
+Run \texttt{python -I -B checks/mesh.py} from the repository root with Python 3.8 or newer. It loads the archived integer proposals, reconstructs all mesh data, and compares all twelve rational results. An independent rational $n=2$ sweep in \texttt{checks/sweep.py} gives maximum $15/64$ and minimum $-17/64$ over all 256 endpoint designs for each profile. Separate Lean lemmas in \texttt{formal/FluxBound.lean} establish the scalar sector, multiplier interval, rounded clipping bound, energy comparison, quadratic tangent and final aggregate inequality. The file \texttt{formal/Shared.lean} proves the full local equivalence in \eqref{eq:sector} for arbitrary finite element rank before lifting. The global matrix analysis, mesh construction and implementation are justified on paper.
+
+The unconditional SDP in Theorem~\ref{th:moment} applies beyond these two test cases. The fast bound uses the chosen contrast and a reference design with small adjoint residuals. Mesh refinement here measures certification cost and gap at finite resolution. No claim of convergence of the continuum design problem, a universal small gap or a timing bound for a dense SDP solver is made.
+
+\textbf{Acknowledgment.} OpenAI Codex assisted with derivation, critical review, drafting, finite-element computations and formal checks. We request independent assessment of the written result.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{PC} OpenRSI Foundation. \href{https://openrsi.foundation/openrsi-physics/commons/p/PC-005523/}{Physics Commons PC-5523}, \emph{Practical semidefinite performance bounds for finite-element topology optimization with design-dependent stiffness}.
+\bibitem{DCS} A. Dalklint, R. E. Christiansen and O. Sigmund. \emph{On performance bounds for topology optimization}. \href{https://arxiv.org/abs/2410.20375}{arXiv:2410.20375}, especially the discussion of mixed finite elements. See also \href{https://doi.org/10.1007/s00158-025-04073-0}{the published version}.
+\bibitem{TZKH} M. Tyburec, J. Zeman, M. Kru\v{z}\'ik and D. Henrion. \emph{Global optimality in minimum compliance topology optimization of frames and shells by moment-sum-of-squares hierarchy}. \href{https://arxiv.org/abs/2009.12560}{arXiv:2009.12560}.
+\bibitem{Ang} G. Angeris. \emph{A note on generalizing power bounds for physical design}. \href{https://arxiv.org/abs/2208.04411}{arXiv:2208.04411}, including the March 2026 addendum.
+\end{thebibliography}
+\end{document}

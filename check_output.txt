@@ -1,0 +1,13 @@
+PC-5523 | local verification summary
+
+no checking program for this problem
+
+The catalog specifies expert review. No official machine verification level is claimed.
+
+Python 3.12.14, standard library replay with -I -B
+12 exact mesh certificates matched. Separate n=2 checks covered 256 endpoint designs for each profile and 31 interior samples for A. See records/certificates.json and records/sweep.txt.
+
+Lean 4.35.0 with Mathlib
+FluxBound.lean and Shared.lean compiled. 10 theorems, 10 explicit axiom reports.
+Reported axioms are contained in propext, Classical.choice and Quot.sound.
+See records/lean.txt and records/shared-lean.txt. The README describes the boundary of the formal proofs.
