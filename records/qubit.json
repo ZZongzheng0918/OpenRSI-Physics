@@ -1,40 +1,8 @@
 {
-  "two-statistics": {
+  "complex-kernel-fixed": {
     "coordinates": [
-      "(/ 1.0 10.0)",
-      "(/ 2.0 5.0)",
-      "(/ 1.0 10.0)",
+      "(/ 1.0 2.0)",
       "0.0",
-      "0.0",
-      "0.0",
-      "0.0",
-      "0.0",
-      "(/ 1.0 5.0)"
-    ],
-    "fidelity": "(/ 2.0 5.0)",
-    "rank_after_preprocessing": 2,
-    "status": "unique"
-  },
-  "signed-bases": {
-    "coordinates": [
-      "(/ 1.0 10.0)",
-      "(/ 2.0 5.0)",
-      "(/ 1.0 10.0)",
-      "0.0",
-      "0.0",
-      "0.0",
-      "0.0",
-      "0.0",
-      "(/ 1.0 5.0)"
-    ],
-    "fidelity": "(/ 2.0 5.0)",
-    "rank_after_preprocessing": 3,
-    "status": "unique"
-  },
-  "without-imbalance": {
-    "coordinates": [
-      "(/ 1.0 5.0)",
-      "(/ 3.0 10.0)",
       "0.0",
       "0.0",
       "0.0",
@@ -44,11 +12,24 @@
       "0.0"
     ],
     "fidelity": "(/ 1.0 2.0)",
-    "other": "(/ 3.0 8.0)",
-    "other_coordinates": [
-      "(/ 3.0 40.0)",
-      "(/ 17.0 40.0)",
-      "(/ 1.0 8.0)",
+    "method": "rank-one projection",
+    "projection_trace": "1",
+    "reason": "zero transverse trace",
+    "status": "unique",
+    "weights": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "complex-kernel-variable": {
+    "coordinates": [
+      "0.0",
+      "0.0",
+      "(/ 1.0 2.0)",
       "0.0",
       "0.0",
       "0.0",
@@ -56,24 +37,58 @@
       "0.0",
       "0.0"
     ],
-    "rank_after_preprocessing": 2,
-    "status": "variable"
-  },
-  "three-means": {
-    "coordinates": [
-      "(/ 1.0 10.0)",
-      "(/ 2.0 5.0)",
-      "(/ 1.0 10.0)",
+    "fidelity": "(/ 1.0 2.0)",
+    "method": "rank-one projection",
+    "other": "(/ 17.0 48.0)",
+    "other_coordinates": [
+      "(/ 1.0 16.0)",
+      "(/ 1.0 16.0)",
+      "(/ 25.0 48.0)",
       "0.0",
-      "0.0",
-      "0.0",
-      "0.0",
-      "0.0",
-      "(/ 1.0 5.0)"
+      "(- (/ 1.0 24.0))",
+      "(- (/ 1.0 24.0))",
+      "(/ 1.0 24.0)",
+      "(/ 1.0 24.0)",
+      "(/ 1.0 16.0)"
     ],
-    "fidelity": "(/ 2.0 5.0)",
-    "rank_after_preprocessing": 3,
-    "status": "unique"
+    "projection_trace": "1",
+    "status": "variable",
+    "weights": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  "eight-interior": {
+    "coordinates": [
+      "0.0",
+      "0.0",
+      "(/ 25.0 32.0)",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0"
+    ],
+    "fidelity": "(/ 7.0 32.0)",
+    "method": "rank-one projection",
+    "other": "(/ 1.0 4.0)",
+    "other_coordinates": [
+      "(/ 1.0 4.0)",
+      "(/ 1.0 4.0)",
+      "(/ 1.0 4.0)",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0"
+    ],
+    "projection_trace": "0",
+    "status": "variable"
   },
   "eight-rays": {
     "coordinates": [
@@ -91,7 +106,154 @@
     "rank_after_preprocessing": 8,
     "status": "unique"
   },
-  "six-rays": {
+  "impossible": {
+    "status": "incompatible"
+  },
+  "impossible-mixture": {
+    "rank_after_preprocessing": 9,
+    "status": "incompatible"
+  },
+  "interior-fixed": {
+    "coordinates": [
+      "0.0",
+      "0.0",
+      "(/ 1.0 2.0)",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0"
+    ],
+    "fidelity": "(/ 1.0 2.0)",
+    "method": "rank-one projection",
+    "projection_trace": "0",
+    "reason": "trace in restricted span",
+    "status": "unique"
+  },
+  "no-disturbance": {
+    "coordinates": [
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0"
+    ],
+    "fidelity": "1.0",
+    "rank_after_preprocessing": 8,
+    "status": "unique"
+  },
+  "real-kernel-fixed": {
+    "coordinates": [
+      "0.0",
+      "(/ 1.0 2.0)",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0"
+    ],
+    "fidelity": "(/ 1.0 2.0)",
+    "method": "rank-one projection",
+    "projection_trace": "1",
+    "reason": "trace in restricted span",
+    "status": "unique",
+    "weights": [
+      -20,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  "real-kernel-variable": {
+    "coordinates": [
+      "0.0",
+      "0.0",
+      "(/ 1.0 2.0)",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0"
+    ],
+    "fidelity": "(/ 1.0 2.0)",
+    "method": "rank-one projection",
+    "other": "0.0",
+    "other_coordinates": [
+      "0.0",
+      "1.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0"
+    ],
+    "projection_trace": "1",
+    "status": "variable",
+    "weights": [
+      -2,
+      3,
+      0,
+      0,
+      0
+    ]
+  },
+  "reversal": {
+    "coordinates": [
+      "0.0",
+      "1.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0"
+    ],
+    "fidelity": "0.0",
+    "rank_after_preprocessing": 7,
+    "status": "unique"
+  },
+  "same-rays-different-values": {
+    "coordinates": [
+      "(/ 1.0 4.0)",
+      "(/ 1.0 4.0)",
+      "0.0",
+      "(/ 1.0 4.0)",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0"
+    ],
+    "fidelity": "(/ 1.0 2.0)",
+    "method": "rank-one projection",
+    "other": "(/ 3313.0 5608.0)",
+    "other_coordinates": [
+      "(/ 693.0 5608.0)",
+      "(/ 893.0 5608.0)",
+      "(/ 709.0 5608.0)",
+      "(/ 29.0 1402.0)",
+      "(/ 153.0 5608.0)",
+      "(/ 129.0 5608.0)",
+      "(/ 25.0 1402.0)",
+      "0.0",
+      "(- (/ 609.0 5608.0))"
+    ],
+    "projection_trace": "16/701",
+    "status": "variable"
+  },
+  "signed-bases": {
     "coordinates": [
       "(/ 1.0 10.0)",
       "(/ 2.0 5.0)",
@@ -104,64 +266,8 @@
       "(/ 1.0 5.0)"
     ],
     "fidelity": "(/ 2.0 5.0)",
-    "rank_after_preprocessing": 6,
-    "status": "unique"
-  },
-  "eight-interior": {
-    "coordinates": [
-      "0.0",
-      "0.0",
-      "(/ 25.0 32.0)",
-      "0.0",
-      "0.0",
-      "0.0",
-      "0.0",
-      "0.0",
-      "0.0"
-    ],
-    "fidelity": "(/ 7.0 32.0)",
-    "other": "(/ 9.0 34.0)",
-    "other_coordinates": [
-      "(/ 25.0 68.0)",
-      "(/ 25.0 68.0)",
-      "0.0",
-      "0.0",
-      "0.0",
-      "0.0",
-      "0.0",
-      "0.0",
-      "0.0"
-    ],
-    "rank_after_preprocessing": 8,
-    "status": "variable"
-  },
-  "three-interior": {
-    "coordinates": [
-      "(/ 25.0 68.0)",
-      "(/ 25.0 68.0)",
-      "0.0",
-      "0.0",
-      "0.0",
-      "0.0",
-      "0.0",
-      "0.0",
-      "0.0"
-    ],
-    "fidelity": "(/ 9.0 34.0)",
-    "other": "(/ 4.0 17.0)",
-    "other_coordinates": [
-      "(/ 9.0 68.0)",
-      "(/ 9.0 68.0)",
-      "(/ 1.0 2.0)",
-      "0.0",
-      "0.0",
-      "0.0",
-      "0.0",
-      "0.0",
-      "0.0"
-    ],
     "rank_after_preprocessing": 3,
-    "status": "variable"
+    "status": "unique"
   },
   "single-ray": {
     "coordinates": [
@@ -191,13 +297,52 @@
     "rank_after_preprocessing": 1,
     "status": "variable"
   },
-  "impossible": {
-    "status": "incompatible"
-  },
-  "no-disturbance": {
+  "six-rays": {
     "coordinates": [
+      "(/ 1.0 10.0)",
+      "(/ 2.0 5.0)",
+      "(/ 1.0 10.0)",
       "0.0",
       "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "(/ 1.0 5.0)"
+    ],
+    "fidelity": "(/ 2.0 5.0)",
+    "rank_after_preprocessing": 6,
+    "status": "unique"
+  },
+  "six_directed_rays": {
+    "coordinates": [
+      "(/ 2.0 5.0)",
+      "(/ 1.0 10.0)",
+      "(/ 1.0 10.0)",
+      "(- (/ 1.0 5.0))",
+      "(- (/ 1.0 5.0))",
+      "(/ 1.0 10.0)",
+      "0.0",
+      "0.0",
+      "0.0"
+    ],
+    "fidelity": "(/ 2.0 5.0)",
+    "method": "rank-one projection",
+    "projection_trace": "44521/28588",
+    "reason": "rank-two certificate",
+    "status": "unique",
+    "weights": [
+      22,
+      78,
+      25,
+      414,
+      -214,
+      97
+    ]
+  },
+  "three-interior": {
+    "coordinates": [
+      "(/ 25.0 68.0)",
+      "(/ 25.0 68.0)",
       "0.0",
       "0.0",
       "0.0",
@@ -206,14 +351,58 @@
       "0.0",
       "0.0"
     ],
-    "fidelity": "1.0",
-    "rank_after_preprocessing": 8,
+    "fidelity": "(/ 9.0 34.0)",
+    "other": "(/ 4.0 17.0)",
+    "other_coordinates": [
+      "(/ 9.0 68.0)",
+      "(/ 9.0 68.0)",
+      "(/ 1.0 2.0)",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0"
+    ],
+    "rank_after_preprocessing": 3,
+    "status": "variable"
+  },
+  "three-means": {
+    "coordinates": [
+      "(/ 1.0 10.0)",
+      "(/ 2.0 5.0)",
+      "(/ 1.0 10.0)",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "(/ 1.0 5.0)"
+    ],
+    "fidelity": "(/ 2.0 5.0)",
+    "rank_after_preprocessing": 3,
     "status": "unique"
   },
-  "reversal": {
+  "two-statistics": {
     "coordinates": [
+      "(/ 1.0 10.0)",
+      "(/ 2.0 5.0)",
+      "(/ 1.0 10.0)",
       "0.0",
-      "1.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "(/ 1.0 5.0)"
+    ],
+    "fidelity": "(/ 2.0 5.0)",
+    "rank_after_preprocessing": 2,
+    "status": "unique"
+  },
+  "without-imbalance": {
+    "coordinates": [
+      "(/ 1.0 5.0)",
+      "(/ 3.0 10.0)",
       "0.0",
       "0.0",
       "0.0",
@@ -222,12 +411,20 @@
       "0.0",
       "0.0"
     ],
-    "fidelity": "0.0",
-    "rank_after_preprocessing": 7,
-    "status": "unique"
-  },
-  "impossible-mixture": {
-    "rank_after_preprocessing": 9,
-    "status": "incompatible"
+    "fidelity": "(/ 1.0 2.0)",
+    "other": "(/ 3.0 8.0)",
+    "other_coordinates": [
+      "(/ 3.0 40.0)",
+      "(/ 17.0 40.0)",
+      "(/ 1.0 8.0)",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0",
+      "0.0"
+    ],
+    "rank_after_preprocessing": 2,
+    "status": "variable"
   }
 }

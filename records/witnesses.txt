@@ -1,0 +1,2 @@
+25 exact feasible witnesses over 20 jobs, all principal minors checked.
+99 equality-family checks passed. Feasibility replay does not certify UNSAT.

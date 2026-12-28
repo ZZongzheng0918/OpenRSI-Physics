@@ -1,0 +1,2 @@
+Six rays: certified F_e = 2/5. W has trace 844 and e2 127464.
+144 exact variations verified, including 48 weighted menus and 48 trace-one anchors.

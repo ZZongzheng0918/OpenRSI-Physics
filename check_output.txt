@@ -14,3 +14,10 @@ See records/lean.txt and records/planar-lean.txt. The README describes the bound
 
 Revision for #10157, 27 December 2026
 Z3 4.15.4.0 with Python 3.12.14 classified 13 jobs (7 unique, 4 variable, 2 incompatible). The separate rational checker verified 15 samples and 99 equality-family cases. The exact solver run is separate from reproduce.py. The latter verifies the archived samples and does not prove unsatisfiability. The Lean files and compiler reports are unchanged and do not cover Sections 6–8.
+
+Second revision for #10157, 28 December 2026
+The earlier solver at 35f80f4 timed out on the review input on the second Z3 call with timeout_ms=90000. The new standard-library path returned unique, F_e = 2/5 and weights (22,78,25,414,-214,97). In 100 calls to decide on parsed input under Python 3.12.14, the median was 2.58 ms. This local timing excludes interpreter startup and is not a worst-case bound.
+
+The independent rational verifier checked the original certificate and 144 transformed cases. It ran the solver in isolated mode with site packages disabled. The two error bounds passed all 126 nonempty principal-minor checks, plus kernel and coefficient tests. A separate square-root example passed 100 paired tests.
+
+The 20-job suite with Z3 4.15.4 available returned 11 unique, 7 variable and 2 incompatible. All 25 sample points passed an independent rational principal-minor and observation replay. The 99 equality-family checks also passed. The new arguments in Sections 9 and 10 are written proofs with supporting checks. No additional Lean or official machine verdict is claimed.

@@ -36,11 +36,11 @@
 {\LARGE\bfseries\color{ink}Exact process fidelity from incomplete probes}\\[7pt]
 {\large Five tests for qubit loss functions and an exact general formula}\\[10pt]
 Zongzheng Zhang \quad $\cdot$ \quad Tsinghua University\\[2pt]
-27 December 2026
+28 December 2026
 \end{center}
 
 \textbf{Abstract.}
-For arbitrary qubit probes we identify the attainable loss functions by five scalar inequalities of degree at most four in nine real coefficients. Linear elimination uses the measured directions and values. A small real-algebraic test then decides uniqueness of process fidelity even on singular data. For two orthogonal axes with one directional difference we compute the whole fidelity interval. Two statistics can force fidelity $2/5$ while \emph{every} pure state has loss at least $1/15$. In general dimension we give a finite but prohibitively large sign formula and a complementary limit from contractions.
+For qubit probes, five inequalities of degree at most four characterize all attainable loss functions. Given one real rank-one loss matrix of trace in $(0,1)$, a projection decides uniqueness by linear algebra. For a class of singular data we distinguish linear from square-root sensitivity. Six directed rays give a signed certificate forcing fidelity $2/5$, while changing only their measured values permits two different fidelities. In general dimension we give a finite but prohibitively large sign formula and a complementary limit from contractions.
 
 \secx{Measurement model and the missing case}
 Work in the target frame, incorporating the inverse ideal unitary into the channel. In dimension $d\ge2$ let $D=d^2$, $\ket\Omega=d^{-1/2}\sum_i\ket{ii}$, $T=\ket\Omega\langle\Omega\rvert$ and $J=(I\otimes\mathcal E)(T)$. For a menu of projectors $P_k=\ket{\psi_k}\langle\psi_k\rvert$, form
@@ -54,7 +54,7 @@ Rows select individual survivals or specified averages. Transposing on the input
 \]
 We assume compatibility, as in PC-15824 \cite{pc}. Thus $\mathcal C$ is compact and nonempty. The Choi constraints are exact: a positive factorization gives Kraus operators by reshaping the columns and multiplying by $\sqrt d$, and the marginal gives trace preservation. A finite list suffices even for an infinite menu, by taking a basis of the real measurement span and using consistency. The finite size bounds below concern a given finite list.
 
-Mayer and Knill \cite{MK} asked which data give exact fidelity. Qian \cite{prior} showed that one can find the compatible support by facial reduction and test a compressed span. The question is how to use the measured rays and values directly at singular data. Sections 6--8 give the practical qubit results. Lin and Li \cite{Lin} study a related certification-cost question. We distinguish pointwise uniqueness for specified observations from uniform identification by a geometry.
+Mayer and Knill \cite{MK} asked which data give exact fidelity. Qian \cite{prior} showed that one can find the compatible support by facial reduction and test a compressed span. The question is how to use the measured rays and values directly at singular data. Sections 6--10 give the qubit results. Lin and Li \cite{Lin} study a related certification-cost question. We distinguish pointwise uniqueness for specified observations from uniform identification by a geometry.
 
 \secx{A finite sign formula in the input data}
 Every matrix in the next construction is specified by $d$, the row weights, and \eqref{eq:inputs}. The formal letters used to build coefficient arrays will be eliminated by fixed arithmetic operations. In particular the final sign tests have no channel variables.
@@ -310,12 +310,132 @@ At $r=2$, take $(3Y+2Z_+)/5=4/25$ and $Z_-=9/10$. These force $F_e=2/5$ and $\el
 
 
 \newpage
+\secx{A projection test at a rank-one loss matrix}\label{sec:rank}
+Write $d_j=1-y_j$ and $M_j=I-D_j-iE(u_j)$. With the real inner product
+$\langle B,C\rangle=\Tr(BC)$ on Hermitian matrices, \eqref{eq:rows} is
+$\langle M_j,H\rangle=d_j$, since $\Tr(E(u)E(b))=-2u^{\mathsf T}b$.
+Suppose some $d_j>0$ and we have found one solution $H_0=xS$, where $S$ is a real orthogonal projector of rank one and $0<x\le1$. Such a point is feasible by Theorem~\ref{th:nine}. In particular, a unitary error up to phase has the form $\cos\theta\,I+i\sin\theta\,v\cdot\sigma$ with real unit $v$, giving $H_0=\sin^2\theta\,vv^{\mathsf T}$. The next test considers \emph{all} compatible channels, with the odd part free.
+
+Set $R=I-S$, $\mathcal N=\{V=V^*:\langle M_j,V\rangle=0\ \forall j\}$ and $\mathcal K=\{RVR:V\in\mathcal N\}$. Use a real orthogonal projection to compute
+\begin{equation}\label{eq:resid}
+  P=R-\operatorname{proj}_{\mathcal K}R,\qquad p=\Tr P.
+\end{equation}
+All matrices have order three. Only a basis of $\mathcal N$ and its compressions are needed.
+
+\begin{thm}[Rank-one test]\label{th:proj}
+If $p>1$, every compatible loss matrix equals $H_0$, including when $x=1$. For $0<x<1$ the remaining cases are as follows.
+\begin{itemize}\setlength\itemsep{1pt}
+\item If $p<1$, fidelity is variable exactly when $\Tr V$ is nonzero for some $V\in\mathcal N$.
+\item If $p=1$, restrict $\mathcal N$ to $VP=0$, and when $P$ is real impose also $\Im V=0$. Fidelity is variable exactly when neither $V\mapsto\Tr V$ nor $V\mapsto\Tr(RVR)$ vanishes identically on this restricted space.
+\end{itemize}
+\end{thm}
+\begin{proof}
+We have $P=RPR$, $\langle P,V\rangle=\langle P,RVR\rangle=0$ for $V\in\mathcal N$, and $\|P\|_{\rm F}^2=\langle P,R\rangle=p$. Hence $P$ is a real combination of the $M_j$ with $\langle P,H\rangle=\langle P,H_0\rangle=0$ on the entire affine space. On the two-dimensional range of $R$, its determinant is $p(p-1)/2$. For $p>1$ it is positive definite there. Positivity of $H$ gives $HP=0$ by $\|H^{1/2}P^{1/2}\|_{\rm F}^2=0$. Thus $H$ is a multiple of $S$, fixed by any positive loss.
+
+If $p<1$, the compression $R-P\in\mathcal K$ has trace and squared norm $2-p>1$, so it is positive definite on $\operatorname{ran}R$. Choose a lift $V\in\mathcal N$. If trace can change, perturb this lift slightly in $\mathcal N$ to have nonzero trace while keeping the strict compression. Now $H_0+\epsilon V$ and its $G$ are positive definite for small $\epsilon>0$. Indeed, $G_0=\mathrm{diag}(1-x,xS)$, and the first variation on its kernel is the real part of the same compression. In each matrix the Schur complement on the kernel is $\epsilon$ times a positive definite block plus $O(\epsilon^2)$. This changes fidelity. Necessity follows by subtracting two points.
+
+For $p=1$, $P$ is a rank-one orthogonal projector. Again $HP=0$ is necessary. If $P$ projects onto a real unit vector $w$, then $Aw=E(b)w=0$. The first identity and $G\succeq0$ imply $b\perp w$, while the second gives $b\parallel w$. Thus $b=0$. This proves the necessity of both restrictions. If trace vanishes on the restricted space, fidelity is fixed. If transverse trace vanishes there, each feasible $H$ has $RHR=0$, hence is supported on $S$ and fixed as above.
+
+Otherwise, if trace can change too, take a restricted direction $V$ with $\Tr(RVR)>0$ and $\Tr V\ne0$, perturbing within that space if necessary. Now $RVR$ is a positive multiple of $R-P$. The same Schur argument works for $H$ on $\ker P$. For real $P$ it works for $G$ after removing the fixed null direction $(0,w)$. For nonreal $P$, write $R-P=zz^*$. The real and imaginary parts of $z$ are independent, since otherwise $zz^*$ and $P$ would be real. Thus $\Re(zz^*)$ is positive definite on the real transverse plane, as needed for $G$.
+\end{proof}
+
+\newpage
+\textbf{Finding a starting point from the data.}
+Set $b=0$ \emph{only for this search} and row-reduce the six symmetric coefficients. Test for rank one by vanishing of all order-two minors and require $0<\Tr A\le1$. A single free parameter gives polynomials of degree at most two. If any is nonzero, test its real roots against all equations. For rational data the implementation tries the rational roots. With two parameters it first treats the three quadratic monomials as independent linear unknowns. It proceeds if the linear coordinates are fixed, checking the resulting matrix directly. If the search misses, or $x=1$ and $p\le1$, Section~7 applies. A missed starting point never certifies incompatibility.
+
+\textbf{Returning checkable evidence.}
+For $p>1$ solve $P=\sum c_j M_j$ by linear elimination and clear denominators by a positive factor. The resulting certificate uses only the input measurements. For variable fidelity a second sample follows by halving the positive step along the strict direction until all five tests pass. When $p<1$ the lift used above comes from the projection coefficients themselves. The strict inequalities ensure termination on this path. No bound on the fallback solver time is asserted.
+
+\textbf{Stability of a unique answer.}
+When $p>1$ there is a linear test for how fast the fidelity error can grow near the exact observations. Write $d(H)=(\langle M_j,H\rangle)_j$, $d=d(H_0)$.
+
+\begin{prop}[Linear error bounds]\label{prop:noise}
+Let $p>1$ and $0<x<1$ in Theorem~\ref{th:proj}. There is a constant $C$ with
+$|\Tr H-x|\le C\|d(H)-d\|_\infty$ for every feasible qubit loss matrix $H$ exactly when a real combination $B=\sum a_j M_j$ satisfies $BS=S$. If this condition fails, the best worst-case order as the tolerance tends to zero is the square root of the tolerance.
+\end{prop}
+\begin{proof}
+Write $P=\sum c_jM_j$. If $BS=S$, then $B-I=R(B-I)R$. Since $P$ is positive definite on $\operatorname{ran}R$, a large enough $t$ gives
+\[
+ B-tP\preceq I\preceq B+tP .
+\]
+Taking the inner product with $H$ proves the bound with $C=\max_\pm\|a\pm tc\|_1$, since both combinations agree at $H_0$.
+
+For the general upper estimate let $\eta=\|d(H)-d\|_\infty$. The spectral gap of $P$ on $\operatorname{ran}R$ and $\Tr(PH)=c\cdot(d(H)-d)$ imply $\Tr(RHR)=O(\eta)$. Positivity gives
+$\|RHS\|_{\rm F}^2\le\Tr(RHR)\Tr(SHS)\le\Tr(RHR)$. In a row with $d_j>0$, the coefficient of $\Tr(SHS)$ is $d_j/x>0$. The remaining blocks contribute $O(\sqrt\eta)$, proving $|\Tr H-x|=O(\sqrt\eta)$.
+
+If the linear system fails, $I$ lies outside $\operatorname{span}\{M_j\}+\{RZR:Z=Z^*\}$. Orthogonal complementation gives $V\in\mathcal N$ with $RVR=0$ and $\Tr V\ne0$. For fixed sufficiently large $k$ and small $s>0$, both
+\[
+ H_\pm=xS\pm sV+ks^2 R
+\]
+are feasible. Indeed in $H$ and $G$ the first-order kernel blocks vanish. The second-order kernel blocks are $k$ times the identity there. The Schur correction divided by $s^2$ tends to a fixed matrix independent of $k$, since the positive blocks at $s=0$ are invertible. Thus the two inputs have identical observations within $O(s^2)$ of $d$ and traces separated by $2s|\Tr V|$.
+\end{proof}
+
+\textbf{A sharp square-root example.}
+Use antipodal mean losses $Z$ on $e_z$ and $L$ on $(3,0,4)/5$. Measure $L$ and $(Z+L)/2$. At $(9/50,9/100)$ we have $Z=0$, forcing support on $e_z$ and $F_e=1/2$. For $0<s<1/4$ let $b=0$ and take
+\[
+ A_\pm=\begin{pmatrix}s^2&0&\pm3s/8\\0&s^2&0\\\pm3s/8&0&1/2\pm s\end{pmatrix}.
+\]
+Both matrices are positive with trace below one. They give the same $Z=2s^2$ and $L=9/50+41s^2/25$, while their fidelities differ by $2s$. Thus even strictly positive reported losses can have square-root sensitivity.
+
+\newpage
+\secx{Six directed rays with strictly intermediate losses}\label{sec:six}
+The second review of our submission \cite{review} proposed this singular input. Listed in the order of the review, its six rays give the following exact certificate. The last row is computed from the first two.
+\[
+\renewcommand{\arraystretch}{1.22}
+\begin{array}{c|rrrrrr}
+\toprule
+ n_j & e_y & -e_y & (3,0,4)/5 & (-2,1,2)/3 & e_z & e_x\\
+ d_j & 1/2 & 1/2 & 73/125 & 1/18 & 1/2 & 1/5\\
+ c_j & 22 & 78 & 25 & 414 & -214 & 97\\
+\bottomrule
+\end{array}
+\]
+\textbf{Discovery.}
+The real trial equations $b=0$ give
+\[
+ A(t)=\begin{pmatrix}
+ 2/5&t&-1/5\\
+ t&1/10&t+3/10\\
+ -1/5&t+3/10&1/10
+ \end{pmatrix}.
+\]
+The $xz$ block kills $(1,2)^{\mathsf T}$, so positivity forces $t+2(t+3/10)=0$. This gives $H_0=vv^{\mathsf T}/10$, $v=(2,-1,-1)^{\mathsf T}$, with $x=3/5$. Substitution realizes all six losses. Projecting by \eqref{eq:resid}, now retaining all odd coefficients, gives $p=44521/28588>1$. Equivalently, solve $\sum_j c_j M_j v=0$ over the reals. For these rays this system has a one-dimensional solution space, giving the displayed primitive vector with positive trace.
+
+\textbf{Verification without the search.}
+Form $g=\sum_j c_j n_j$, $D=\sum_j c_j(I-n_j n_j^{\mathsf T})$ and $W=D-iE(g)$. Direct arithmetic gives
+\[
+ \sum_j c_jd_j=0,\qquad
+ g=-82v,\qquad
+ D=\begin{pmatrix}132&92&172\\92&276&-92\\172&-92&436\end{pmatrix}.
+\]
+We have $Wv=0$, $\Tr W=844$ and
+$e_2(W)=e_2(D)-\|g\|^2=167808-40344=127464$.
+The two remaining eigenvalues have positive sum and product. Thus $W\succeq0$ has rank two. For every compatible channel, $\Tr(WH)=\sum_j c_jd_j=0$ implies $H=\lambda vv^{\mathsf T}$. The $e_y$ measurement gives $5\lambda=1/2$. Therefore
+\[
+ \boxed{F_e=1-6\lambda=2/5.}
+\]
+\textbf{Perturbed data.}
+Take $a_-=(10,6,-50,-99,77,22)/27$ and $a_+=(18,30,-50,9,25,54)/31$. With $B_\pm=\sum_j a_{\pm,j} M_j$, both $27(I-B_-)$ and $31(B_+-I)$ annihilate $v$. Their $(\Tr,e_2)$ pairs are $(149,366)$ and $(79,30)$, so both are positive semidefinite. Hence
+\[
+ a_-\cdot d(H)\le\Tr H\le a_+\cdot d(H),\qquad a_\pm\cdot d=3/5 .
+\]
+For $\|d(H)-d\|_\infty\le\epsilon$ this gives $2/5-6\epsilon\le F_e\le 2/5+(88/9)\epsilon$ by the two coefficient norms.
+
+\textbf{Same rays, variable fidelity.}
+For losses $(1/4,1/4,41/100,17/36,1/2,1/4)$, the matrix $H_0=(1,1,0)^{\mathsf T}(1,1,0)/4$ gives $F_e=1/2$. A second feasible pair is
+\[
+ 5608 A=\begin{pmatrix}693&116&153\\116&893&129\\153&129&709\end{pmatrix},
+ \qquad 5608 b=(100,0,-609)^{\mathsf T}.
+\]
+Substitution into \eqref{eq:rows} and \eqref{eq:five} gives the same losses and $F_e=3313/5608$. The projection test gives $p=16/701<1$ here. All measurements in both examples are strictly between zero and one.
+
+\newpage
 \secx{Relation to elimination methods and scope of the checks}
 \textbf{What the general formula adds.} The existence of a polynomial sign description already follows from Tarski--Seidenberg \cite[Theorem~2.1]{Basu}. One can project the pairs of compatible Choi matrices with distinct fidelities and take the complement. Parametric Hermite matrices are also established tools. Le and Safey El Din \cite{Le} study real root counts on a dense union of open parameter regions under generic finiteness and radicality hypotheses. Theorem~\ref{th:sign} specializes the method to a pair of low-rank factors, specifies a coercive deformation whose leading monomials give the same quotient basis at every input for $s>0$, and orders the two infinitesimals. The trace argument handles multiplicities. We specialize \emph{before} extracting signs, including on exceptional parameter loci. Qian \cite{prior} requires finding a supporting face on boundary inputs. Our general formula avoids those solves but its array size precludes a useful numerical implementation. We claim no new general elimination theorem.
 
 \textbf{Reproduction.} The qubit examples cover signed directions, weighted means, perfect and impossible inputs. They include the two statistics of Section~8 and individual rays spanning a rank-eight menu. The software accepts rational data and can return exact algebraic samples. The proof allows arbitrary real inputs with exact sign access. None of the rules infers exact uniqueness from error bars.
 
-The smaller algebra checks cover the planar formulas, moments, and sign extraction in reduced examples. The Lean supplements verify the real factor penalty equivalence, a weighted Gram identity and the planar completion and interval, including two examples. The new qubit reduction and examples in Sections 6--8, complex channel arguments, rank, Hermite and moment proofs require mathematical review. OpenAI Codex assisted with research, drafting, computation and review.
+The certificate check reconstructs the signed matrix of Section~10 for the original rays and 144 variations, including weighted menus. Separate rational checks cover the planar formulas, moments, sample feasibility and reduced sign examples. Lean verifies the real factor penalty equivalence, a weighted Gram identity and the planar completion and interval. Sections 6--10, the complex channel arguments, rank, Hermite and moment proofs require mathematical review. OpenAI Codex assisted with research, drafting, computation and review.
 
 \begin{thebibliography}{99}\small\raggedright
 \bibitem{pc} OpenRSI Foundation, \href{https://openrsi.foundation/openrsi-physics/commons/p/PC-015824/}{Physics Commons PC-15824}, \emph{Which pure-state fidelity data determine the process fidelity uniquely?}
@@ -327,5 +447,6 @@ The smaller algebra checks cover the planar formulas, moments, and sign extracti
 \bibitem{Basu} S. Basu, \emph{Algorithms in real algebraic geometry: a survey}, \href{https://arxiv.org/abs/1409.1534}{arXiv:1409.1534}.
 \bibitem{Le} H. P. Le and M. Safey El Din, \emph{Solving parametric systems of polynomial equations over the reals through Hermite matrices}, \href{https://arxiv.org/abs/2011.14136}{arXiv:2011.14136}.
 \bibitem{NLS} D. Jovanovi\'c and L. de Moura, \href{https://www.microsoft.com/en-us/research/publication/solving-non-linear-arithmetic/}{\emph{Solving Non-Linear Arithmetic}}, MSR-TR-2012-20 (2012).
+\bibitem{review} Physics Commons, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/10157\#issuecomment-8124471830}{second review of issue 10157}, 27 December 2026. Source of the six-ray data and proposed value in Section~10.
 \end{thebibliography}
 \end{document}

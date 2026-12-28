@@ -1,4 +1,4 @@
-"""Replay the rational witnesses from the Z3 run using all principal minors.
+"""Replay rational witnesses from both decision paths using all principal minors.
 No Z3 or numerical linear algebra is needed. The witnesses prove attainment,
 not uniqueness or infeasibility. See the paper for the analytic certificates.
 """
@@ -56,7 +56,7 @@ def verify(values, fidelity, menu):
 
 jobs = json.loads((base/"examples.json").read_text())
 data = json.loads((base/"records/qubit.json").read_text())
-assert len(jobs) == len(data) == 13
+assert len(jobs) == len(data) == 20
 count = 0
 for job in jobs:
     entry = data[job["name"]]
@@ -83,5 +83,6 @@ for k in range(1,100):
     assert F+a+d+h == 1 and a*d == h*F == w*w
     assert 1+(r*r-1)*Y+r*(Zp-Zm) == 0
     assert 0 < Zp < Zm < 1
-print(count, "exact feasible witnesses over 13 jobs, all principal minors checked.")
+assert count==25
+print(count, "exact feasible witnesses over 20 jobs, all principal minors checked.")
 print("99 equality-family checks passed. Feasibility replay does not certify UNSAT.")

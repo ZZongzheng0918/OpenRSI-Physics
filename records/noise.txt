@@ -1,0 +1,3 @@
+Two rational Loewner bounds: all 126 nonempty principal minors and both kernels passed.
+F_e lies between 2/5 - 6 eps and 2/5 + (88/9) eps for the six-ray data.
+100 paired examples of square-root sensitivity passed.

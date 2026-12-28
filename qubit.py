@@ -1,9 +1,8 @@
-"""Exact qubit data test, Theorem 4. Requires z3-solver. Run python qubit.py examples.json."""
+"""Exact qubit data test. Only the general fallback requires z3-solver."""
 from fractions import Fraction as Q
 from itertools import combinations
 import json
 import sys
-import z3 as z
 
 
 def require(test, what):
@@ -52,34 +51,278 @@ def forced_rows(measurement):
             yield list(map(Q,[0,0,v,0,x,y,-yy,xx,0,0]))
 
 
-def reduce_rows(rows):
-    a = list(map(row, rows))
-    for data in rows:
-        a.extend(forced_rows(data))
-    pivots = []
-    for j in range(9):
-        k = len(pivots)
-        i = next((i for i in range(k, len(a)) if a[i][j]), None)
-        if i is None:
-            continue
-        a[k], a[i] = a[i], a[k]
-        a[k] = [v/a[k][j] for v in a[k]]
-        for i in range(len(a)):
-            if i != k and a[i][j]:
-                a[i] = [p-a[i][j]*q for p,q in zip(a[i], a[k])]
-        pivots.append(j)
-    if any(r[-1] for r in a[len(pivots):]):
-        return None
-    return pivots, a[:len(pivots)]
-
-
 def det(a):
     if len(a) == 1:
         return a[0][0]
     return sum((-1)**j*v*det([r[:j]+r[j+1:] for r in a[1:]]) for j,v in enumerate(a[0]))
 
 
+# Rational rank-one reduction. The trial b=0 is only used to find one point.
+# Every direction test below uses all nine coefficients, including the odd part.
+def rref(eqs, n):
+    """Exact reduction of n unknowns with one right hand side."""
+    a = [list(map(Q, r)) for r in eqs]
+    piv = []
+    for j in range(n):
+        k = len(piv)
+        i = next((i for i in range(k,len(a)) if a[i][j]), None)
+        if i is None:
+            continue
+        a[i], a[k] = a[k], a[i]
+        a[k] = [x/a[k][j] for x in a[k]]
+        for i in range(len(a)):
+            if i != k and a[i][j]:
+                a[i] = [x-a[i][j]*t for x,t in zip(a[i],a[k])]
+        piv.append(j)
+    if any(r[-1] for r in a[len(piv):]):
+        return None
+    return piv,a[:len(piv)]
+
+
+def affine(eqs,n,*,particular_only=False):
+    """Return a particular solution and, when requested, a nullspace basis."""
+    reduced = rref(eqs,n)
+    if reduced is None:
+        return None
+    piv,a = reduced
+    p = [Q(0)]*n
+    for j,r in zip(piv,a):
+        p[j] = r[-1]
+    if particular_only:
+        return p
+    basis = []
+    for k in range(n):
+        if k not in piv:
+            v = [Q(int(i==k)) for i in range(n)]
+            for j,r in zip(piv,a):
+                v[j] = -r[k]
+            basis.append(v)
+    return p, basis
+
+
+def dot(a,b):
+    return sum(x*y for x,y in zip(a,b))
+
+
+def plus(a,t,b):
+    return [x+t*y for x,y in zip(a,b)]
+
+
+def scale(t,a):
+    return [t*x for x in a]
+
+
+def sym(p):
+    a,d,h,e,g,j = p[:6]
+    return [[a,e,g],[e,d,j],[g,j,h]]
+
+
+def skew(p):
+    x,y,z = p[6:]
+    return [[0,z,-y],[-z,0,x],[y,-x,0]]
+
+
+def mul(a,b):
+    return [[dot(r,c) for c in zip(*b)] for r in a]
+
+
+def tr(p):
+    return sum(p[:3])
+
+
+def metric(p):
+    return p[:3]+scale(2,p[3:])
+
+
+def hs(p,q):
+    return dot(metric(p),q)
+
+
+def compressed(p,s):
+    # For S=vv^T/(v^Tv), R=I-S, one has R E(b) R = E(S b).
+    R = sym(plus(ID,-1,s))
+    M = mul(mul(R,sym(p)),R)
+    return [M[0][0],M[1][1],M[2][2],M[0][1],M[0][2],M[1][2]] + [
+        dot(r,p[6:]) for r in sym(s)]
+
+
+ID = list(map(Q,[1,1,1,0,0,0,0,0,0]))
+PAIRS = list(combinations(range(3),2))
+
+
+def minors(p):
+    m = sym(p)
+    return [m[i][k]*m[j][l]-m[i][l]*m[j][k] for i,j in PAIRS for k,l in PAIRS]
+
+
+def rational_roots(a,b,c):
+    from math import isqrt
+    if not a:
+        return [] if not b else [-c/b]
+    d = b*b-4*a*c
+    if d < 0:
+        return []
+    s = Q(isqrt(d.numerator), isqrt(d.denominator))
+    if s*s != d:
+        return []
+    return sorted({(-b+s)/(2*a),(-b-s)/(2*a)})
+
+
+def rank_one_points(data):
+    trial = affine([r[:6]+r[-1:] for r in data],6)
+    if trial is None:
+        return
+    p, basis = trial
+    if not basis:
+        candidates = [p]
+    elif len(basis)==1:
+        v, = basis
+        for a,c,total in zip(minors(v),minors(p),minors(plus(p,1,v))):
+            b = total-a-c
+            if a or b or c:
+                candidates = [plus(p,t,v) for t in rational_roots(a,b,c)]
+                break
+        else:
+            return
+    else:
+        # Linear relaxation: treat t_i*t_j as independent unknowns.
+        # Use it only if the linear coordinates t_i are already forced.
+        q = len(basis)
+        if q*(q+3)//2 > 6:
+            return
+        c = minors(p)
+        sq = list(map(minors, basis))
+        cols = [plus(plus(minors(plus(p,1,v)),-1,m),-1,c)
+                for v,m in zip(basis,sq)] + sq
+        for i,j in combinations(range(q),2):
+            cols.append(plus(plus(minors(plus(basis[i],1,basis[j])),-1,sq[i]),-1,sq[j]))
+        lifted = affine([list(r)+[-x] for r,x in zip(zip(*cols),c)],len(cols))
+        if lifted is None or any(any(v[:q]) for v in lifted[1]):
+            return
+        for t,v in zip(lifted[0],basis):
+            p = plus(p,t,v)
+        candidates = [p]
+    for p in candidates:
+        p = p + [Q(0)]*3
+        if 0 < tr(p) <= 1 and not any(minors(p)) and all(
+                dot(r[:9],p)==r[9] for r in data):
+            yield p
+
+
+def project(s, directions):
+    # Project R onto the compressed measurement nullspace, keeping a lift.
+    basis = []
+    for v in directions:
+        c = compressed(v,s)
+        for q,w in basis:
+            t = -hs(c,q)/hs(q,q)
+            c,v = plus(c,t,q), plus(v,t,w)
+        if any(c):
+            basis.append((c,v))
+    P = plus(ID,-1,s)
+    lift = [Q(0)]*9
+    for q,w in basis:
+        t = hs(P,q)/hs(q,q)
+        P,lift = plus(P,-t,q),plus(lift,t,w)
+    return P,lift
+
+
+def product(p,q):
+    A,E,B,F = sym(p),skew(p),sym(q),skew(q)
+    real = [x-y for a,b in zip(mul(A,B),mul(E,F)) for x,y in zip(a,b)]
+    imag = [x+y for a,b in zip(mul(A,F),mul(E,B)) for x,y in zip(a,b)]
+    return real+imag
+
+
+def primitive(values):
+    from math import gcd, lcm
+    n = lcm(*(x.denominator for x in values))
+    ints = [int(n*x) for x in values]
+    divisor = gcd(*ints)
+    return [x//divisor for x in ints]
+
+
+def rational_text(v):
+    if v < 0:
+        return "(- "+rational_text(-v)+")"
+    if v.denominator==1:
+        return str(v.numerator)+".0"
+    return "(/ %d.0 %d.0)" % (v.numerator,v.denominator)
+
+
+def feasible(p):
+    a,b = sym(p),p[6:]
+    g = [[1-tr(p)]+b]+[[t]+r for t,r in zip(b,a)]
+    return (all(sum(det([[g[i][j] for j in ids] for i in ids])
+                    for ids in combinations(range(4),k)) >= 0 for k in (2,3,4))
+            and tr(p)**2 >= hs(p,p)
+            and det(a) >= dot(b,[dot(r,b) for r in a]))
+
+def rank_one_test(data):
+    """Classify via a rank-one point, or return None to use the full test."""
+    if not any(r[-1] for r in data):
+        return None
+    for p in rank_one_points(data):
+        s = scale(1/tr(p), p)
+        R = plus(ID,-1,s)
+        kernel = affine([r[:9]+[0] for r in data],9)[1]
+        P,lift = project(s,kernel)
+        power = tr(P)
+        require(power == hs(P,P) and not any(product(s,P)), "projector identity")
+        result = dict(status="unique",method="rank-one projection",
+                      projection_trace=str(power),fidelity=rational_text(1-tr(p)),
+                      coordinates=list(map(rational_text,p)))
+        if power >= 1:
+            # Express P as a combination of the ORIGINAL measurements.
+            cols = [list(col)+[t] for col,t in zip(zip(*data),metric(P)+[Q(0)])]
+            coeff = primitive(affine(cols,len(data),particular_only=True))
+            result["weights"] = coeff
+            if power > 1:
+                result["reason"] = "rank-two certificate"
+                return result
+        if tr(p) == 1:
+            continue  # The top G diagonal is also singular. Use the full solver.
+        if power == 1:
+            # All feasible H obey H P=0. If P is real, G also forces b=0.
+            def extra(v):
+                return product(v,P) + ([] if any(P[6:]) else v[6:])
+            restrictions = [list(t)+[Q(0)] for t in zip(*(extra(v) for v in kernel))]
+            basis = affine(restrictions,len(kernel))[1]
+            kernel = [[dot(col,u) for col in zip(*kernel)] for u in basis]
+            lift = next((v for v in kernel if hs(R,v)),None)
+            if lift is None:
+                result["reason"] = "zero transverse trace"
+                return result
+            if hs(R,lift)<0:
+                lift = scale(-1,lift)
+        varied = next((v for v in kernel if tr(v)),None)
+        if varied is None:
+            result["reason"] = "trace in restricted span"
+            return result
+        # A strict transverse direction plus a small trace-changing perturbation.
+        if not tr(lift):
+            step = Q(1)
+            while True:
+                trial = plus(lift,step,varied)
+                zc = compressed(trial,s)
+                if tr(zc)>0 and (power==1 or tr(zc)**2>hs(zc,zc)):
+                    lift = trial
+                    break
+                step /= 2
+        step = Q(1)
+        while True:
+            alt = plus(p,step,lift)
+            if feasible(alt):
+                require(tr(alt)!=tr(p) and all(dot(r[:9],alt)==r[-1] for r in data),
+                        "invalid variation")
+                return dict(result,status="variable",other=rational_text(1-tr(alt)),
+                            other_coordinates=list(map(rational_text,alt)))
+            step /= 2
+    return None
+
+
 def conditions(p):
+    import z3 as z
     a,d,h,e,g,j,u,v,w = p
     q = [u,v,w]
     A = [[a,e,g],[e,d,j],[g,j,h]]
@@ -98,9 +341,14 @@ def conditions(p):
 
 
 def decide(rows, timeout_ms=0):
-    if any(not (0 <= Q(r["loss"]) <= 1) for r in rows):
+    data = list(map(row,rows))
+    if any(not (0 <= r[-1] <= 1) for r in data):
         return {"status":"incompatible"}
-    reduced = reduce_rows(rows)
+    fast = rank_one_test(data)
+    if fast is not None:
+        return fast
+    import z3 as z
+    reduced = rref(data + [r for job in rows for r in forced_rows(job)],9)
     if reduced is None:
         return {"status":"incompatible"}
     piv, coeff = reduced
@@ -145,5 +393,5 @@ if __name__ == "__main__":
         if "expect" in job:
             require(job["expect"] == r["status"], job["name"])
         if "forced" in job:
-            require(r["status"] == "unique" and r["fidelity"] == z.RealVal(job["forced"]).sexpr(),
+            require(r["status"] == "unique" and r["fidelity"] == rational_text(Q(job["forced"])),
                     "unexpected forced value")
