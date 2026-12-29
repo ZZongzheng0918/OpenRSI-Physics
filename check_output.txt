@@ -1,0 +1,50 @@
+free radius exclusion through group size 13 PASS
+exact activation and rate inequalities PASS
+anisotropic film k 0.20 norm 9.26402 refinement 1.05e-13
+anisotropic film k 2.00 norm 3.493035 refinement 3.73e-14
+anisotropic film k 6.00 norm 0.005720362 refinement 1.35e-16
+anisotropic film k 15.00 norm 7.348585e-10 refinement 2.46e-21
+direct two-boundary check k 0.25 relative error 3.96e-15
+direct two-boundary check k 1.25 relative error 9.43e-15
+direct two-boundary check k 3.00 relative error 8.39e-14
+homogeneous coefficients
+[[ 0.445599435 -0.           0.         ]
+ [-0.           0.445599435  0.         ]
+ [-0.           0.           0.888888889]]
+max change of interface entries in GPa R^3 1.48e-12
+center self matrix in GPa R^3
+[[15.198883498 -0.           0.004199526]
+ [-0.          15.159058035  0.         ]
+ [ 0.004199526  0.          29.451889867]]
+self [0. 0. 0.] y+d 0.256912525  x+d 0.257414726 eV
+self [3. 0. 0.] y+d 0.256912525  x+d 0.257414726 eV
+pair [3. 0. 0.] yy -0.003768132 yx -0.000203438 eV
+self [0. 3. 0.] y+d 0.256912525  x+d 0.257414726 eV
+pair [0. 3. 0.] yy -0.008912152 yx -0.000255015 eV
+self [0.  0.  0.2] y+d 0.259132106  x+d 0.259640009 eV
+self [ 0.   0.  -0.2] y+d 0.259046320  x+d 0.259722471 eV
+self [2.4 1.8 0.1] y+d 0.257440957  x+d 0.257925488 eV
+pair [2.4 1.8 0.1] yy -0.005003871 yx -0.001990702 eV
+V nm^3 0.7655556024  h nm^3 0.0765555602  site density nm^-2 0.2173428747
+unrelaxed energy eV 0.5972777799
+T K, MPa, elementary Angstrom/s, cooperative Angstrom/s, benchmark fit where available
+600 50 1.107236e+10 1.835494e+08 -
+600 100 2.455118e+10 5.353389e+08 -
+600 130 3.497277e+10 9.479415e+08 -
+600 170 5.324477e+10 1.998121e+09 -
+600 200 7.160579e+10 3.483191e+09 -
+750 50 2.362786e+10 1.005587e+09 31.73043
+750 100 5.052137e+10 2.586318e+09 97.92523
+750 130 6.973783e+10 4.160168e+09 180.7578
+750 170 1.009058e+11 7.629816e+09 404.0648
+750 200 1.299384e+11 1.193565e+10 736.8278
+900 50 3.792917e+10 3.039103e+09 -
+900 100 7.948618e+10 7.268739e+09 -
+900 130 1.077898e+11 1.103068e+10 -
+900 170 1.514576e+11 1.853663e+10 -
+900 200 1.901101e+11 2.704271e+10 -
+130 MPa ratio elementary/benchmark 385808174
+predicted slope in MPa^-1 0.0073931955
+interval lower ratio for elementary law 910369.14
+interval lower ratio for pair law 407.24109
+PASS
