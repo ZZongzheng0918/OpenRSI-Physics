@@ -1,0 +1,6 @@
+Mie maximum complex coefficient error 8.705195874307574e-09
+Drude Mie maximum complex coefficient error 8.417472128008431e-08
+reciprocity, direct far-field, mirror-swap maximum errors 5.67393245150921e-16 4.263256414560601e-14 1.0054179711005418e-12
+minimum radiation covariance eigenvalue -2.2365818468341415e-16
+dilute normalized recoil and radiation -0.07404833166203312 1.333333390042599
+PASS
