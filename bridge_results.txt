@@ -1,0 +1,18 @@
+minor 8 1
+minor 16 1
+PASS exact quartic identity, energy row 1
+minor 8 1
+minor 16 1
+PASS exact quartic identity, energy row 2
+minor 8 1
+minor 16 1
+PASS exact quartic identity, energy row 3
+minor 8 1
+minor 16 1
+PASS exact quartic identity, energy row 4
+minor 8 1
+minor 16 1
+PASS exact quartic identity, energy row 5
+PASS multiplier 49/20 all 16 parameter vertices and six velocity tests each
+PASS multiplier 3 all 16 parameter vertices and six velocity tests each
+PASS: 25 energy and 192 multiplier polynomial comparisons

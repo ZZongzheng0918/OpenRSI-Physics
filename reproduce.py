@@ -5,8 +5,9 @@ import sys
 
 CHECKS = (
     'verify', 'model_check', 'endpoint_check', 'angle_check', 'trial_check',
-    'pure_check', 'pure_modes', 'return_check', 'return_velocity',
-    'ratio96_check', 'pure_el',
+    'pure_check', 'pure_modes', 'trial_energy_cal', 'trial_energy_rho',
+    'return_check', 'return_velocity',
+    'ratio96_check', 'pure_el', 'trial_energy_check',
 )
 
 def main():
@@ -15,7 +16,7 @@ def main():
         print('\n=== ' + check + '.py ===', flush=True)
         subprocess.run([sys.executable, '-I', '-B', str(root / (check + '.py'))],
                        cwd=str(root), check=True)
-    print('\nPASS: all eleven PC-91296 computational checks')
+    print('\nPASS: all 13 main PC-91296 checks and 1 supplementary check')
 
 if __name__ == '__main__':
     main()

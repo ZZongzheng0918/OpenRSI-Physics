@@ -7,6 +7,5 @@ parity mode size 1 1 28
 parity mode size 1 -1 28
 parity mode size 0 1 29
 parity mode size 0 -1 29
-amplitude, upper loss 0.078 0.0018119274797826978
-amplitude, upper loss 0.0795 0.0018126885524312273
-PASS: e > -.001813, kinetic ratio > .29, speed > .085
+upper loss, squared rho bound 0.0017849189657585906 0.00017190369556127822
+PASS: e > -.001785, kinetic ratio > .32, speed > .091

@@ -145,16 +145,19 @@ def scalars():
     ck=v.require
     aa,bb=R('.28583'),R('.05293')
     k,l=8*aa,8*bb
-    e,r=R('.000228'),R('.01703')
+    e,r=R('.000144'),R('.0135')
     pi=R(355,113)
     ck(R('.104')*R('1.0225')<R('.107') and R('.24')*R('1.0225')<R('.246'))
     ck(1-R('.26')**2/2==R('.9662'))
-    vs,vd=R('.457'),R('1.011')
-    for slope,scale,prefactor,limit in [(l,1,k,vs),(k,k,1,vd)]:
-        low=8*pi*(scale*R('.0795')+R('1.415')*r*prefactor/(1+k*k))**2
+    vs,vd=R('.430'),R('1.011')
+    ck(R('1.415')**2>2)
+    for slope,scale,prefactor,limit in [(l,1,1/(2*k),vs),(k,k,R(1,2),vd)]:
+        low=8*pi*(scale*R('.0795')+R('1.415')*r*prefactor)**2
         tail=256*(1+4*slope*slope)*e/(4*k*l-1)**2
         ck(low+tail<limit**2)
-    H=R('1.13')*(aa*aa*vs*vs+bb*bb*vd*vd)*4*106/333-(1+k*k)*R('.0685')**2/2
+    # The first-mode projection diagonalizes the area, not the squared norm.
+    mean=(1+k*k)*R('.0685')**2/2-(k-1/k)*R('.0795')*R('1.415')*r/2
+    H=R('1.13')*(aa*aa*vs*vs+bb*bb*vd*vd)*4*106/333-mean
     kinetic=H+R('.104')**2+R('.24')**2
     ck(kinetic<R('.0835'))
     G=R('.0835')/R('.96')*((R('.12')*vs/aa)**2+(R('.019')*vd/bb)**2)
@@ -162,9 +165,9 @@ def scalars():
     lin=(R('.248')*vd)**2+(R('.110')*vs)**2
     ck(lin<R('.256')**2)
     ck(pi/4*R('.104')**2<R('.093')**2)
-    ck(e<R('.0151')**2)
-    cap=r*r+e*(R('.85')+1/(2*aa))+R('.0151')*(R('.256')+R('.122')+R('.12')*R('.093'))
-    ck(cap<R('.083')**2)
+    ck(e<=R('.012')**2)
+    cap=r*r+e*(R('.85')+1/(2*aa))+R('.012')*(R('.256')+R('.122')+R('.12')*R('.093'))
+    ck(cap<R('.073')**2)
     print('Euler-Lagrange scalar inequalities pass, bound on r2^2',float(cap))
 
 if __name__=='__main__':

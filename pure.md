@@ -16,15 +16,15 @@ $$
 Both errors have mean zero. With $\rho=\sqrt{E/\tau}$,
 $$
  |\bar z|\le\rho,\qquad
- \|e_s\|_\infty<0.954\rho,\quad
- \|e_d\|_\infty<3.22\rho .
+ \|e_s\|_\infty<0.86\rho,\quad
+ \|e_d\|_\infty<3.29\rho .
 $$
-The differences $e_i(t)-e_i(t+\tau/2)$ are bounded by $1.30\rho$ and $3.53\rho$, respectively. The following two rows use distinct upper bounds on the **full** cost. The second row can be used whenever the tighter cost bound is independently available.
+The differences $e_i(t)-e_i(t+\tau/2)$ are bounded by $1.00\rho$ and $3.78\rho$, respectively. The following two rows use distinct upper bounds on the **full** cost. The second row can be used whenever the tighter cost bound is independently available.
 
-| Cost below | $\rho$ below | $-\Gamma$ between | $S$ between | $|s|$ below | $|d|$ below |
+| Cost below | $\rho$ below | $-\Gamma$ between | $S$ between | $\lvert s\rvert$ below | $\lvert d\rvert$ below |
 |---|---:|---|---|---:|---:|
-| 0.02763 | 0.03083 | 0.03436 and 0.04606 | 0.060 and 0.0815 | 0.125 | 0.291 |
-| 0.026935 | 0.01703 | 0.03629 and 0.04490 | 0.0685 and 0.0795 | 0.104 | 0.240 |
+| 0.02763 | 0.03083 | 0.03436 and 0.04606 | 0.060 and 0.0815 | 0.125 | 0.294 |
+| 0.026935 | 0.0166 | 0.03629 and 0.04490 | 0.0685 and 0.0795 | 0.104 | 0.240 |
 
 ## Four pointwise inequalities integrated around the stroke
 
@@ -91,22 +91,56 @@ Use the convention $\operatorname{Re}(A_n e^{8int})$ for the positive-frequency 
 $$
  u_n=s_n+inl d_n,\qquad w_n=d_n-ink s_n .
 $$
-At $n=1$ project $(s_1,d_1)$ orthogonally onto $(1,ik)$, obtaining the multiplier $Se^{i\phi}$. The residual pair is $(ik,1)w_1/(1+k^2)$. For $n\ge2$ invert the system with determinant $1-n^2kl$. By Cauchy–Schwarz and Parseval the squared error bounds in units of $\rho^2$ are
+At $n=1$ use the decomposition diagonalizing the signed area. Set
 $$
- \frac{2k^2}{(1+k^2)^2}
-   +2\sum_{n\ge2}\frac{1+n^2l^2}{(1-n^2kl)^2},\qquad
- \frac{2}{(1+k^2)^2}
-   +2\sum_{n\ge2}\frac{1+n^2k^2}{(1-n^2kl)^2}.
+ c_1=Se^{i\phi}=\tfrac12(s_1-i d_1/k),\qquad w_1=d_1-ik s_1 .
 $$
-For opposite times retain only odd indices and multiply by four. To include the mean in the pointwise estimate add one to the corresponding squared bound before taking the square root. The tail after $N=400$ for slope $h=l$ or $k$ is at most $2(h^2+N^{-2})/[N(kl-N^{-2})^2]$. [pure_modes.py](pure_modes.py) verifies the bounds in rational arithmetic. The case $E=0$ would make both components vanish since $kl\ne1$ and $kl>1/2$, contrary to the target.
+Then
+$$
+ s_1=c_1+iw_1/(2k),\qquad d_1=ikc_1+w_1/2 .
+$$
+In particular
+$$
+ \operatorname{Im}(\overline{s_1}d_1)=k S^2-\frac{|w_1|^2}{4k},\qquad
+ |s_1|^2+|d_1|^2=(1+k^2)S^2+\frac{1+1/k^2}{4}|w_1|^2+
+ (k-1/k)\operatorname{Im}(\overline{c_1}w_1). \tag{2}
+$$
+These are different quadratic forms. The cross term in the second identity must be retained in the [energy estimate](pure_el.md). [pure_modes.py](pure_modes.py) checks both identities and reconstruction on the determining grid $\{-1,0,1\}^4$ of the real and imaginary parts of $s_1,d_1$. Both sides have degree at most two in each variable.
 
-The first frequency contributes
-$\pi[k S^2-k|w_1|^2/(1+k^2)^2]$ to $-\Gamma$. For $n\ge2$ the contribution to $-\Gamma$ is at most
+For $n\ge2$ invert the system with determinant $1-n^2kl$. By Cauchy–Schwarz and Parseval the squared error bounds excluding the means, in units of $\rho^2$, are
+$$
+ \frac1{2k^2}+2\sum_{n\ge2}\frac{1+n^2l^2}{(1-n^2kl)^2}<.86^2<.74,\qquad
+ \frac12+2\sum_{n\ge2}\frac{1+n^2k^2}{(1-n^2kl)^2}<10.8.
+$$
+Here a real harmonic of complex amplitude $A$ has mean square $|A|^2/2$. For opposite times retain only odd indices and multiply by four. Including the mean adds one to the corresponding squared bound. The tail after $N=400$ for slope $h=l$ or $k$ is at most $2(h^2+N^{-2})/[N(kl-N^{-2})^2]$, by summing $1/n^2$ using its integral. The script checks these bounds by exact rational arithmetic. The case $E=0$ would force both components to vanish since $1/2<kl<1$, contrary to the target.
+
+The first frequency contributes $\pi\operatorname{Im}(\overline{s_1}d_1)$ to $-\Gamma$. Its negative correction in (2) costs at most $2/k$ times the energy of that frequency because $E_1\ge\tau|w_1|^2/2$. For $n\ge2$ the contribution to $-\Gamma$ is at most
 $$
  \frac{8n}{2(\sqrt{(1+n^2k^2)(1+n^2l^2)}-n(k+l))}
 $$
-times that frequency's contribution to $E$, by the arithmetic-geometric mean inequality on the two squared amplitudes in $E$. This factor decreases for $n\ge2$ since $n^{-2}+(kl)^2 n^2$ increases there. Its value at two is below $11.2$. In the reverse direction use $E\ge2(a+b)\Gamma$ separately on those modes. With $|w_1|^2\le 2E/\tau$, this gives
+times that frequency's contribution to $E$, by the arithmetic-geometric mean inequality on the two squared amplitudes. This factor decreases for $n\ge2$ since $n^{-2}+(kl)^2 n^2$ increases there. Its value at two is below $11.2$. In the reverse direction use $E_n\ge2(a+b)\Gamma_n$ separately on those modes. As $\max\{2/k,1/(2(a+b))\}<1.5$, adding the disjoint energy contributions gives
 $$
- \pi k S^2-2E\le-\Gamma\le\pi k S^2+11.2E .
+ \pi k S^2-1.5E\le-\Gamma\le\pi k S^2+11.2E .\tag{3}
 $$
-Substitution of (1) gives the two rows claimed above. These conditions alone do not exclude every purely translating minimizer.
+
+First use only (1), hence $E\le(J_h-.013315)/.67$, to derive the two area and $S$ ranges in the table. For example the tighter row uses
+$(.02-.026935/2)/.18\le-\Gamma\le .026935/.60$ and (3).
+
+## First improvement using the retained quartic
+
+For $Q_q(z)=qs^2+d^2$, $1\le q\le5.4$, and half-period average $\langle\cdot\rangle$, Parseval and weighted Cauchy–Schwarz applied to $2c_1=s_1-i d_1/k$ give
+$$
+ \langle Q_q(z)\rangle\ge (q|s_1|^2+|d_1|^2)/2
+ \ge 2q k^2 S^2/(q+k^2) .
+$$
+Moreover $\sqrt{Q_q(z)}\le(1+\sqrt q\,\epsilon)\sqrt{Q_q(\hat z)}$ by the arctangent bound. Jensen's inequality therefore gives
+$$
+ \langle Q_q(\hat z)^2\rangle\ge
+ .9998\,[2q k^2 S^2/(q+k^2)]^2 . \tag{4}
+$$
+For $q=5$ use the retained coefficient $.02$ in the second polynomial proof of (1). It implies
+$$
+ .67\rho^2\le (J_h-.013315)/\tau
+ -.02\cdot.9998[10 k^2 S^2/(5+k^2)]^2 .
+$$
+Use the already obtained lower bounds for $S$. This proves the displayed $\rho$ bounds, in particular $\rho<.0166$ in the tighter row. Finally use $|s|\le S+\sqrt{1.74}\rho$ and $|d|\le kS+\sqrt{11.8}\rho$. The [mode output](modes_results.txt) includes both stages. The tighter row now gives access to the [second calibration](trial_energy_rho.md).

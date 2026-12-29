@@ -1,35 +1,35 @@
 # Uniform velocity defect for a repeated stationary stroke
 
-**Claim.** Use [the pure-translation estimates](pure.md) at full cost below $0.026935$, on the half-period $[0,\tau]$, $\tau=\pi/4$. Suppose $DJ+\lambda D x(T)=0$ with $2.2\le\lambda\le3.3$. Assume throughout that
+**Claim.** Use [the pure-translation estimates](pure.md) and [the second calibration](trial_energy_rho.md) at full cost below $0.026935$, on the half-period $[0,\tau]$, $\tau=\pi/4$. Suppose $DJ+\lambda D x(T)=0$ with $2.2\le\lambda\le3.3$. Assume throughout that
 $$
  |s|\le.104,\quad |d|\le.240,\quad s^2+(d/2.324)^2\le.112^2,\quad
  |\theta|\le.26,\quad |y|\le.09 .
 $$
 Here $y$ is the physical midpoint's lateral displacement. Then
 $$
- \boxed{\ \|d-.28583\dot s\|_\infty<.083\ } .
+ \boxed{\ \|d-.28583\dot s\|_\infty<.073\ } .
 $$
 The multiplier convention uses the original full cost and the signed **physical** horizontal displacement. All decimals denote exact rationals.
 
 ## 1. Derivative norms from the calibrated residual
 
-Write $a=.28583$, $b=.05293$, $k=8a$, $l=8b$, $r_1=s+b\dot d$, $r_2=d-a\dot s$. From [pure.md](pure.md),
+Write $a=.28583$, $b=.05293$, $k=8a$, $l=8b$, $r_1=s+b\dot d$, $r_2=d-a\dot s$. All $L^2$ norms in this lemma use the unnormalized integral. From [pure.md](pure.md) and [the second calibration](trial_energy_rho.md),
 $$
- E=\int (r_1^2+r_2^2)<.000228,\quad
- \rho=\sqrt{E/\tau}<.01703,\qquad .0685<S<.0795.
+ E=\int (r_1^2+r_2^2)<.000144,\quad
+ \rho=\sqrt{E/\tau}<.0135,\qquad .0685<S<.0795.
 $$
-The first harmonic of $s,d$ has absolute coefficient at most $S+\sqrt2\rho k/(1+k^2)$ and $kS+\sqrt2\rho/(1+k^2)$ respectively. At $n\ge2$, the Fourier inversion there shows that the squared velocity norm of each component, divided by the residual energy in that mode, is bounded by
+The first harmonic of $s,d$ has absolute coefficient at most $S+\sqrt2\rho/(2k)$ and $kS+\sqrt2\rho/2$ respectively. At $n\ge2$, the Fourier inversion there shows that the squared velocity norm of each component, divided by the residual energy in that mode, is bounded by
 $$
  (8n)^2(1+n^2 h^2)/(n^2kl-1)^2,\qquad h=l,\ k
 $$
 respectively. This decreases with $n$, by dividing numerator and denominator by $n^4$. Thus
 $$
- \|\dot s\|_2<.457,\qquad \|\dot d\|_2<1.011.
+ \|\dot s\|_2<.430,\qquad \|\dot d\|_2<1.011.
  \tag{1}
 $$
 For instance the squared bound for $\dot s$ follows from
-$8\pi(.0795+1.415\cdot.01703\,k/(1+k^2))^2+
- 256(1+4l^2)\cdot.000228/(4kl-1)^2$.
+$8\pi(.0795+1.415\cdot.0135/(2k))^2+
+ 256(1+4l^2)\cdot.000144/(4kl-1)^2$.
 These two estimates require no multiplier hypothesis.
 
 ## 2. Euler–Lagrange equation and cancellation
@@ -91,26 +91,30 @@ Interval endpoints are integers in units of $10^{-12}$, with outward rounding fo
 
 ## 4. Energy and a periodic variation estimate
 
-The squared norm of the first-harmonic pair is at least $\tau(1+k^2)S^2/2$ by orthogonality. Hence the constant energy obeys
+By (2) of [pure.md](pure.md), the average squared norm contributed by the first harmonic is at least
+$$
+ L_*=(1+k^2)(.0685)^2/2-
+          (k-1/k)(.0795)(1.415)(.0135)/2.
+$$
+Here the mixed term has been bounded below using $|w_1|\le\sqrt 2\,\rho$. The other modes contribute nonnegatively. Therefore the constant energy obeys
 $$
  v^TMv-|z|^2\le
- 1.13(a^2\cdot.457^2+b^2\cdot1.011^2)/\tau
- -(1+k^2)\cdot.0685^2/2.
+ 1.13(a^2\cdot.430^2+b^2\cdot1.011^2)/\tau-L_* .
 $$
 Adding $.104^2+.240^2$ gives $v^TMv<.0835$ pointwise. By (3) and weighted Cauchy–Schwarz,
 $$
  \|G\|_2^2\le
  \frac{.0835}{.96}
- \left[\left(\frac{.12\cdot.457}{a}\right)^2+
+ \left[\left(\frac{.12\cdot.430}{a}\right)^2+
        \left(\frac{.019\cdot1.011}{b}\right)^2\right]
  <.122^2 .
 $$
 Indeed square the diagonal majorant by pairing $(a\dot s,b\dot d)$ with $(.12\dot s/a,.019\dot d/b)$. Similarly $\|c_s\dot s+c_d\dot d\|_2<.256$ and $\|s\|_2<.093$.
 
-For a periodic scalar function the maximum minus the minimum is at most half the total variation. Apply this to $r_2^2$ and bound its minimum by its average. Using (2), $\int |r_1r_2|\le E/2$, and $\|r_2\|_2\le\sqrt E<.0151$ gives
+For a periodic scalar function the maximum minus the minimum is at most half the total variation. Apply this to $r_2^2$ and bound its minimum by its average. Using (2), $\int |r_1r_2|\le E/2$, and $\|r_2\|_2\le\sqrt E<.012$ gives
 $$
  \max r_2^2\le \rho^2+\int |r_2\dot r_2|
- \ \le\ .01703^2+.000228\left(.85+\frac1{2a}\right)
-     +.0151(.256+.122+.12\cdot.093)<.083^2 .
+ \ \le\ .0135^2+.000144\left(.85+\frac1{2a}\right)
+     +.012(.256+.122+.12\cdot.093)<.073^2 .
 $$
 This completes the uniform estimate. The script checks the scalar comparisons with rational arithmetic using $333/106<\pi<355/113$.

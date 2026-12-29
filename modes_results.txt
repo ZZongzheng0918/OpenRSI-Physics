@@ -1,0 +1,8 @@
+PASS: first harmonic reconstruction, area and norm identities on a determining grid
+s step 1 squared error sum before shift factor < 0.7320912672652932
+s step 2 squared error sum before shift factor < 0.23810258983182733
+d step 1 squared error sum before shift factor < 10.794267720265804
+d step 2 squared error sum before shift factor < 3.558383848281088
+cost ceiling 0.02763 initial E < 0.0007462686567164179 Jensen rho^2 < 0.0009400969479821907 rho < 0.03083
+cost ceiling 0.026935 initial E < 0.00022761194029850747 Jensen rho^2 < 0.00027264185593872464 rho < 0.0166
+PASS

@@ -1,2 +1,2 @@
-Euler-Lagrange scalar inequalities pass, bound on r2^2 0.00675897537041948
+Euler-Lagrange scalar inequalities pass, bound on r2^2 0.0052264679813175665
 Euler-Lagrange coefficient leaves 4562

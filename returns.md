@@ -1,6 +1,6 @@
 # A short cluster of heading returns forces a large residual
 
-Work by contradiction with a common minimizer and use the [endpoint](endpoint.md), [phase](phase.md), [trial](trial.md) and [pure translation](pure.md) results. All times below are on a circle of circumference $\tau=\pi/4$. The first half is a pure horizontal translation, so the lateral coordinate $y$ and lifted heading $\theta$ are periodic. Every zero of $\theta$ is a zero of $y$. There are finitely many such times, including zero.
+Work by contradiction with a common minimizer and use the [endpoint](endpoint.md), [phase](phase.md), [trial](trial.md) and [pure translation](pure.md) and [second calibration](trial_energy_rho.md) results. All times below are on a circle of circumference $\tau=\pi/4$. The first half is a pure horizontal translation, so the lateral coordinate $y$ and lifted heading $\theta$ are periodic. Every zero of $\theta$ is a zero of $y$. There are finitely many such times, including zero.
 
 **Claim.** The return times fit in an arc shorter than $.11\tau$. There exists a time at which
 $$
@@ -10,10 +10,10 @@ We first prove the first three assertions at the same time. The final step uses 
 
 ## 1. A circular variable
 
-Put $a=.28583,\ b=.05293,\ K=\sqrt{a/b},\ \omega=1/\sqrt{ab}$ so $2.323<K<2.324$ and $8<\omega<8.131$. Write $\zeta=s+i d/K$ and use normalized RMS norms unless an integral is written. The residual estimate of [pure.md](pure.md) gives
+Put $a=.28583,\ b=.05293,\ K=\sqrt{a/b},\ \omega=1/\sqrt{ab}$ so $2.323<K<2.324$ and $8<\omega<8.131$. Write $\zeta=s+i d/K$ and use normalized RMS norms unless an integral is written. The residual estimate of [the second calibration](trial_energy_rho.md) gives
 $$
  \|\dot\zeta+i\omega\zeta\|_2\le\omega\rho,\qquad
- \rho<.01703,\qquad E<.000228 .
+ \rho<.0135,\qquad E<.000144 .
 $$
 Indeed the two components are $-(d-a\dot s)/a$ and $\omega(s+b\dot d)$, with $1/a<\omega$. Expand $\zeta=\sum Z_n e^{-8int}$. Then
 $$
@@ -26,7 +26,7 @@ $$
  .0659<|Z_1|<.079,\quad \|\zeta\|_2<.081,\quad
  \|\zeta\|_\infty<.079+\pi(.0176)/\sqrt3<.112 .
 $$
-For the last bound apply Cauchy–Schwarz with the preceding weights. In particular $\|\dot\zeta\|_2<8.131(.081+.01703)$. For an arc of length $u\tau$ with $.11\le u\le.5$, its length in the $\zeta$ plane satisfies
+For the last bound apply Cauchy–Schwarz with the preceding weights. In particular $\|\dot\zeta\|_2<8.131(.081+.0135)$. For an arc of length $u\tau$ with $.11\le u\le.5$, its length in the $\zeta$ plane satisfies
 $$
  M=\int_{\rm arc}|\dot\zeta|
  \le8.131(.112\tau u+\sqrt{\tau u E}) <1.05u . \tag{1}
@@ -91,15 +91,11 @@ $$
 $$
 where $e$ includes the mean. We show that at some point with $\theta\ge0$ one has $d<-.099$.
 
-If the first harmonic minimum already has $\theta\ge0$, use $|e|\le\sqrt{11.35}\rho$. Otherwise take a closed arc of length $.11\tau$ containing the cluster and the minimum in its interior, with nonnegative heading at both ends. Let $w,1-w$ be the linear interpolation weights of that minimum between the ends. The weighted average of the two negative sine terms is at most
+Let $t_*$ minimize the pure sine term. If $\theta(t_*)\ge0$, take $t=t_*$. Otherwise the negative component containing $t_*$ has length less than $.11\tau$, since outside the cluster the heading is positive. Its nearest endpoint $t$ has $\theta(t)=0$ and circular distance less than $.055\tau$ from $t_*$. In either case the phase difference is at most $.11\pi$. Including the mean, the error satisfies $|e|\le\sqrt{11.8}\rho$. Consequently
 $$
- -k(.0685)\big[1-2(.11\pi)^2w(1-w)\big]
+ d(t)\le -k(.0685)(1-(.11\pi)^2/2)+3.436(.0135)<-.099 .
 $$
-by the quadratic cosine bound. In the weighted average of the errors, the squared norm of the evaluation on harmonic $n$ is multiplied by $1-4w(1-w)\sin^2(.11\pi n)$. From the Fourier calculation in pure.md, using just $n=2,3,4$ to lower bound the improvement, we have
-$$
- \sum_{n=2}^4\frac{2(1+k^2 n^2)}{(1-n^2 k (8b))^2}\sin^2(.11\pi n)>4.
-$$
-The error is therefore at most $\rho\sqrt{11.35-16w(1-w)}$. The tangent-line upper bound on the square root at $11.35$ shows that the sum of these upper bounds is at most its value at $w(1-w)=0$, below $-.099$. Take the smaller endpoint value.
+The [scalar checks](return_check.py) bound the square root and evaluate the comparison using $\pi<355/113$.
 
 At that point $\Phi\ge .515(.099)$. Hence $\Phi>.0477$ everywhere. If the heading takes negative values, take one negative component. Since $y$ vanishes at both ends, an interior point has $\dot y=0$. Otherwise any zero of the heading is a contact and has $\dot y=0$ by the order-of-contact lemma in [the phase argument](phase.md#order-of-a-heading-return). In either case $\theta\le0$, $\eta<-.0477$, giving $d<-.089$ and $|\theta|<.531(.240)-.0477<.080$. Reflection reverses all three signs together.
 

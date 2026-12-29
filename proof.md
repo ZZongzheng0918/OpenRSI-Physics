@@ -47,7 +47,7 @@ The exact tests below prove (1) for these choices.
 | Domain | $W$ listed as $W_{11},W_{12},W_{22}$ | $\lambda$ |
 |---|---|---|
 | All shapes | $11,-3,17$ | $13/10$ |
-| $|a|,|b|\le1/2$ | $4,-1,14$ | $2$ |
+| $\lvert a\rvert,\lvert b\rvert\le1/2$ | $4,-1,14$ | $2$ |
 
 No initial amplitude bound is assumed in the first line. Integrate from $t-\tau$ to $t$, using periodicity and cost $J/2$ on that interval. This gives
 $$

@@ -33,7 +33,13 @@ $$
  a=.28583,\qquad b=.05293,\quad
  r_1=s+b\dot d,\qquad r_2=d-a\dot s,\quad E=\int(r_1^2+r_2^2).
 $$
-The [four integral inequalities and Fourier estimates](pure.md) force $x_h=-.005$, $E<.000228$, $|s|<.104$, $|d|<.240$. They also give $.03629<-\int s\dot d<.04490$ and a lower bound $.0685$ for the projected first harmonic. These estimates allow every Fourier mode. All uses of the tighter row in that lemma follow from the repeated trial in §1.
+The [four integral inequalities and Fourier estimates](pure.md) force $x_h=-.005$, $E<.000228$ initially, $|s|<.104$, $|d|<.240$. They also give $.03629<-\int s\dot d<.04490$ and a lower bound $.0685$ for the projected first harmonic. These estimates allow every Fourier mode. All uses of the tighter row in that lemma follow from the repeated trial in §1.
+
+More precisely, for the first Fourier coefficients we use $c_1=(s_1-i d_1/k)/2$ and $S=|c_1|$ with $k=8a$. This splits the signed area exactly. The squared Euclidean norm retains the mixed term in [equation (2)](pure.md). The first calibrated quartic and weighted Cauchy–Schwarz give $\rho=\sqrt{E/\tau}<.0166$ and hence the small shape box. The [second calibration](trial_energy_rho.md) is now valid on that box. It yields
+$$
+ \rho<.0135,\qquad E<.000144,\qquad .0694<S<.0795 .
+$$
+These are the bounds used in the remainder of the argument. Neither calibration assumes an Euler–Lagrange multiplier bound.
 
 [The return lemma, §§1–2](returns.md) controls the whole shape by $|s+i d/\sqrt{a/b}|<.112$. The heading after subtracting $2\arctan(7(p-q)/27)$, where $p,q$ are the joint half-angle tangents, has oscillation less than $.00325$. This yields $|\theta|<.26$ and $|y|<.09$ without any multiplier estimate.
 
@@ -41,7 +47,7 @@ The [four integral inequalities and Fourier estimates](pure.md) force $x_h=-.005
 $$
                          \max |r_2|>.085 . \tag{I}
 $$
-Here is how the zero set enters. A pair of heading returns has equal lateral positions. The integrated rotated connection then bounds the shape chord by a quantity smaller than the first-harmonic chord minus the entire allowable Fourier tail, for separations from $.11\tau$ to $\tau/2$. All returns must lie in a single shorter arc. Reflection of all joint angles if needed makes the heading positive outside that arc. Interpolating the two ends of a covering arc, with the Fourier tail estimated for their **weighted average**, gives a point with $\theta\ge0$ and $d<-.099$. The small oscillation bound therefore forces the corrected heading to exceed $.0477$ everywhere. Rolle's theorem on a negative component, or the contact conclusion in §2 when there is none, gives a point with $\dot y=0,\ \theta\le0$. The connection at this point and the constant energy give (I).
+Here is how the zero set enters. A pair of heading returns has equal lateral positions. The integrated rotated connection then bounds the shape chord by a quantity smaller than the first-harmonic chord minus the entire allowable Fourier tail, for separations from $.11\tau$ to $\tau/2$. All returns must lie in a single shorter arc. Reflection of all joint angles if needed makes the heading positive outside that arc. At the minimum of the principal sine wave or at the nearest endpoint of its negative-heading component, the full error estimate gives a point with $\theta\ge0$ and $d<-.099$. The small oscillation bound therefore forces the corrected heading to exceed $.0477$ everywhere. Rolle's theorem on a negative component, or the contact conclusion in §2 when there is none, gives a point with $\dot y=0,\ \theta\le0$. The connection at this point and the constant energy give (I).
 
 ## 4. An incompatible bound from stationarity
 
@@ -50,11 +56,11 @@ Here is how the zero set enters. A pair of heading returns has equal lateral pos
 In particular $\lambda\in[2.2,3.3]$, and $\sqrt{a/b}<2.324$ gives $s^2+(d/2.324)^2<.112^2$. Thus every hypothesis of the [Euler–Lagrange estimate](pure_el.md) holds. Eliminating the accelerations isolates $-r_1/a$ in $\dot r_2$. Bounding the remaining terms by the kinetic energy and integrating the variation of $r_2^2$ around the circle gives
 $$
  \max r_2^2
- \le .01703^2+.000228(.85+1/(2a))+.0151(.256+.122+.12\cdot.093)
- <.083^2 . \tag{II}
+ \le .0135^2+.000144(.85+1/(2a))+.012(.256+.122+.12\cdot.093)
+ <.073^2 . \tag{II}
 $$
 This contradicts (I). There is no common minimizer. Existence in §1 now proves the strict inequality at the fixed target. No estimate of the difference between the two trial energies enters the comparison.
 
 ## Verification
 
-The [replay guide](README.md) maps all eleven computations to the proof. The interval Taylor proof certifies feasibility. The remaining checks use integers, rationals or integer intervals with outward rounding. The analytic arguments, including existence and the implications of the certificates, require mathematical review.
+The [replay guide](README.md) maps all thirteen main computations to the proof. The interval Taylor proof certifies feasibility. The remaining checks use integers, rationals or integer intervals with outward rounding. The runner also checks the [supplementary nonvanishing argument](trial_energy.md), which is unnecessary for the contradiction. The analytic arguments, including existence and the implications of the certificates, require mathematical review.

@@ -34,6 +34,7 @@ def kinetic():
         print('kinetic',n,walk([[h.get((i,j),0) for j in range(n+1)]for i in range(n+1)],-tol,tol,-tol,tol))
 
 def pos(M):
+    require(all(M[i][j]==M[j][i] and isinstance(M[i][j],R) for i in range(len(M)) for j in range(len(M))))
     for i in range(len(M)):
         if M[i][i]<=0:raise ArithmeticError((i,float(M[i][i])))
         for j in range(i+1,len(M)):
@@ -47,7 +48,7 @@ def pos(M):
 wt=[R(1),R('.52'),R('.25'),R('.11'),R('.05')]
 nf=20
 mul=R(3)
-G=R('.234')
+G=R('.241')
 def W(n):return wt[abs(n)//2] if abs(n)<=8 and n%2==0 else R(0)
 def spectral():
     # Trigonometric polynomial as a polynomial in cos(2 phi).
@@ -74,8 +75,8 @@ def spectral():
                     else:
                         out+=mul*n*(k+l)*mode/2
                 if n==j==1:
-                    v1=[1,-mode*k]
-                    out+=(G if mode==1 else 50)*v1[c]*v1[d]/(1+k*k)**2
+                    v1=[R(1),-mode/k]
+                    out+=(G if mode==1 else 50)*v1[c]*v1[d]/4
                 return out
             print('parity mode size',start,mode,pos([[entry(i,j) for j in V]for i in V]))
 
@@ -88,22 +89,25 @@ def upper_metric():
         print('upper metric',n,v.certify(pol.t,n,R('.15')))
 
 def scalars():
-    from trial_energy_rho import update
-    S0,S1,S2=R('.0694'),R('.078'),R('.0795')
-    r,t=R('.01383'),R('.01138')
+    S0,S2=R('.0694'),R('.0795')
+    q=R('5.4')
+    coeff=2*q*k*k/(q+k*k)
+    budget=(R('.026934313')/2-R('.013315'))*4*106/333
+    b2=R('.119976')*coeff**2
+    def bound2(S):return (budget-b2*S**4)/R('.67')
     require(sum(2*x for x in wt)-1<3)
-    require(2*G*S0>3*R('.119976')/R('.67')*(R('5.4')+k*k)**2*S2**3)
-    require(update(S1,r)<t*t)
-    for S,w in [(S1,r),(S2,t)]:
-        A=G*S*S+3*update(S,w)
-        require(A<R('.001813'))
-        print('amplitude, upper loss',float(S),float(A))
-    h=R('1.475')
-    require(h*h>max(R('1.91'),R('11.35')/(k*k)))
-    require(S0-h*r>R('.049'))
-    require(G*S0**2+3*r*r<R('.71')*(S0-h*r)**2)
-    require(R('1.36')*R('.29')*(S0-h*r)**2>R('.085')**2*R('.36')**2)
-    print('PASS: e > -.001813, kinetic ratio > .29, speed > .085')
+    require(2*G>12*b2*S2*S2/R('.67'))
+    r=R('.01312')
+    require(bound2(S0)<r*r)
+    loss=G*S2*S2+3*bound2(S2)
+    require(loss<R('.001785'))
+    print('upper loss, squared rho bound',float(loss),float(bound2(S0)))
+    h=R('1.503')
+    require(h*h>max(R('1.74'),R('11.8')/(k*k)))
+    require(S0-h*r>R('.04968'))
+    require(G*S0**2+3*r*r<R('.68')*(S0-h*r)**2)
+    require(R('1.36')*R('.32')*R('.04968')**2>R('.091')**2*R('.36')**2)
+    print('PASS: e > -.001785, kinetic ratio > .32, speed > .091')
 
 if __name__=='__main__':
     kinetic()

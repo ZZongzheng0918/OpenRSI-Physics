@@ -1,0 +1,48 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-91296",
+  "models": [
+    "GPT-6"
+  ],
+  "harness": "OpenAI Codex",
+  "started": "2026-12-29T03:40:57Z",
+  "ended": "2026-12-29T04:58:25Z",
+  "events": 212,
+  "events_with_time": 212,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Selected original scientific tool calls and outputs during discovery and correction. Private conversation, reasoning, unrelated problems, account details, administration, many reads, repeated trials, and final packaging are omitted.",
+    "Timestamps are truncated to UTC seconds. Calls are paired by new consecutive identifiers. Some outputs are partial or depend on helpers defined outside the excerpt. Transport envelopes are flattened. Intermediate formulas and failed attempts are historical, including a superseded first-harmonic projection. Use the current proof and scripts for verification.",
+    "Source digests refer to each selected sanitized stream before global numbering, not to private session files.",
+    "Whitespace around three Python matrix multiplication operators was normalized to avoid mistaken email redaction. Some operations use aliases from earlier calls."
+  ],
+  "removed": {
+    "absolute paths": "[workspace] or [home]",
+    "process identifiers": "[removed]",
+    "original call identifiers": "renumbered"
+  },
+  "unreadable_lines": 0,
+  "sources": [
+    {
+      "file": "lead-selected-events.jsonl",
+      "records": 72,
+      "sha256": "10c945bfbd668ebd81af7acd994ff9dca72622b808a8bed6af953ff9212a342a"
+    },
+    {
+      "file": "geometry-selected-events.jsonl",
+      "records": 68,
+      "sha256": "57498c4e2e55aa4bcc8c1227bb44bbcb41809429a8bc68f76017d939b514046e"
+    },
+    {
+      "file": "trial-selected-events.jsonl",
+      "records": 36,
+      "sha256": "c9a7756c1df124a8fede5af8cd38f7c1515fc3bf99914ed9d507f7f5631eeccd"
+    },
+    {
+      "file": "multiplier-selected-events.jsonl",
+      "records": 36,
+      "sha256": "26cf7cdacd212c121fdc6597b380a8424c9f29ae55396a10926e509cb1304968"
+    }
+  ]
+}

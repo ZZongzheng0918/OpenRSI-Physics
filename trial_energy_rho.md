@@ -3,14 +3,14 @@
 Assume equality of the optima at the [fixed target](https://github.com/OpenRSI-Foundation/physics-commons/issues/11659) and choose a common minimizer. In the notation of [pure.md](pure.md),
 
 $$
- \boxed{\rho<0.01383,\qquad S>0.06940.}
+ \boxed{\rho<0.0135,\qquad E<.000144,\qquad S>0.06940.}
 $$
 
-We use only the weaker consequence $J<0.026934313$ of [the verified trials](trial.md). All other inputs are inequalities in [pure.md](pure.md) and [phase.md](phase.md).
+We use only the weaker consequence $J<0.026935$ of [the verified trials](trial.md). All other inputs are inequalities in [pure.md](pure.md) and [phase.md](phase.md).
 
 ## 1. A tighter calibration
 
-Take the second row of the necessary bounds in [pure.md](pure.md). The fundamental term of $s\pm d$ has amplitude $S\sqrt{1+k^2}<2.50\cdot0.0795$. Including the means, the two component error bounds are $\sqrt{1.91}\rho$ and $\sqrt{11.35}\rho$. Their sum plus the fundamental amplitude is below 0.28 at $\rho=0.01703$. Therefore $p=\tan((s+d)/2)$ and $q=\tan((s-d)/2)$ have absolute values below 0.15. The inequalities $|s|<0.104$ and $|d|<0.240$ give
+Take the second row of the necessary bounds in [pure.md](pure.md). The fundamental term of $s\pm d$ has amplitude $S\sqrt{1+k^2}<2.50\cdot0.0795$. Including the means, the two component error bounds are $\sqrt{1.74}\rho$ and $\sqrt{11.8}\rho$. Their sum plus the fundamental amplitude is below 0.28 at $\rho=0.0166$. Therefore $p=\tan((s+d)/2)$ and $q=\tan((s-d)/2)$ have absolute values below 0.15. The inequalities $|s|<0.104$ and $|d|<0.240$ give
 
 $$
  |p+q|<0.11,\qquad |p-q|<0.25 .
@@ -47,37 +47,17 @@ $$
  \langle Q(\hat z)^2\rangle\ge0.9998\langle Q(z)\rangle^2 .
 $$
 
-The last inequality uses Jensen. In the Fourier convention of [pure.md](pure.md), after rotating the origin of integration to make the fundamental projection real, the first coefficients are
-
+The last inequality uses Jensen. Apply (4) of [the area lemma](pure.md) with $q=5.4$ and $S>.0685$. Substitution into (1) gives directly
 $$
- s_1=S+\frac{ik w_1}{1+k^2},\qquad
- d_1=ikS+\frac{w_1}{1+k^2}.
+ .67\rho^2<
+ \frac{.026935/2-.013315}{\tau}
+ -.12\cdot.9998\left(\frac{10.8 k^2(.0685)^2}{5.4+k^2}\right)^2 .
 $$
-
-Here the coefficient $w_1$ is taken with the same time shift. This is a Fourier-coordinate choice inside averages and leaves the original pose constraint untouched. By Parseval $|w_1|\le\sqrt2\,\rho$. Dropping the nonnegative squares of the errors and all other Fourier contributions gives
-
+[The scalar verifier](trial_energy_rho.py) uses $333/106<\pi<355/113$. It proves $\rho<.0135$ and $E=\tau\rho^2<.000144$. The area upper bound (3) in the area lemma then gives
 $$
- \langle Q(z)\rangle\ge\frac{5.4|s_1|^2+|d_1|^2}{2}
- \ge H(S,\rho):=\frac{5.4+k^2}{2}S^2-
- \frac{4.4k}{1+k^2}\cdot1.415 S\rho .
+ \pi k S^2\ge-\Gamma-11.2 E>.03629-11.2(.000144),
 $$
-
-The cross term has the difference $5.4-1$ because the cross terms in the two unweighted squares cancel. On the range used below $H$ is positive, increasing in $S$ and decreasing in $\rho$. Since $x_h=-1/200$ and $E=\tau\rho^2$, a lower bound $S\ge S_0$ and upper bound $\rho\le r$ imply
-
-$$
- \rho^2<
- \frac{(0.026934313/2-0.013315)\,4/(333/106)
-       -0.12\cdot0.9998 H(S_0,r)^2}{0.67}.
- \tag{2}
-$$
-
-Start with $S_0=0.0685$ and $r=0.01703$. Three applications of (2) yield successive upper bounds $0.01430,0.01410,0.01405$. Now use the area bound from [pure.md](pure.md),
-
-$$
- 0.03629<-\Gamma\le\pi k S^2+11.2\tau \rho^2 .
-$$
-
-The last upper bound on $\rho$ implies $S>0.06935$. Another application of (2) gives $\rho<0.01385$. Repeating once yields the boxed result. [trial_energy_rho.py](trial_energy_rho.py) checks all inequalities with exact rational arithmetic, using $333/106<\pi<355/113$. [Results](trial_energy_rho.txt) report decimal values only for readability.
+so $S>.0694$. [Results](trial_energy_rho.txt) print rounded values for readability. Every comparison uses exact rational arithmetic.
 
 ## Reproduction
 
