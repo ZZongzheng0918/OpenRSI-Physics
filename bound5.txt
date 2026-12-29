@@ -1,4 +1,5 @@
 I < 1050005346/1000000000
 J < 687623275/1000000000
 limit < 1110664569/1000000000
+PASS all three advertised nine-place upper bounds
 PASS strict upper bound 1.111

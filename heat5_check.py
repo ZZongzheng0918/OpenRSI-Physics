@@ -75,14 +75,16 @@ def actual(R,H,D):
                 idx+=1
                 left=bins[energies[idx%size]]
             amount=min(rest,left)
-            prob=exp(log(amount)-b-lnZ-i*unit)
+            logprob=log(amount)-b-lnZ-i*unit
+            prob=exp(logprob)
             ans.append(prob*((energies[idx%size]-i)*unit-b))
-            if idx>=size:err.append(prob)
+            if idx>=size:err.append(logprob)
             mass.append(prob)
             rest-=amount
             left-=amount
     check(idx==2*size-1 and left==0 and abs(fsum(mass)-1)<1e-11)
-    return n*fsum(ans),fsum(err)
+    pivot=max(err)
+    return n*fsum(ans),pivot+log(fsum(exp(t-pivot) for t in err))
 
 if __name__=='__main__':
     for H,D,eta in [(2,0,0),(2,0,1),(-2,.25,1)]:
@@ -92,7 +94,7 @@ if __name__=='__main__':
         for t in (2,3,4,5):
             R=H*((4*t if H>0 else -4*t)+1)-4*eta
             check((R+4*eta)//H%4==1)
-            heat,q=actual(R,H,D)
-            print('n',R*R,'scaled %.9f'%heat,'difference %+.8f'%(heat-cost),'error %.2e'%q,'feasible',q<=R**-8,flush=True)
-        check(q<=R**-8)
+            heat,logq=actual(R,H,D)
+            print('n',R*R,'scaled %.9f'%heat,'difference %+.8f'%(heat-cost),'log10(error) %.4f'%(logq/log(10)),'feasible',logq<=-8*log(R),flush=True)
+            check(logq<=-8*log(R))
     print('PASS: exact sorting indices and finite heat diagnostics, floating probability and limit calculations')

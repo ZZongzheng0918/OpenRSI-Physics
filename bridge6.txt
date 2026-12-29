@@ -1,0 +1,10 @@
+Fourier and normal integral 72 maximum error 1.33e-15
+Bezout changes 72 maximum error 5.33e-15
+raw flux and standardized integral 48 maximum error 4.04e-12
+H D eta 2 0 0 overlap 3.1953475563 difference 0
+H D eta 2 0 1 overlap 2.5649785216 difference 8.88e-16
+reject merged atoms, difference 0.630369
+H D eta -2 0.25 1 overlap 2.1211595715 difference 0
+reject merged atoms, difference 0.558861
+reject reversed shift, difference 0.120296
+PASS flux, rank shift and overlap comparisons, including negative controls

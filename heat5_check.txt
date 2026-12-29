@@ -1,16 +1,16 @@
 H D eta 2 0 0 predicted 3.1953475563
-n 324 scaled 3.401381330 difference +0.20603377 error 2.66e-90 feasible True
-n 676 scaled 3.293745657 difference +0.09839810 error 1.66e-184 feasible True
-n 1156 scaled 3.258824328 difference +0.06347677 error 1.59e-312 feasible True
-n 1764 scaled 3.241895387 difference +0.04654783 error 0.00e+00 feasible True
+n 324 scaled 3.401381330 difference +0.20603377 log10(error) -89.5759 feasible True
+n 676 scaled 3.293745657 difference +0.09839810 log10(error) -183.7803 feasible True
+n 1156 scaled 3.258824328 difference +0.06347677 log10(error) -311.7992 feasible True
+n 1764 scaled 3.241895387 difference +0.04654783 log10(error) -473.6512 feasible True
 H D eta 2 0 1 predicted 2.5649785216
-n 196 scaled 3.220132854 difference +0.65515433 error 7.20e-56 feasible True
-n 484 scaled 2.800274304 difference +0.23529578 error 3.51e-133 feasible True
-n 900 scaled 2.697242470 difference +0.13226395 error 2.74e-244 feasible True
-n 1444 scaled 2.652829805 difference +0.08785128 error 0.00e+00 feasible True
+n 196 scaled 3.220132854 difference +0.65515433 log10(error) -55.1429 feasible True
+n 484 scaled 2.800274304 difference +0.23529578 log10(error) -132.4541 feasible True
+n 900 scaled 2.697242470 difference +0.13226395 log10(error) -243.5619 feasible True
+n 1444 scaled 2.652829805 difference +0.08785128 log10(error) -388.4958 feasible True
 H D eta -2 0.25 1 predicted 2.1211595715
-n 100 scaled 2.294117088 difference +0.17295752 error 1.08e-23 feasible True
-n 324 scaled 2.013753125 difference -0.10740645 error 8.72e-79 feasible True
-n 676 scaled 2.002705478 difference -0.11845409 error 1.31e-167 feasible True
-n 1156 scaled 2.012742541 difference -0.10841703 error 3.09e-290 feasible True
+n 100 scaled 2.294117088 difference +0.17295752 log10(error) -22.9668 feasible True
+n 324 scaled 2.013753125 difference -0.10740645 log10(error) -78.0595 feasible True
+n 676 scaled 2.002705478 difference -0.11845409 log10(error) -166.8825 feasible True
+n 1156 scaled 2.012742541 difference -0.10841703 log10(error) -289.5104 feasible True
 PASS: exact sorting indices and finite heat diagnostics, floating probability and limit calculations

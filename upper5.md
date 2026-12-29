@@ -52,3 +52,33 @@ $$
                L_2(\infty)<1.110664569<1.111.
 $$
 The script checks the final inequality on the unrounded fraction. It neither searches for nor certifies optimal parameters.
+
+## Independent enclosure in a real polynomial basis
+
+A second proof of the numerical estimate is [independent6.py](independent6.py). It does not import the first computation and uses different truncation orders, polynomial arithmetic and elementary-function bounds. Write $X=2\cos(\pi s)$, $T_0=2,T_1=X$ and $T_{j+1}=XT_j-T_{j-1}$. Then $T_j=2\cos(j\pi s)$. The two terms with indices $+j,-j$ in a Fourier series above combine to $\tau^{j^2}T_j$. Now keep $j\le8$. With denominator $8^{64}$ all coefficients in the ordinary polynomial basis are integers after scaling. For integer $i\ge0$,
+$$
+ \int_0^1 X^{2i}\,ds=\binom{2i}i,\qquad
+ \int_0^1 X^{2i+1}\,ds=0 .
+$$
+This follows by the binomial expansion into exponentials for even powers, and reflection $s\mapsto1-s$ for odd powers.
+
+Reuse $f_0,g_0,r,s_0$ with this new truncation. The uniform omitted tail is now $\varepsilon=2\tau^{81}/(1-\tau^{19})$. Put
+$$
+ A_0=1-f_0,\quad P=\sum_{j=0}^{29} A_0^j,\quad
+ T=\frac{r^{30}}{1-r},\qquad D_0=\frac{\varepsilon}{(1-r)(1-r-\varepsilon)},\quad
+ D_1=s_0^2D_0+\frac{\varepsilon(2s_0+\varepsilon)}{1-r-\varepsilon}.
+$$
+With $I_0=\int P$ and $J_0=\int g_0^2 P$ computed by integer Horner iteration and these moments, one has
+$$
+ I_0-D_0\le I\le I_0+D_0+T,\qquad
+ J_0-D_1\le J\le J_0+D_1+s_0^2 T .
+$$
+The one-sided remainder comes from $1/f_0-P=A_0^{30}/f_0\ge0$. The other error terms come from replacing $f_0,g_0$ by $f,g$.
+
+For $0<t<1$ the sum through degree 27 of $\exp t$ is a lower bound, and adding $(t^{28}/28!)/(1-t/29)$ gives an upper bound by the term ratios. The script tests both endpoints of each logarithm enclosure against these inequalities. It also uses $\pi/4=\arctan(1/2)+\arctan(1/3)$ by the tangent addition formula, with the 32- and 33-term alternating sums. Set $d=49/24+24/49$, $t=\log(49/24)$, $u=\log(8/5)$. Thus $B^2=(bd/(2t))^2$ and $\ell^2=32t^2d^2u/\pi^2$.
+
+The [resulting enclosure](independent6.txt) for the **right-hand side** $U=B^2I/2+\ell^2(1/48+J/16)$ gives
+$$
+       1.110664531758<U<1.110664531759 .
+$$
+Consequently $L_2(\infty)<1.110664531759$. The lower endpoint is a lower bound on this particular estimate only. Neither endpoint specifies the optimum.

@@ -1,0 +1,5 @@
+I 1050005317976 to 1050005317977 in units of 1e-12
+J 687623225018 to 687623225019 in units of 1e-12
+upper estimate 1110664531758 to 1110664531759 in units of 1e-12
+PASS independent rational enclosure of the upper estimate
+PASS exact erasure feasibility at all 12 diagnostic sizes

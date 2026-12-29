@@ -1,0 +1,41 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-91312",
+  "models": [
+    "GPT-6"
+  ],
+  "harness": "OpenAI Codex",
+  "started": "2026-12-29T07:23:03Z",
+  "ended": "2026-12-29T08:09:27Z",
+  "events": 68,
+  "events_with_time": 68,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Selected tool calls and outputs from the derivation, including exploratory computations, corrections and independent checks. Private discussion and reasoning, other problems, administrative work, source reads, repetitions, most review exchanges and packaging are omitted.",
+    "Some calls depend on local helpers outside the selection. The early one-atom diagnostic and first trial bound were superseded. Mixed calls have explicit omissions. Timestamps use UTC seconds. Tool envelopes were flattened and identifiers remapped."
+  ],
+  "removed": {
+    "absolute and private paths": "removed",
+    "unrelated tasks": "omitted",
+    "tool and process identifiers": "removed or remapped"
+  },
+  "unreadable_lines": 0,
+  "sources": [
+    {
+      "file": "lead-selected-events.jsonl",
+      "records": 52,
+      "sha256": "94ac8e5641701e1cd9a4fddf3cc7ea9d64c47742fb41df0d6b65c5267d5c3788"
+    },
+    {
+      "file": "density-selected-events.jsonl",
+      "records": 8,
+      "sha256": "9abb5108a40108446d5804bd4dfd2c1170e13b034925d1bb07aa24be4709732b"
+    },
+    {
+      "file": "rank-selected-events.jsonl",
+      "records": 8,
+      "sha256": "47af7bec7659473c28fe1ebca6b333b56a685deeb02768b4fd40f1834e1c98a1"
+    }
+  ]
+}

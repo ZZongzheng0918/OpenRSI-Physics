@@ -1,8 +1,8 @@
 # A size-independent variational limit for erasure with two spin gaps
 
-Research draft for [PC-91312](https://github.com/OpenRSI-Foundation/physics-commons/issues/12090). Use the units, error tolerance, bath and arbitrary joint unitary of [the statement](problem.json). Write $b=\log 2$. The problem and the fluctuation-law reduction are due to X. Zhang and Z. Cui in their [supporting note](https://github.com/DelicateNorman/two-gap-erasure/blob/80aab1cfa836b08a02a11ab8c29e885b3fd8df29/proof.md), especially §§2–4. I include the reduction needed below. The new steps concern the limiting transport, attainment by periodic approximations and equality of the two asymptotic bounds.
+Full solution claim under the variational alternative in [PC-91312](https://github.com/OpenRSI-Foundation/physics-commons/issues/12090). Use the units, error tolerance, bath and arbitrary joint unitary of [the statement](problem.json). Write $b=\log 2$. The problem and the fluctuation-law reduction are due to X. Zhang and Z. Cui in their [supporting note](https://github.com/DelicateNorman/two-gap-erasure/blob/80aab1cfa836b08a02a11ab8c29e885b3fd8df29/proof.md), especially §§2–4. I include the reduction needed below. The new steps concern the limiting transport, attainment by periodic approximations and equality of the two asymptotic bounds.
 
-**Theorem.** $L_2(n)$ converges to the infimum in (4) below. The expression uses integers, real parameters, Gaussian sums and a quantile on a circle lifted to the line. It contains no bath size or limiting sequence of unitary optimizations. It is an exact variational characterization in the sense of the question. No numerical evaluation of the minimizing parameters is claimed.
+**Theorem.** $L_2(n)$ converges to the infimum in (4) below. The expression uses integers, real parameters, Gaussian sums and a quantile on a circle lifted to the line. It contains no bath size or limiting sequence of unitary optimizations. It is an exact variational characterization in the sense of the question. No numerical evaluation of the minimizing parameters is claimed. The [optional upper bound](upper5.md) and [audit](AUDIT.md) are separate from the proof of convergence.
 
 ## 1. The variational problem
 
@@ -67,16 +67,16 @@ $$
  P_{ij}=p_i|U_{ji}|^2,\qquad R_{ij}=r_j|U_{ji}|^2
 $$
 with input eigenvalues $p_i$ and reference eigenvalues $r_j$ of
-$\operatorname{diag}(1-\epsilon,\epsilon)\otimes\tau$. Here $P,R$ denote laws only in this section. Let $E,F$ be the input and output bath energies. Under $P$ write
+$\operatorname{diag}(1-\epsilon,\epsilon)\otimes\tau$. Restrict to the common support where $|U_{ji}|^2>0$. Both are probability laws by unitarity. Under $P$ the output marginal gives exactly the measured populations, even if the final density matrix has coherences. Under $R$ the output marginal is exactly the reference. Here $P,R$ denote laws only in this section. Let $E,F$ be the input and output bath energies. Under $P$ write
 $$
  W=\log(P/R)=F-E-b-\log r^S_{\rm out},\qquad T_n=\sqrt n\,W .
 $$
 Then $\mathbb E e^{-W}=1$ and
-$\mathbb E(e^{-W}-1+W)=\mathbb E W=Q-b+O(\epsilon\log n)$ by the error constraint. Thus $\mathbb E W\ge0$, the two laws differ in total variation by $O(n^{-1/2})$ by Pinsker's inequality, and $T_n$ is tight and uniformly integrable in first moment. Indeed the convex remainder controls $W^2$ on $|W|\le1$ and $|W|$ outside, so the contribution to $\mathbb E|T_n|$ from the latter set tends to zero. In any joint weak limit,
+$\mathbb E(e^{-W}-1+W)=\mathbb E W=Q-b+O(\epsilon\log n)$ by the error constraint. Thus $\mathbb E W\ge0$, the two laws differ in total variation by $O(n^{-1/2})$ by Pinsker's inequality, and $T_n$ is tight and uniformly integrable in first moment. Indeed the convex remainder controls $W^2$ on $|W|\le1$ and $|W|$ outside, so the contribution to $\mathbb E|T_n|$ from the latter set tends to zero. Along any subsequence on which the joint variables under consideration converge weakly, with the lower limit taken on that subsequence,
 $$
  \liminf n(Q-b)\ \ge\ \tfrac12\mathbb E T^2                 \tag{5}
 $$
-by truncation on bounded $T_n$ intervals. No uniform upper bound for individual gaps is assumed.
+by truncation on bounded $T_n$ intervals. In detail, multiply the nonnegative remainder by any continuous cutoff equal to one on $[-M,M]$ and zero outside $[-2M,2M]$ in the scaled variable. On this compact set $n(e^{-T_n/\sqrt n}-1+T_n/\sqrt n)=T_n^2/2+O_M(n^{-1/2})$. Pass to the weak limit first, then send $M$ to infinity. No uniform upper bound for individual gaps is assumed.
 
 Label the species by $x_n,y_n$, with counts $k_n,n-k_n$, and use the definitions of $\alpha,\delta,A$ from §1 at these parameters and $\rho_n=k_n/n$. Order them so $x_n^2\alpha_n\ge A_n/2$. Pass to limits of the bounded variance contributions. Under the input law let $K,J$ count excitations and write $\bar K,\bar J$ for their means, $\mu=\mathbb E E$. The centered sum $(E-\mu)/\sqrt n$ has a normal limit with variance $A=\lim A_n$, also allowing zero. This follows by the uniform third absolute moment bound for a centered one-spin energy, since $t^3 e^{-t}$ is bounded.
 
@@ -91,11 +91,18 @@ $$
 $$
 in distributional notation. This excludes $A=0$. For $Z=Z'/\sqrt A$, Fourier uniqueness yields $\mathbb E(T\mid Z)=BZ$. Hence $x_n$ is bounded above and away from zero, and $\alpha_n$ is bounded below.
 
+For later use, the linearized identity can be written explicitly. With $C_n(t)=\exp(it(E-\mu))$, for every real sequence $t=o(\sqrt n)$ it reads
+$$
+ \mathbb E[C_n(t)T_n]=
+  \frac{\sqrt n(1-e^{-itb})}{1-it}\,\mathbb E C_n(t)+o(1).
+$$
+Indeed the error in the product expansion is bounded in expectation by a constant times $\mathbb E(e^{-W}-1+W)+(1+|t|)\mathbb E[|W|\min\{1,|tW|\}]$. The second expectation is $o(n^{-1/2})$ by uniform integrability, since $tW\to0$ in probability. This bound is uniform along each such sequence.
+
 We use the following exclusion. There cannot be positive integers $m_n=o(\sqrt n)$ and integers $l_n$ with
 $$
  \sqrt{n\delta_n}\, |m_n y_n/x_n-l_n|\longrightarrow0 .
 $$
-Otherwise at $t_n=2\pi m_n/x_n$ the phase $e^{it_n(E-\mu)}$ differs in $L^2$ from a deterministic unit complex number by $o(1)$, by the variance of $J$. Pass to a limit $t_*\in(0,\infty]$. By (6) and its linearization, $\sqrt n(1-e^{-it_nb})/(1-it_n)$ is bounded and its limit is $\mathbb E T=0$. At $t_n+\xi/\sqrt{nA_n}$ the same quotient tends to $i\xi B/(1-it_*)$, with reciprocal zero at infinity. Cancel the deterministic phase and use (6) again. This contradicts $\mathbb E(e^{i\xi Z}T)=i\xi B e^{-\xi^2/2}$ since $t_*\ne0$.
+Otherwise at $t_n=2\pi m_n/x_n$ the phase $e^{it_n(E-\mu)}$ differs in $L^2$ from a deterministic unit complex number by $o(1)$, by the variance of $J$. Pass to a limit $t_*\in(0,\infty]$. By (6) and its linearization, $\sqrt n(1-e^{-it_nb})/(1-it_n)$ is bounded and its limit is $\mathbb E T=0$. At $t_n+\xi/\sqrt{nA_n}$ the same quotient tends to $i\xi B/(1-it_*)$, with reciprocal zero at infinity. To see this, split $1-e^{-ib(t_n+\Delta t)}$ into $1-e^{-ibt_n}$ and $e^{-ibt_n}(1-e^{-ib\Delta t})$, where $\Delta t=\xi/\sqrt{nA_n}$. The first part gives a vanishing quotient, and $e^{-ibt_n}\to1$ because $t_n=o(\sqrt n)$. Cancel the deterministic phase and use (6) again. Replacing any bounded phase factor by an $o_P(1)$ perturbation bounded in modulus makes an $o(1)$ change in the pairing with $T_n$ by uniform integrability. This contradicts $\mathbb E(e^{i\xi Z}T)=i\xi B e^{-\xi^2/2}$ since $t_*\ne0$.
 
 Consequently $\delta_n$ is bounded away from zero. If it tended to zero along a subsequence, choose integers $M=o(\sqrt n)$ with $\sqrt{n\delta_n}=o(M)$ and $M\to\infty$. The pigeonhole bound supplies $1\le m\le M$ with $\|m y_n/x_n\|_{\mathbb R/\mathbb Z}\le1/M$, contradicting the exclusion. Both species now have positive limiting fractions and bounded gaps after extraction. Allow $y=0$.
 
@@ -105,14 +112,14 @@ $$
  d_{i,n}=\sqrt n(m_i y_n/x_n-l_i),\qquad
  \theta_{i,n}=m_i b/x_n\bmod1 .                             \tag{7}
 $$
-The first two columns have determinant $-1/x_n$. The lattice of rows has shortest length bounded below by the exclusion (change sign if necessary). It has a bounded basis. Indeed two-dimensional pigeonholing as above with $M$ of order $\sqrt n$ gives a bounded nonzero vector. Complete a shortest primitive vector to an oriented basis and reduce the parallel component of the second modulo the first. The perpendicular component is bounded by covolume divided by shortest length. After extraction the columns and phase converge to $u,d,\theta$ with $\det[u,d]=-1/x$.
+The first two columns have determinant $-1/x_n$. The lattice of rows has shortest length bounded below by the exclusion (change sign if necessary). Indeed a vanishing vector would have $m=o(\sqrt n)$, and if $m=0$ the second coordinate has magnitude at least $\sqrt n$ for a nonzero row. The integer exclusion applies on any further subsequence. It has a bounded basis. Indeed two-dimensional pigeonholing as above with $M$ of order $\sqrt n$ gives a bounded nonzero vector. Complete a shortest primitive vector to an oriented basis and reduce the parallel component of the second modulo the first. The perpendicular component is bounded by covolume divided by shortest length. After extraction the columns and phase converge to $u,d,\theta$ with $\det[u,d]=-1/x$.
 
 Write $Z_n=(E-\mu)/\sqrt{nA_n}$ and $V_n=(J-\bar J)/\sqrt n-\lambda_n Z_n$. Under $P$ the limits $Z,V$ are independent normals of variances $1,\sigma^2$. With the output counts and the same centering, the analogous variables have the same limiting joint law by total variation. Their first coordinate also tends jointly to the **same** $Z$ because $F-E=b+O_P(1/\sqrt n)$. Denote the second limit by $V'$. Subtract the integer parts in the two rows of (7) for the difference of input and output counts. Since the output system label is zero with probability tending to one, this gives
 $$
              dV+uT+\theta=dV'\pmod{\mathbb Z^2},
  \qquad \mathbb E(T\mid Z)=BZ.                             \tag{8}
 $$
-This holds jointly after taking a subsequence. Each of $V,V'$ conditional on $Z$ has density $g_\sigma$. Any fixed change of rows by $\mathrm{SL}_2(\mathbb Z)$ preserves the conclusions.
+For example, the $i$th row evaluates $m_i(F-E)/x_n$ modulo one as $(m_i y_n/x_n-l_i)(J_{\rm out}-J)$. The substitution $F-E=b+T_n/\sqrt n+\log(1-\epsilon)$ is valid off an event of probability $O(\epsilon)$, and $m_i=O(\sqrt n)$ makes the last phase error vanish. This holds jointly after taking a subsequence. Each of $V,V'$ conditional on $Z$ has density $g_\sigma$. Any fixed change of rows by $\mathrm{SL}_2(\mathbb Z)$ preserves the conclusions.
 
 ## 3. Rational time directions
 
@@ -128,7 +135,7 @@ Take
 $$
  t_n=2\pi q_n/x_n - 2\pi H_n\lambda_n/\sqrt{nA_n}.
 $$
-Up to a deterministic phase, $e^{it_n(E-\mu)}=e^{2\pi i H_n V_n}$. Its mean modulus tends to a positive Gaussian coefficient. Using (6) as in §2 gives
+Up to a deterministic phase, $e^{it_n(E-\mu)}=e^{2\pi i H_n V_n}$. The modulus of its expectation tends to $e^{-2\pi^2H^2\sigma^2}>0$ by the Gaussian limit for $V_n$. Using (6) as in §2 gives
 $\sqrt n|1-e^{-it_n b}|=O(1+q_n)$. Thus with $j_n$ the nearest integer to $q_n b/x_n$,
 $$
  b/x_n=j_n/q_n+D_n/\sqrt n,\qquad D_n\to D
@@ -145,7 +152,7 @@ $$
  \frac{2\pi i m(q_n D_n-H_n\lambda_n B_n)+i\xi B_n}
       {1-2\pi i m q_n/x_n}+o(1).
 $$
-The second-order numerator error after division is $O((1+q_n)/\sqrt n)$. Independence in the limit and the Gaussian transform $i\xi e^{-\xi^2/2}$ for the first moment give the claim by Fourier uniqueness in $z$ and then on the circle. The zero Fourier coefficient is (8).
+The second-order numerator error after division is $O((1+q_n)/\sqrt n)$. Independence in the limit and the Gaussian transform $i\xi e^{-\xi^2/2}$ for the first moment give the claim by Fourier uniqueness in $z$ and then on the circle. The zero Fourier coefficient follows from (8). These Fourier identities hold simultaneously for all integer $m$ outside a common null set of $z$, since there are countably many coefficients.
 
 ### The periodic lower bound
 
@@ -159,7 +166,7 @@ To see continuity, the Gaussian Fourier sums converge uniformly for bounded $z$,
 
 ## 4. Realization of every fixed template
 
-Fix a template. Take $k_n$ nearest $\rho n$ and $m_2\equiv r\bmod q$ nearest $\sqrt n/H$. Put $l_2=(pm_2+1)/q$ and
+Fix a template. For this construction use its given labels, without the ordering used for compactness in §2. The fixed positive values of $x,\alpha,\delta$ already give the nondegeneracy needed for the central limit and Fourier calculations. Take $k_n$ nearest $\rho n$ and $m_2\equiv r\bmod q$ nearest $\sqrt n/H$. Put $l_2=(pm_2+1)/q$ and
 $$
  H_n=(\sqrt n+q\eta)/m_2,\quad
  b/x_n=j/q+D/\sqrt n,\qquad y_n/x_n=p/q+H_n/(q\sqrt n).
@@ -180,7 +187,7 @@ $$
 $$
 and the target has $ut+\theta=d(w-v)\pmod1$ with the same masses. Coincident masses add. In fact for any integer count shift $(i,j')$ the rescaled energy $t=\sqrt n(x_n i+y_n j')$ and mark shift $j'/\sqrt n$ satisfy $u_n t-d_n j'/\sqrt n\in\mathbb Z^2$. Conversely every integer vector here gives exactly one count shift by unimodularity. Subtracting $\sqrt n b$ for targets gives the stated phase. The matrices are nonsingular with bounded inverses, so each bounded rectangle in time and mark has only boundedly many such lattice points, varying continuously after choosing convergent phase representatives. The local binomial limit gives mass $xg_\sigma(w)$, since the Jacobian from the two centered count coordinates to energy divided by $\sqrt n$ and the second count is $x$, and $e^b/2=1$ for targets. To justify passing to unbounded marks, the product count probabilities are bounded by $C n^{-1}\exp[-c_0((K-\bar K)^2+(J-\bar J)^2)/n]$ with constants uniform in this fixed template, by Stirling in the interior and exponential tails outside. Sum over unit mark strips using the uniform lattice count. On every period the limiting mass is $\ell f(s)$ with $s=Hv\bmod1$.
 
-Take integers $k,l$ with $qk+pl=j$. A fixed count translation by $(k,l)$ has energy $d_n^*=x_n k+y_n l$ and $\sqrt n(d_n^*-b)\to \tau=x(lH/q-D)$. At a local cut $t_0$ use the input cumulative rank up to $e+t_0/\sqrt n$ and the output cumulative rank up to $e+t_0/\sqrt n+d_n^*$. In the normalization above their difference tends to a number depending only on $z,s$, by [the flux lemma](periodic5_flux.md) with the raw energy variable $\sqrt A z$ and phase $s+H\lambda z\bmod1$. The phase formula follows from $qe/x_n=qK+pJ+H_nJ/\sqrt n$. The bounded movement of the cut changes neither limiting argument.
+Take integers $k,l$ with $qk+pl=j$. A fixed count translation by $(k,l)$ has energy $d_n^*=x_n k+y_n l$ and $\sqrt n(d_n^*-b)\to \tau=x(lH/q-D)$. At a local cut $t_0$ use the input cumulative rank up to $e+t_0/\sqrt n$ and the output cumulative rank up to $e+t_0/\sqrt n+d_n^*$. In the normalization above their difference tends to a number depending only on $z,s$, by [the flux lemma](periodic5_flux.md) with the raw energy variable $\sqrt A z$ and phase $s+H\lambda z\bmod1$. In that appendix $\lambda$ is the scalar called $\tau$ here. Its density subscript denotes variance, whereas $g$ in the main text is indexed by standard deviation. The phase formula follows from $qe/x_n=qK+pJ+H_nJ/\sqrt n$. Moving the cut by $t_0/\sqrt n$ for bounded $t_0$ changes the raw energy argument by $O(n^{-1})$ and the phase modulo one by $O(n^{-1/2})$. The normalization factor relating (1) of the flux lemma to the local counts tends to $1/g_{\sqrt A}(\sqrt A z)$, since the additional exponential is $e^{t_0/\sqrt n}$. This proves the asserted independence of the local cut.
 
 In particular, for any input atom at local coordinate $t$ and its translated output at $t+\tau$, the difference of their cumulative ranks just to the left is this same number when interpreted at continuity cuts approaching $t$ from below. Equivalently, the translated output measure is the source measure shifted by $\tau$, and the **relative mass shift in the increasing matching is constant**. Indeed $l\equiv-rj\bmod q$, so $\tau=c\bmod\ell$. To avoid any convention at atoms, choose one continuity cut for the source and its translated cut for the target. Measure the rank coordinates of both line measures from these two cuts. Both cumulative functions converge at all continuity points by the preceding local convergence, and their relative additive constant converges by the flux lemma. The limiting quantile matching follows by generalized inverse convergence away from the countable jump levels. These assertions hold also for repeated atoms and dense countable supports.
 
@@ -195,9 +202,9 @@ Specifically use a nonnegative window whose translates by $\ell$ sum identically
 The limiting window integral is continuous in the limiting $s,z$ by the same quantile argument and the continuous rank offset. The offset uses the two translated cuts and is independent of the anchor. Compactness therefore gives convergence uniformly for bounded $z$ in this moving-coordinate description. To convert counts to probabilities, multiply by $e^{-E}/\mathcal Z_1$ relative to the unscaled count, which on the window is $(1+o(1))e^{-e_0}/\mathcal Z_1$. Inserting the identity above and changing $e_0=\mu+\sqrt{nA_n}\,z$ leaves the density factor $g_1(z)$ multiplying the per-length average. The phase $s$ now runs affinely with slope $q\sqrt{nA_n}/x_n-H_n\lambda_n\to\infty$, hence averages uniformly over the unit circle by partitioning into full turns. One may include a continuous periodic test of $s$ throughout, since the input phase differs from the center phase by $o(1)$ on each window.
 
 In formulas, if $\Gamma$ denotes the normalized input rank minus the translated output rank as defined below, the per-length integral of a bounded continuous displacement test $\psi$ is
-$
+$$
  f(s)\int_0^1 \psi\left(Q_s(t+\Gamma/(\ell f(s)))+\tau-Q_s(t)\right)\,dt .
-$
+$$
 Thus its total mass is $f(s)$ and its normalized mean is $\tau+\Gamma/f(s)$. Replacing $\tau$ by $c$ adds an integer number of periods to the physical shift, compensated by the opposite integer shift in the quantile argument.
 
 This proves that conditional on $s,z$ the limit is an increasing periodic matching with mass density $f(s)$, and no mixture of different rank offsets occurs. Its conditional displacement mean must be $a_z(s)$ by §3 and uniform integrability. Therefore its conditional second moment is exactly (3). The rank estimate controls the tails. We have proved along **all** $n$ that this template has the cost in (4) before taking the infimum.
