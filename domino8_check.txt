@@ -1,0 +1,5 @@
+PASS total kernel mass 9/2 and variance penalty 9
+PASS minimum at r = 3826372/3878047 gives C > 0.975
+PASS C > 1 at and outside 17/20 111/100
+squared margin at 17/20 exceeds 2654 millionths
+squared margin at 111/100 exceeds 243 millionths

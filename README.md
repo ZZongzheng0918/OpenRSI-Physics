@@ -12,3 +12,5 @@ The [proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/1210
 ## Uniform comparison near the equilibrium value of L
 
 [A period-independent theorem](domino6_uniform.md) gives $C[p]\ge 1+\langle(L-1)^2\rangle/(250\langle L^2\rangle)$ for $\|L-1\|_\infty\le10^{-5}$. The period, layer count and contrast are unrestricted under this condition. Run `python -I -B domino6_check.py` to reproduce the [rational checks](domino6_check.txt). Large excursions at long periods remain unresolved.
+
+[Global speed comparison](domino7_global.md) gives C > 0.9315 for all admissible profiles, with C > 1 outside the stated intermediate range of r. [The time variance criterion](domino8_variance.md) uses the positive cosine transform of an explicit kernel to narrow this range under a variance bound. The residual region remains open. Replay with python -I -B domino7_check.py and python -I -B domino8_check.py.
