@@ -1,0 +1,6 @@
+PASS rational polynomial identity for the Fourier symbol
+PASS D positive derivative moment < 13/1000
+PASS P positive derivative moment < 27/500
+PASS uniform quadratic lower bound 1/50
+PASS shape and energy remainders 17, 27, 74, 166
+PASS cubic loss <1600, final lower coefficient 1/250
