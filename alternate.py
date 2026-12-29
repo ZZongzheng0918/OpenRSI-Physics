@@ -44,7 +44,7 @@ def dot(x, y):
     return combine(*(mul(a, b) for a, b in zip(x, y)))
 
 
-def certify():
+def certify(emit=None):
     L = [{tuple(int(j == k) for k in range(6)): 1} for j in range(6)]
     t = [combine(*L[:j]) for j in range(7)]
     H = [combine(L[i], L[i + 1]) for i in range(5)]
@@ -74,6 +74,8 @@ def certify():
     require(not combine(*C) and not dot(T, C), "area restrictions")
     D = dot(C, [combine(X[j], X[j + 1]) for j in range(4)])
     require(all(sum(m) == 10 for m in D), "homogeneous degree")
+    if emit is not None:
+        emit('alternate cubic',D)
     require(len(D) == 1515, "number of nonzero coefficients")
     require(all(c < 0 for c in D.values()), "strict coefficient signs")
     require((min(D.values()), max(D.values())) == (-2252, -1), "range")

@@ -8,7 +8,7 @@ The 14-interval solution is due to Huai-Ming Yu in [the proposal](https://github
 
 Normalize total time to one. Identify imaginary quaternions with real three-vectors, using $e_i=-i\sigma_i$ so that $ab=-a\cdot b+a\times b$ on vectors. Write $q(t)$ for a unit quaternion representing the conjugation by the adjoint frame. Thus the three imaginary columns are $R_i=q e_i\bar q$ and form a proper rotation. Put $R_0=1$ (the real quaternion), $F_i(t)=\int_0^t R_i(s)\,ds$ for $i=1,2,3$. The sign of $q$ on each interval is immaterial.
 
-Every ordered integral of a product of up to three letters $R_a$, including identity letters, is real. Indeed each free bath word in the Dyson expansion must have scalar qubit coefficient. To isolate any word of length $d$ use a bath with $d+1$ vertices on a path, choosing each Hermitian bath operator to be the symmetric adjacency of the edges bearing its label. At order $d$ the two endpoints communicate by just one walk. The factors of $i$ in the Pauli convention are fixed complex scalars for that word. Taking conjugates allows either ordering convention. This argument also works after any common oriented change of the three input axes by multilinearity.
+First project the Dyson expansion onto traceless qubit matrices. This removes the entire bath-only term, so no regularity assumption on $V(T)$ is needed. Every ordered integral of a product of up to three letters $R_a$, including identity letters, is real. Indeed each free bath word in the Dyson expansion must have scalar qubit coefficient. To isolate any word of length $d$ use a bath with $d+1$ vertices on a path, choosing each Hermitian bath operator to be the symmetric adjacency of the edges bearing its label. At order $d$ the two endpoints communicate by just one walk. The factors of $i$ in the Pauli convention are fixed complex scalars for that word. Taking conjugates allows either ordering convention. This argument also works after any common oriented change of the three input axes by multilinearity.
 
 Use bare integrals for integration from zero to one. Placing up to two identity letters first gives
 
@@ -42,13 +42,13 @@ For instance for $i,j>0$ the integrand expands into $-F_i A F_j+tF_i q(a e_j)\ba
 
 Equation (2) implies $G$ is invariant under simultaneous left multiplication of all blocks by any unit quaternion $h$. Indeed this multiplication conjugates the real integrals in (2) by $h$ and hence fixes them. The map $a\mapsto \int W_i a\overline{W_j}$ uniquely determines the real $4\times4$ block $G_{ij}$ since the 16 maps $a\mapsto e_b a\bar e_c$ ($e_0=1$) are mutually orthogonal for the real Hilbert–Schmidt product with squared norms four. This follows by applying them to the four basis units, also checked by the script.
 
-Assume $N\le13$. A nonzero real kernel element $c=(c_i)$ therefore gives kernel elements $(h c_i)$ for all $h$. Their inner products with $W$ vanish on every interval of positive duration. Taking the four basis values of $h$ shows
+Assume $N\le13$. A nonzero real kernel element $c=(c_i)$ therefore gives kernel elements $(h c_i)$ for all $h$. Their inner products with $W$ vanish on every interval of positive duration. In detail, $0=(hc)^T G(hc)$ is a sum of positive durations times squares of $\Re((\sum_i W_i\bar c_i)\bar h)$. Taking the four basis values of $h$ shows
 $$
  \sum_{i=0}^3 W_i b_i=0,\qquad b_i=\bar c_i .
 $$
 The first interval gives $b_0=0$. On the last, $F_i=(t-1)R_i$ so $\sum_{i=1}^3 e_i b_i=0$. Thus $\sum_{i=1}^3 F_i q b_i=0$ everywhere inside the intervals.
 
-There must be a change of frame by the first moment. Choose the oriented input basis so that $\bar q_-q_+=\cos\theta+e_1\sin\theta$ at the first change, with $\sin\theta\ne0$. One can make this choice before the rank argument. Evaluating the last relation just after this change and dividing out the first length and left factor $q_-$ gives $\sum_i e_i(\cos\theta+e_1\sin\theta)b_i=0$. Since $e_i e_1=-e_1 e_i-2\delta_{i1}$, it follows that $b_1=0$, $b_3=-e_1 b_2$ and $b_2\ne0$. Right cancellation gives
+There must be a change of frame by the first moment. Rotate the three input axes and the bath coefficients together, choosing the first axis along the imaginary part of the first relative quaternion. Thus choose the oriented input basis so that $\bar q_-q_+=\cos\theta+e_1\sin\theta$ at the first change, with $\sin\theta\ne0$. One can make this choice before the rank argument. Evaluating the last relation just after this change and dividing out the first length and left factor $q_-$ gives $\sum_i e_i(\cos\theta+e_1\sin\theta)b_i=0$. Since $e_i e_1=-e_1 e_i-2\delta_{i1}$, it follows that $b_1=0$, $b_3=-e_1 b_2$ and $b_2\ne0$. Right cancellation gives
 $$
  F_2=F_3 R_1,\qquad F_3=R_1\times F_2,\qquad F_2\perp R_1 .
 \tag{3}
@@ -100,7 +100,7 @@ where $a<b$ are the remaining rows. With the forms as rows the two $3\times3$ de
 | $B,C,D$ | 11 | 1800 | 1 | 8664 | 1036800 |
 | $B,C,a_0$ | 10 | 1017 | 1 | 865 | 69120 |
 
-[verify.py](verify.py) performs this expansion using integer arithmetic on six-variable polynomials. Both determinants are strictly positive on the open positive orthant. The [alternative proof](alternate.md) provides a different certificate.
+[verify.py](verify.py) performs this expansion using integer arithmetic on six-variable polynomials. Both determinants are strictly positive on the open positive orthant. Independence follows because a linear dependence among forms would annihilate every evaluation matrix, regardless of the choice of test bivectors. The [alternative proof](alternate.md) provides a different certificate.
 
 Since $B$ is nonzero as a form, the coordinate columns cannot span all of $E$ (otherwise $B$ vanishes on a basis of bivectors). Suppose they span a plane. Use orthonormal coordinates in that physical plane to obtain independent $x,y$. Then $a_0\ne0$ and $D\ne0$ by the two independence tests. But in two dimensions $\int |P|^2 n=0$ and $\int (P\cdot n)P=0$ imply $\int\det(P,n)P=0$ by a quarter turn. On each internal edge $\det(P,n)$ is constant with integral $a_i$. The two outer edges have zero determinant. Hence
 $$
@@ -135,7 +135,7 @@ $$
 $$
 Since $M>2L$, H cannot be three tents. K costs six intervals and H seven. The three H vector areas have ratio $1:-2:1$ from the equally spaced inactive clock. If the middle were a tent, at least one end would be a tent as well, requiring $M^2=2L^2$. Thus both ends are tents and the middle has three intervals. All other blocks are collinear excursions individually. The signed area $\int F_2\times R_2=0$ forces the only possible triangular excursion, in the middle block, to have zero signed area too. Thus this triangle lies on a line. Its extrema have absolute heights $p,q$ summing to $M/2$, giving energy $2(p^3+q^3)/3\ge M^3/48$. The total H energy exceeds the K energy since
 $$
- 2L^3/12+M^3/48-2(1/4)^3/48>0 ,
+ 2L^3/12+M^3/48-2(1/4)^3/48=(9-4\sqrt5)/512=L^3/8>0 ,
 $$
 contradicting (5).
 

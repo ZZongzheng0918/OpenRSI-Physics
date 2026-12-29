@@ -7,3 +7,9 @@
 - 03:12–03:13. Ran `python -I -B verify.py` and `python -I -B alternate.py`. Both completed successfully. See [output](check_output.txt). The three expansions have 1800, 1017 and 1515 nonzero coefficients. The Pauli upper-bound check includes all 84 words.
 
 This is a research summary of the work on the proof, not a raw transcript.
+
+## Verification supplement
+
+At 03:24–03:30 UTC the proof was reviewed against the official statement, with particular attention to the left quaternion action, the first relative rotation, the orientation of the determinant and the order of the bath letters. Added a second implementation by integer-grid Newton interpolation, checked by comparing every exponent and coefficient against the Python tables. All 4,332 entries agree. Ran the three commands in the README. The independent calculation shares the analytic inputs. No external expert approval is implied.
+
+The [selected tool events](trace/session.jsonl) preserve the initial Pauli argument, numerical polygon tests, an unsuccessful JavaScript trial, two exact expansions and the proof as it developed. The original special-case note was later named pauli.md. Scope and omissions are in [the manifest](trace/manifest.json).

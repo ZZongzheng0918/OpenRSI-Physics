@@ -36,7 +36,7 @@ def det(rows):
     return add(*(mul(const(sign(perm)), *(r[j] for r,j in zip(rows,perm)))
                  for perm in permutations(range(len(rows)))))
 
-def geometry():
+def geometry(emit=None):
     l = [{32**i:1} for i in range(6)]
     s = [add(*l[:i]) for i in range(7)]
     w = [add(l[i],l[i+1]) for i in range(5)]
@@ -61,6 +61,8 @@ def geometry():
                                    ('first area',A,10,(1017,1,865,69120))]:
         poly = det([B,C,row])
         require(all(sum((i//(32**j))%32 for j in range(6))==deg for i in poly))
+        if emit is not None:
+            emit(name,{tuple((i//(32**j))%32 for j in range(6)):v for i,v in poly.items()})
         co = poly.values()
         result = len(poly),min(co),max(co),sum(co)
         require(result==expected)
