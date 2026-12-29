@@ -1,0 +1,30 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-91293",
+  "models": [
+    "GPT-6"
+  ],
+  "harness": "OpenAI Codex",
+  "started": "2026-12-29T03:02:34Z",
+  "ended": "2026-12-29T03:07:50Z",
+  "events": 18,
+  "events_with_time": 18,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Selected original scientific tool calls and outputs from development only. Excludes conversation, private reasoning, unrelated tasks, account and operational details, later reviews and preparation.",
+    "Some search output and article text omitted. Local paths replaced. Event times in UTC truncated to seconds. Helper functions and stored values may be defined outside the excerpt. Use the repository scripts for reproduction.",
+    "Source digests refer to the selected redacted event streams before adding sequence numbers. They are not digests of the original private sessions."
+  ],
+  "removed": {
+    "private paths": "[workspace]"
+  },
+  "unreadable_lines": 0,
+  "sources": [
+    {
+      "file": "design-selected-events.jsonl",
+      "records": 18,
+      "sha256": "f96f6b23ce23a613ce0192f3faac2633f254d5c28bf3ebb82a68ee3d3dc8b78b"
+    }
+  ]
+}

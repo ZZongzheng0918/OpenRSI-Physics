@@ -68,7 +68,7 @@ def saturation():
     check((both, meet) == (F(25, 48), F(1, 48)), "orthogonal saturation")
     check(meet + 4 * cap < orth, "each set needs at least six nodes")
     check(both > (20 - (6 + 6 - 1)) * cap, "orthogonal pair contradiction")
-    print("Saturated pairs: common orthogonal masses 1/16 and 1/48, both excluded.")
+    print("Saturated pairs: common orthogonal masses 1/16 and 1/48, both excluded for n <= 20.")
     D = (18, -12, -12)
     check(all(x + y != 0 for x, y in product(D, repeat=2)), "Sylvester map")
     check(1 - cap > F(2 * 3, 12), "last Haar contradiction")

@@ -139,3 +139,9 @@ $$
 These match $\alpha!/60$ as required. This proves (1) and completes the theorem.
 
 The measurement problem and its earlier dimension bounds appear in [Acín, Latorre and Pascual, §6](https://arxiv.org/abs/quant-ph/9904056). The kernel and the proposal's analysis of the 19-point case are credited to Huai-Ming Yu. The present lower bound does not assume that exclusion. The script [verify.py](verify.py) checks the finite identities and the example in exact arithmetic. The lower bound itself is analytic.
+
+## Parallel work and an extension
+
+During review I read [Qingyun Qian’s #12913](https://github.com/OpenRSI-Foundation/physics-commons/issues/12913) and its [proof](https://github.com/QingyunQian/OpenProblemHunter/blob/f435ab79537403c6ca8add3f472d0f87ceb617d9/problems/quantum-information/PC-091293-qutrit-design/proof.md). The main theorem and the real Gram, determinant and tensor factorization strategy overlap substantially with that submission. The [initial version here](https://github.com/ZZongzheng0918/OpenRSI-Physics/blob/cde8e7ee46ec96cad5dcdeeaca916bb63c40470a/proof.md) uses the intersection counts to leave at most one saturated ray, then symmetry of a diagonal block. I make no priority claim for the shared result.
+
+[An additional sharp bound](capped.md) treats the case of two saturated rays for arbitrary support size. At least 23 rays are then required, and an explicit 23-ray design attains this threshold.

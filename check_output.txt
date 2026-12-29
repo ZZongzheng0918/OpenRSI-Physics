@@ -1,4 +1,8 @@
 Reproducing kernel: all 324 entries of C G = I_18.
-Saturated pairs: common orthogonal masses 1/16 and 1/48, both excluded.
+Saturated pairs: common orthogonal masses 1/16 and 1/48, both excluded for n <= 20.
 Diagonal sums are nonzero. The final lower bound 17/18 exceeds 1/2.
 Attainment: 21 distinct weighted rays, 210 pair tests, 100 Haar moments.
+12 characters, 66 differences, exceptional pairs: [((0, 1), (3, 1)), ((1, 0), (1, 3))]
+n=21: 210 distinct pairs, 0 saturated, 729 tensor and 729 score entries exact
+n=23: 253 distinct pairs, 2 saturated, 729 tensor and 729 score entries exact
+negative control: rotating E1 alone breaks the predicted pure-cube moment
