@@ -1,0 +1,102 @@
+## large_check.py
+tent 30 upper 2237080700/2333880479
+tent 1500 upper 1084864/1124775
+PASS central cuts, four-cut ratios, width, bonuses and N >= 500000
+
+## unified9_check.py
+PASS cover, uncompressed SHA256 f857a3624d16cb63bdb5a3bde6ee274810518e189131474b65b08f91bf0573fb
+nodes 91333 weighted 45492 near 175 splits 45666 depth 72
+smallest weighted margin in units of 1e-15 exceeds 24104
+PASS all 96306 matrix tangents and 3081792 vertices
+
+## unified9_aux.py
+PASS local matrix margins, Taylor expansion, 2000 large-Q comparisons
+PASS Fourier polynomial of degree 110, positive lower bound divided by x in millionths 3763
+PASS global edge, tail, averaging and supporting-line margins
+
+## unified12_check.py
+PASS differential pressure and strengthened envelope bounds, Bernstein leaves [4, 2, 2]
+PASS spacing, weighted sine trial constant in millionths below 2110559
+PASS peak localization and neighboring-site allowance
+PASS orthogonal stress, pointwise row bounds and quartic matrix
+PASS rescaled scalar stress and summed nonlinear margin
+
+## uniform13_check.py
+sine constant in millionths below 1979411
+PASS spacing, sine and parity estimates
+Bernstein leaves 6
+Bernstein leaves 1
+Bernstein leaves 1
+PASS pressure transfer and quartic Gram
+PASS tail majorant and peak exclusion
+PASS exact scalar minima and four-rank stress
+
+## uniform14_check.py
+PASS nested cut bounds, harmonic growth and finite active interval
+sine constant in millionths below 1217530
+PASS second moment and spectral estimate
+Bernstein leaves 2 11/5 6 21
+Bernstein leaves 1 1 4 19
+Bernstein leaves 2 13/50 24 24
+PASS clipped derivative including the small-amplitude regime
+PASS pressure pairs and restored scale gain
+PASS peak exclusion in three stages
+PASS stress and spectral deficit absorption
+
+## uniform15_check.py
+PASS inverse-cube growth through 2.05 H^2
+tent cost upper thousandths 916
+tent cost upper thousandths 885
+PASS all three sublevel radii
+PASS scale transfer and pressure gain
+sine constant in millionths below 1292146
+PASS second moment and spectral estimate
+PASS peak exclusion in three stages
+PASS stress with the peak removed before Cauchy
+
+## uniform16_check.py
+PASS gap envelope through 1.85 H^2
+tent 30 upper millionths 996164
+tent 110 upper millionths 995160
+tent 180 upper millionths 992498
+tent 235 upper millionths 994568
+tent 280 upper millionths 996587
+tent 390 upper millionths 996128
+tent 480 upper millionths 994765
+tent 600 upper millionths 992917
+tent 780 upper millionths 993201
+tent 1000 upper millionths 994061
+tent 1240 upper millionths 993435
+tent 1800 upper millionths 939116
+tent 3000 upper millionths 873821
+tent 5000 upper millionths 714926
+PASS pressure transfer in all intervals
+sine constant upper millionths 1013083
+PASS convolution trial and layer sums
+Green norm upper thousandths 163305
+PASS one large site and both Green peak exclusions
+PASS two-step remainder and restored spectral comparison
+
+## advance18_check.py
+sine upper millionths 1031166
+PASS finite geometry and weighted sine
+tent 34 upper millionths 993768
+tent 85 upper millionths 996991
+tent 125 upper millionths 993573
+tent 165 upper millionths 995771
+tent 200 upper millionths 996551
+tent 220 upper millionths 992145
+tent 250 upper millionths 992705
+tent 280 upper millionths 992247
+tent 310 upper millionths 996082
+tent 350 upper millionths 993253
+tent 430 upper millionths 994741
+tent 550 upper millionths 996466
+tent 740 upper millionths 993973
+tent 1000 upper millionths 995308
+tent 2000 upper millionths 993459
+tent 5600 upper millionths 993908
+PASS all 16 radii
+PASS weighted cuts, sharpening of edge ratios, all inactive gains
+PASS large peaks and two residual tests
+PASS final stress absorption for N >= 30000

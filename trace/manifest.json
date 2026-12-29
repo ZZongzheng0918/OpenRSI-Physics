@@ -1,0 +1,31 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-91299",
+  "models": [
+    "GPT-6"
+  ],
+  "harness": "OpenAI Codex",
+  "started": "2026-12-29T15:28:27Z",
+  "ended": "2026-12-29T15:38:56Z",
+  "events": 64,
+  "events_with_time": 64,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Selected original tool calls and results for the main derivation and tests. Excludes conversations, private reasoning, unrelated work, earlier prerequisites, some reads and setup, duplications and subsequent editorial changes. Covers only the indicated UTC interval. Earlier attempts may be superseded by the submitted files.",
+    "Identifiers remapped, times truncated to UTC seconds, local paths redacted, asynchronous calls paired with their terminal output and command wrappers shortened. Some references to helper functions require the original environment. Use the published replay program for verification."
+  ],
+  "removed": {
+    "private information": "excluded",
+    "identifiers": "remapped",
+    "wrappers": "flattened"
+  },
+  "unreadable_lines": 0,
+  "sources": [
+    {
+      "file": "session.jsonl",
+      "records": 64,
+      "sha256": "149c39f1f71e19da1dae1307345e5f11ca4adae5839389f41a835c44b365225e"
+    }
+  ]
+}

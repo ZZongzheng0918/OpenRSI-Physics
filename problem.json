@@ -1,0 +1,21 @@
+{
+  "id": "PC-091299",
+  "no": 91299,
+  "title": "Can a trapped Coulomb chain lose the ground state before its first transverse mode softens?",
+  "statement": "Can a straight Coulomb chain in a planar harmonic trap lose the ground state while all its transverse modes are still locally stable?\n\nTake $N\\ge6$ identical classical ions with distinct planar positions $(x_i,y_i)$. Use units with axial stiffness and Coulomb prefactor one. At squared transverse-to-axial trap frequency ratio $\\beta>0$ the potential energy is\n\n$$\n V_\\beta(x,y)=\\tfrac12\\sum_i(x_i^2+\\beta y_i^2)\n       +\\sum_{i<j}\\frac1{\\sqrt{(x_i-x_j)^2+(y_i-y_j)^2}} .\n$$\n\nLet $q_1<\\cdots<q_N$ minimize $V_\\beta(q,0)$ in this ordering, uniquely by strict convexity. This chain and its energy $E_0$ are independent of $\\beta$. Define $L$ by\n\n$$\n z^\\top Lz=\\sum_{i<j}\\frac{(z_i-z_j)^2}{(q_j-q_i)^3},\n \\qquad b_N=\\lambda_{\\max}(L).\n$$\n\nThe transverse Hessian is $\\beta I-L$. **Prove or disprove that $V_{b_N}(x,y)\\ge E_0$ for every $N\\ge6$ and every configuration.** Allow full axial relaxation, coincident axial projections, arbitrary transverse patterns and no prescribed symmetry. A tie at $b_N$ does not refute the claim. A strict violation there persists at some $\\beta>b_N$ by continuity.",
+  "field": "mathematical_physics",
+  "type": "conjecture",
+  "verification": "expert",
+  "proposers": [
+    {
+      "name": "Xinglang Zhang",
+      "affiliation": "Independent Researcher"
+    },
+    {
+      "name": "Zhiqing Cui",
+      "affiliation": "HKUST"
+    }
+  ],
+  "community_issue": 11850,
+  "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11850"
+}
