@@ -1,0 +1,7 @@
+symbolic one-channel Fredholm coefficients through order 9 verified
+100 exact scaled-uniform tests; all three observables agree
+unrestricted variance diameter bound: 1/208
+band-edge crossing (illustrative): 1.1060601577
+r=1.02: [0.228866771, 0.235020919] (illustrative)
+r=1.05: [0.533791196, 0.542850681] (illustrative)
+r=1.08: [0.798444936, 0.804551643] (illustrative)
