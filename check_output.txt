@@ -1,0 +1,20 @@
+Checking domino10_center.py
+terms 223 4835
+PASS X(0)=1 and X>0 throughout the full box
+patches and maximum depth [197, 5]
+PASS X-Z^3>0 off the origin, zero at the origin
+Checking profile11_net.py
+PASS exact net [6, 4, 3, 2] 420 1397842511031
+Checking domino10_center_link.py
+PASS center X = L^3 times exterior X
+PASS center X-Z^3 = L^3 times exterior X-Z^3
+Checking profile11_check.js
+PASS complete tree 75655 Bernstein leaves 14115 geometric exclusions 23687 central boxes 26 maximum depth 37
+Checking profile11_crosscheck.py
+PASS envelope integrals, tangency and upper graph identities
+PASS all 840 directed roundings by direct tensor summation
+Checking profile12_dynamics.py
+PASS storage coefficients and rational Gram inverse by cofactors
+PASS cancellation of 1/p using Kdot = J/p - 5 K2
+PASS raw storage derivative to exterior X,Z on 420 exact tensor nodes
+PASS six local proof checks and transcript comparisons

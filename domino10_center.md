@@ -8,7 +8,7 @@ There is **no hypothesis** that the profile stays near equilibrium during the re
 
 ## Coordinates and polynomials
 
-Let $L=1+h$. For the moving profile $g$ in the coordinate $w=L-\int_y^x U(x,\xi)^{-2}d\xi$ put $E(t)=g(Lt)-2Lt+L^2t^2$. The coordinates $m,i,j$ are the integrals on $[0,1]$ of $E(t)$ against $1,1-2t,1-6t+6t^2$ respectively. In particular $j$ in (C1) is a shifted Legendre moment. For conversion from the raw normalized moments $A=J/L$, $B=4K/L^2$, $C=K_2/L^3$, write
+Let $L=1+h$. For the moving profile $g$ in the coordinate $w=L-\int_y^x A(x,\xi)^{-2}d\xi$ put $E(t)=g(Lt)-2Lt+L^2t^2$. The coordinates $m,i,j$ are the integrals on $[0,1]$ of $E(t)$ against $1,1-2t,1-6t+6t^2$ respectively. In particular $j$ in (C1) is a shifted Legendre moment. For conversion from the raw normalized moments $A=J/L$, $B=4K/L^2$, $C=K_2/L^3$, write
 $$
  m=A-L+L^2/3,\quad n=B/4-L/3+L^2/12,\quad
  o=C-L/6+L^2/30,\quad i=2n-m,\quad j=6o-6n+m .

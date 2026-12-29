@@ -26,7 +26,7 @@ assert 3*L**2 < r(3.1)
 # Integrals of (1-w)^i (2w-w^2) at equilibrium.
 assert [Q(1,i+1)-Q(1,i+3) for i in range(3)] == [Q(2,3),Q(1,4),Q(2,15)]
 assert L+1+4*r(3.1) < 15
-assert r(3.1)*L**2+Q(2,3)*(L+1)+6*r(3.1)+15*h < 24
+assert r(3.1)*L**2+Q(2,3)*(L+1)+5*r(3.1)+15*h < 24
 products = r(4.6)*r(.51)
 assert 4+products < r(6.4)
 assert 12+2*products < 17

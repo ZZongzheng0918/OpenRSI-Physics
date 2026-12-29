@@ -7,7 +7,7 @@ $$
 $$
 There is no further restriction on the period, contrast, mean or number of layers. This answers the dense-limit question. The finite-thickness correction in the motivating model is outside the assertion.
 
-The model, evolution identities and earlier perturbation results are due to Xinglang Zhang and Zhiqing Cui in [proposal 12102](https://github.com/OpenRSI-Foundation/physics-commons/issues/12102) and [their accompanying proof](https://github.com/DelicateNorman/domino-spacing-wave/blob/07f3b973be54220ad4c3fae64e2cb280067dd684/proof.md). We rederive the required identities. The new comparison uses a stored integral of the past, two single-crossing tests and a finite polynomial certificate. The [center appendix](domino10_center.md) and the four executable checks in §6 are parts of this computer-assisted proof.
+The model, basic evolution identities for $L,J$ and earlier perturbation results are due to Xinglang Zhang and Zhiqing Cui in [proposal 12102](https://github.com/OpenRSI-Foundation/physics-commons/issues/12102) and [their accompanying proof](https://github.com/DelicateNorman/domino-spacing-wave/blob/07f3b973be54220ad4c3fae64e2cb280067dd684/proof.md). We rederive the required identities. The new comparison uses a stored integral of the past, two single-crossing tests and a finite polynomial certificate. The [center appendix](domino10_center.md) and the first four executable checks in §6 are parts of this computer-assisted proof.
 
 ## 1. The evolving row
 
@@ -27,11 +27,11 @@ $$
 $$
 In particular
 $$
- \dot J=1/p-4K,\quad \dot K=J/p-6K_2,\quad
+ \dot J=1/p-4K,\quad \dot K=J/p-5K_2,\quad
  \dot W=3-2L-W/(pJ),\qquad
  Y=WJ,\quad\dot Y=(3-2L)J-4KY/J.                                \tag{1}
 $$
-For example differentiate $K=\int_{-\infty}^x vg^2\,dy$. All states are continuous through jumps. Comparison with $\cosh(\sqrt{\min p}(x-y))$ gives exponential domination at the past end. The formulas, with $0\le v\le L$ and $1/\sqrt{\max p}\le L\le1/\sqrt{\min p}<3/2$, justify absolute continuity and the differentiations almost everywhere, including the limit for $L$. All constants here may depend on the fixed profile.
+For $K=\int_{-\infty}^x vg^2\,dy$, the boundary term at $y=x$ vanishes and $\partial_z(vg^2)=(1/p-v^2)g^2-4v^2g^2=(1/p-5v^2)g^2$ at fixed $y$. As a check, at $p=1$ we have $J=2/3$ and $K_2=2/15$, giving $\dot K=0$. All states are continuous through jumps. Comparison with $\cosh(\sqrt{\min p}(x-y))$ gives exponential domination at the past end. The formulas, with $0\le v\le L$ and $1/\sqrt{\max p}\le L\le1/\sqrt{\min p}<3/2$, justify absolute continuity and the differentiations almost everywhere, including the limit for $L$. All constants here may depend on the fixed profile.
 
 Define $D=\sqrt{J/W}=J/\sqrt Y$. By periodicity,
 $$
@@ -82,7 +82,7 @@ Define
 $$
  U=3(J-L+1/3),\quad V=6\{1/4+(1-L)(J-L)+K-L^2/2\}.
 $$
-Use a subscript $d$ for $\dot{\ }/L^2$. By (1),
+For any evolving variable $Q$ use $Q_d=\dot Q/L^2$. Differentiating $V/6$ gives $(1-L)(\dot J-\dot L)-J\dot L+\dot K=(1-L)(L^2-4K)+JL^2-5K_2$. Hence by (1),
 $$
  U_d=3(1-b),\qquad V_d=6\{(1-L)(1-b)+L(a-5c)\}.
 $$
@@ -213,9 +213,12 @@ python -I -B profile11_net.py
 python -I -B domino10_center_link.py
 node profile11_check.js
 python -I -B profile11_crosscheck.py
+python -I -B profile12_dynamics.py
 ~~~
 
 The fifth is a redundant [cross-check](profile11_crosscheck.py) of the envelope integrals, the tangent and upper formulas, and all 840 directed roundings by direct tensor summation. The geometric identities are polynomials of degree at most five in $s$ and two in $\mu$ after integration cancels the factors of $r$ in the denominator. Hence the $7\times4$ rational grid suffices. Its [output](profile11_crosscheck.txt) confirms both tests.
+
+The sixth command [rebuilds the derivative](profile12_dynamics.py) from (1) and the thirteen decimal coefficients read directly from this file. The Gram matrix is inverted independently by cofactors. Use the bound (5) in the original derivative of $S$, keeping $\dot L,\dot J,\dot K,\dot W$ separate. The remaining expression $-\dot S-L^2$ with this substitution is affine in $D^{-2}$. Evaluations at $D=1,2$ recover its two coefficients. Evaluating at $p=1/2,7/4$ also checks cancellation of the terms affine in $1/p$. After cancellation and division by the indicated powers of $L$, the coordinate degrees are at most $(6,4,3,2)$ as detailed in the script. Equality with (6) on a tensor grid of $7\cdot5\cdot4\cdot3=420$ distinct nodes therefore proves the polynomial identities by successive univariate interpolation. The [recorded checks](profile12_dynamics.txt) supplement the sign tests above.
 
 The [center check](domino10_center.txt) gives 197 accepted patches of maximum depth 5. The [normalization check](domino10_center_link.txt) gives two exact identities. The [exterior run](profile11_check.txt) visits 75,655 nodes with 14,115 strict Bernstein leaves, 23,687 geometric exclusions and 26 transfers to the center, at maximum depth 37. These counts satisfy the full binary tree identity. Only the proof checks are needed. Fitting the coefficients and simulating a wave play no role in their verification.
 

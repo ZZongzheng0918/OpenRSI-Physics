@@ -40,7 +40,7 @@ Differentiating and taking the infinite-past limit yields
 $$
  \dot L=1/p-L^2,\quad
  \dot J=1/p-4K,\quad
- \dot K=J/p-6K_2,\quad
+ \dot K=J/p-5K_2,\quad
  \dot W=3-2L-W/(pJ).                                             \tag{2}
 $$
 In particular $M:=\langle L^2\rangle=P/R=4\langle K\rangle$. Integrating $(\log L)'=1/L-pL$ in the original variable proves the formula for $T$. The comparison $L\ge1/\sqrt{\max p}$ gives the simpler sufficient condition above.
@@ -127,9 +127,9 @@ $$
 These choices eliminate $\dot L$ from the derivatives. From (2),
 $$
  \dot A_0=L^2-4K,\qquad
- \dot A_1=J L^2-6K_2-h\dot A_0 .
+ \dot A_1=J L^2-5K_2-h\dot A_0 .
 $$
-By (6), $\|\dot A_0\|_a\le15\|h\|_a$ and $\|\dot A_1\|_a\le24\|h\|_a$. For example the second constant is bounded by $3.1(1.002)^2+(2/3)(2.002)+6(3.1)+15(0.00051)<24$.
+By (6), $\|\dot A_0\|_a\le15\|h\|_a$ and $\|\dot A_1\|_a\le24\|h\|_a$. For example the second constant is bounded by $3.1(1.002)^2+(2/3)(2.002)+5(3.1)+15(0.00051)<24$.
 
 Use the periodic Poincaré inequality $\|\delta X\|_2\le T\|\dot X\|_2/6$ (by Fourier series) and the direct averaging bound $\|\delta X\|_\infty\le T\|\dot X\|_\infty/2$. These give
 $$

@@ -1,0 +1,3 @@
+PASS storage coefficients and rational Gram inverse by cofactors
+PASS cancellation of 1/p using Kdot = J/p - 5 K2
+PASS raw storage derivative to exterior X,Z on 420 exact tensor nodes

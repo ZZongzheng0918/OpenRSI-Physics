@@ -1,0 +1,31 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-91313",
+  "models": [
+    "GPT-6"
+  ],
+  "harness": "OpenAI Codex",
+  "started": "2026-12-29T10:00:40Z",
+  "ended": "2026-12-29T11:21:14Z",
+  "events": 56,
+  "events_with_time": 56,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Selected tool calls and outputs from the actual development of the storage function and exterior certificate, plus the later coefficient correction. Private conversation and reasoning, other tasks, other agents, many reads, duplicate operations and publication work omitted.",
+    "Asynchronous calls are paired with the last wait output. Local transport wrappers and repeated environment warnings removed. Identities remapped and times given in UTC seconds. An empty output means no text remained. Some historical calls refer to omitted helpers and exploratory files. The submitted scripts replace exploratory variants."
+  ],
+  "removed": {
+    "private information": "excluded",
+    "identifiers": "remapped",
+    "wrappers": "flattened"
+  },
+  "unreadable_lines": 0,
+  "sources": [
+    {
+      "file": "session.jsonl",
+      "records": 56,
+      "sha256": "84892e9ac8ac6e2491e5c9b0e6cb913d5018fac8eeaa2d01f0ed8509d8904879"
+    }
+  ]
+}

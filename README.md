@@ -1,10 +1,16 @@
 # PC-91313 · Optimal periodic spacing in the dense domino model
 
-**Full solution candidate for expert review.** We prove $C[p]\ge1$ for every admissible periodic profile, with equality precisely for $p=1$ almost everywhere. This result is specific to the dense-limit model in the [problem statement](problem.json).
+**Full solution for expert review.** We prove $C[p]\ge1$ for every admissible periodic profile, with equality precisely for $p=1$ almost everywhere. This result is specific to the dense-limit model in the [problem statement](problem.json).
 
 - [Main proof and replay instructions](profile11_full.md) and [center certificate](domino10_center.md).
 - [Center verifier](domino10_center.py), [initial net generator](profile11_net.py), [normalization identities](domino10_center_link.py) and [global verifier](profile11_check.js).
-- [Independent integration and rounding checks](profile11_crosscheck.py). All five programs use standard libraries. Run the commands in §6 of the main proof.
+- [Independent integration and rounding checks](profile11_crosscheck.py). The [additional dynamics check](profile12_dynamics.py) reconstructs the two polynomials from the original evolution equations.
+
+Run `python -I -B replay.py` in this directory with Python 3.12 and Node.js on PATH. All six checks use standard libraries. The [expected output](check_output.txt) comes from these local checks. The problem is designated for expert review and has no official checking program.
+
+[Research log and corrections](log.md) · [Selected tool trajectory](trace/session.jsonl) · [Scope of the trace](trace/manifest.json)
+
+The [problem](https://github.com/OpenRSI-Foundation/physics-commons/issues/12102) and [supporting note](https://github.com/DelicateNorman/domino-spacing-wave/blob/07f3b973be54220ad4c3fae64e2cb280067dd684/proof.md) by Xinglang Zhang and Zhiqing Cui supply the physical model, the basic evolution formulas for L and J, and the prior perturbative result. The full proof here treats the dense-limit comparison only.
 
 ## Research record for the global argument
 
