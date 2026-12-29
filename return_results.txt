@@ -1,0 +1,4 @@
+turn 24 16 [1, 1, 1, 1]
+lateral 24 16 [1, 1, 1, 1]
+forward 22 14 [1, 1, 1, 1]
+PASS: 390 chord intervals, return cluster, |d| > .089 and |heading| < .080

@@ -56,7 +56,7 @@ The first and second copies of a supported half variation therefore contribute $
 
 If the full forward derivative is zero, both covectors kill $K$ separately. Unless $R=\pm I$, their translation rows are independent. This would confine $K$ to one line, already excluded. The case $R=-I$ gives $V=0$ and is impossible. For $R=I$ their difference is the pure angular covector $-v_y\,d\theta$, which forces $v_y=0$ by (2).
 
-Now suppose the full forward derivative is nonzero. A Lagrange multiplier gives $DJ=\lambda D x(T)$, with $\lambda\ne0$ by hypothesis. Effort is invariant under the half-shift, so the two copies have equal effort differentials. Hence
+Now suppose the full forward derivative is nonzero. A Lagrange multiplier gives $DJ=-\lambda D x(T)$, with $\lambda\ne0$ by hypothesis. Effort is invariant under the half-shift, so the two copies have equal effort differentials. Hence
 $$
  \Lambda K(t)=0,\qquad
  \Lambda=L-L\operatorname{Ad}_h

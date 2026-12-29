@@ -1,0 +1,111 @@
+=== verify.py ===
+global Bernstein leaves 16 16
+local Bernstein leaves 1 1
+radial (Fraction(1, 1), Fraction(1, 1)) Bernstein leaves 1 1
+radial (Fraction(1, 1), Fraction(10, 9)) Bernstein leaves 1 1
+radial (Fraction(10, 9), Fraction(1, 1)) Bernstein leaves 1 1
+radial (Fraction(10, 9), Fraction(10, 9)) Bernstein leaves 1 1
+PASS: absolute joint angles < 3/5 and positive radial cost derivative
+
+=== model_check.py ===
+PASS rigid determinant, denominator ratio and connection basis
+PASS 6 rigid equations and 4 Schur complement identities
+PASS all 3 components of F_sd = -2 F_ab
+PASS F_sd(0,0) = (10/81, 0, 0)
+
+=== endpoint_check.py ===
+quadrant -1 -1 degree (20, 20) positive coefficients 441 floor(10^6 min / max) 213223
+quadrant -1 1 degree (20, 20) positive coefficients 441 floor(10^6 min / max) 229943
+quadrant 1 -1 degree (20, 20) positive coefficients 441 floor(10^6 min / max) 229943
+quadrant 1 1 degree (20, 20) positive coefficients 441 floor(10^6 min / max) 213223
+
+=== angle_check.py ===
+angle c=3/500 Bernstein leaves 1 1
+lateral and heading determinant 1
+wedge -1 degree 20 (positive, excluded) (9, 5)
+wedge 1 degree 20 (positive, excluded) (9, 5)
+
+=== trial_check.py ===
+repeat x(lo) [-0.00999999999999999999966874 +/- 6.40e-27] x(hi) [-0.01000000000000000000025923 +/- 5.17e-27]
+box: x, y, final angle and J [-0.010000000000000000 +/- 1.25e-20] [3.0972186628e-9 +/- 1.34e-20] [-5.2078206220578e-6 +/- 4.10e-20] [0.0269343121492196175 +/- 4.43e-20]
+PASS repeat effort upper numerator at scale 1e18: 26934312149219619
+free x(lo) [-0.00999999999999999999976065 +/- 4.60e-27] x(hi) [-0.01000000000000000000035115 +/- 3.00e-27]
+box: x, y, final angle and J [-0.0100000000000000000 +/- 1.25e-20] [3.3257519031e-9 +/- 2.44e-20] [-5.2082791560194e-6 +/- 3.59e-20] [0.0269343121314228467 +/- 4.80e-20]
+PASS free effort upper numerator at scale 1e18: 26934312131422848
+
+=== pure_check.py ===
+minor 8 1
+minor 16 1
+total degree 60 44
+0 -1 -1 1
+0 -1 1 21
+0 1 -1 4
+0 1 1 4
+1 -1 -1 20
+1 -1 1 1
+1 1 -1 4
+1 1 1 7
+minor 8 1
+minor 16 1
+total degree 46 30
+0 -1 -1 1
+0 -1 1 1
+0 1 -1 1
+0 1 1 1
+1 -1 -1 1
+1 -1 1 1
+1 1 -1 1
+1 1 1 1
+minor 8 1
+minor 16 1
+total degree 46 30
+0 -1 -1 1
+0 -1 1 1
+0 1 -1 1
+0 1 1 1
+1 -1 -1 1
+1 -1 1 1
+1 1 -1 1
+1 1 1 1
+minor 8 1
+minor 16 1
+total degree 46 30
+0 -1 -1 1
+0 -1 1 1
+0 1 -1 1
+0 1 1 1
+1 -1 -1 1
+1 -1 1 1
+1 1 -1 1
+1 1 1 1
+
+=== pure_modes.py ===
+sum upper 0.906008345652758 required less than 0.910116
+sum upper 0.41201966821929226 required less than 0.4225
+sum upper 10.345818119327914 required less than 10.3684
+sum upper 3.109934247343199 required less than 3.115225
+cost ceiling 0.02763 E ceiling 0.0007462686567164179 rho < 0.03083
+cost ceiling 0.026935 E ceiling 0.00022761194029850747 rho < 0.01703
+PASS
+
+=== return_check.py ===
+turn 24 16 [1, 1, 1, 1]
+lateral 24 16 [1, 1, 1, 1]
+forward 22 14 [1, 1, 1, 1]
+PASS: 390 chord intervals, return cluster, |d| > .089 and |heading| < .080
+
+=== return_velocity.py ===
+forward, lateral s 1 1 1
+d coefficients 1 1 1 1
+PASS: |d-a s_dot| > .085
+
+=== ratio96_check.py ===
+sign 1 lambda 49/20 leaves 128
+sign -1 lambda 3 leaves 128
+PASS
+
+=== pure_el.py ===
+Euler-Lagrange scalar inequalities pass, bound on r2^2 0.00675897537041948
+Euler-Lagrange coefficient leaves 4562
+
+PASS: all eleven PC-91296 computational checks

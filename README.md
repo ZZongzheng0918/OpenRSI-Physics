@@ -1,22 +1,40 @@
-# PC-91296 · Repeated strokes at the fixed target
+# PC-91296 · Repeating the half-stroke strictly increases minimum effort
 
 Zongzheng Zhang · Tsinghua University
 
-**Partial result.** For the [official problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-091296/) we prove, at $|x(T)|=0.01$, that any common minimizer must be analytic and execute a **pure translation by exactly 0.005 in magnitude in each half**. The lifted turn is zero. At every return of the initial heading, the lateral position must also be zero. There are finitely many such returns, each a simple crossing or a quadratic contact. For a stroke with quarter-shift sign reversal even each quarter must translate purely horizontally.
+**Full Solution candidate for expert review.** For the [official fixed-target problem](https://openrsi.foundation/openrsi-physics/commons/p/PC-091296/), the [proof](SOLUTION.md) gives
+$$
+ 0<J_{\rm all}<J_{\rm repeat}<0.026935 .
+$$
+A putative common minimizer would force $\max |d-.28583\dot s|>.085$ by its returns to the starting heading, and $\max |d-.28583\dot s|<.083$ by its Euler–Lagrange equation. These bounds concern the same half-period of the same stroke. They do not measure the energy gap. The proof allows arbitrary $H^1$ shapes and free timing in the problem's time parametrization.
 
-The [original proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/11659) and its [pinned analysis, §§2,10](https://github.com/DelicateNorman/odd-swimmer-locking/blob/866f232b5812b29cb4871fe5a170659f90ea574c/proof.md) supply attainment, the cost ceiling of 0.02763 and a conditional endpoint test. We remove its two hypotheses using a cost variation and curvature, independently of any harmonic cutoff or small-target expansion. The full comparison remains open because the necessary conditions may still admit a common minimizer.
+[Proposers and scope](https://github.com/OpenRSI-Foundation/physics-commons/issues/11659) · [Zhang and Cui's original results](https://github.com/DelicateNorman/odd-swimmer-locking/blob/866f232b5812b29cb4871fe5a170659f90ea574c/proof.md) · [Main proof](SOLUTION.md) · [Research record](log.md)
 
-1. [Amplitude and cost derivative](proof.md) · [check](verify.py) · [output](check_output.txt).
-2. [Endpoint obstruction](endpoint.md) · [check](endpoint_check.py) · [output](endpoint_results.txt).
-3. [Heading, differential independence and phase](phase.md) · [check](angle_check.py) · [output](angle_results.txt).
-4. [Research record](log.md).
+## Reproduction
 
-Use Python 3.7+ with its standard library.
+Use a fresh Python environment. The [recorded run](reproduction.txt) uses Python 3.12 and python-flint 0.9.0. Only the trial verification needs python-flint. The other ten checks use the standard library.
 
 ~~~sh
-python -I -B verify.py
-python -I -B endpoint_check.py
-python -I -B angle_check.py
+python -m pip install python-flint==0.9.0
+python -I -B reproduce.py
 ~~~
 
-The scripts prove finite polynomial signs and scalar inequalities by exact arithmetic. The path-space implications are analytic. No external review or formal verification is claimed.
+[The runner](reproduce.py) invokes every check separately and stops if any fails. No numerical optimization or network access is used in the checks.
+
+| Mathematical step | Verified input or claim | Script |
+|---|---|---|
+| [Localization](proof.md) | Shape bounds and radial cost derivative | [verify.py](verify.py) |
+| [Resistance, basis and curvature](model.md) | Polynomial identities for the physical model | [model_check.py](model_check.py) |
+| [Half-pose](endpoint.md) | Sign excluding a fixed curvature line | [endpoint_check.py](endpoint_check.py) |
+| [Rephasing](phase.md) | Heading, two rotated wedges, velocity minors | [angle_check.py](angle_check.py) |
+| [Feasibility](trial.md) | Scale bracket and rigorous integrated cost for [integer coefficients](trial_coeffs.json) | [trial_check.py](trial_check.py) |
+| [Integral inequalities](pure.md) | Four energy, sign and area inequalities | [pure_check.py](pure_check.py) |
+| [Harmonics](pure.md) | Infinite-tail estimates and propagated bounds | [pure_modes.py](pure_modes.py) |
+| [Return cluster](returns.md) | Rotated connection and 390 chord intervals | [return_check.py](return_check.py) |
+| [Lateral tangent](returns.md) | Pointwise lower bound on the defect | [return_velocity.py](return_velocity.py) |
+| [Multiplier](ratio96.md) | $2.45<\lambda<3$ with $DJ+\lambda Dx=0$ | [ratio96_check.py](ratio96_check.py) |
+| [Stationarity](pure_el.md) | Interval bounds for all Euler–Lagrange coefficients and upper defect estimate | [pure_el.py](pure_el.py) |
+
+The auxiliary [tighter shape estimates](trial_energy_rho.md) and [speed argument](trial_energy.md) are independent research notes outside this proof. Their separate checks are listed in those notes. The optional search programs use NumPy and SciPy. All proof parameters are fixed in the verification programs.
+
+OpenAI Codex assisted with research, programming and writing. This is a computer-assisted argument. The analytic implications are written for human verification. No formal proof or review outcome is claimed.

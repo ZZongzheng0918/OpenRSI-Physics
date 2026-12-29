@@ -1,0 +1,6 @@
+rho^2 bound 0.0002003499010243139 threshold 0.0143
+rho^2 bound 0.0001969081576261482 threshold 0.0141
+rho^2 bound 0.00019665344299661436 threshold 0.01405
+S lower 0.06935 rho squared below 0.00019167799522584871 new rho below 0.01385
+S lower 0.0694 rho squared below 0.00019111744197760892 new rho below 0.01383
+PASS

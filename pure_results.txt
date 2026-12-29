@@ -1,0 +1,51 @@
+sum upper 0.906008345652758 required less than 0.910116
+sum upper 0.41201966821929226 required less than 0.4225
+sum upper 10.345818119327914 required less than 10.3684
+sum upper 3.109934247343199 required less than 3.115225
+cost ceiling 0.02763 E ceiling 0.0007462686567164179 rho < 0.03083
+cost ceiling 0.026935 E ceiling 0.00022761194029850747 rho < 0.01703
+PASS
+minor 8 1
+minor 16 1
+total degree 60 44
+0 -1 -1 1
+0 -1 1 21
+0 1 -1 4
+0 1 1 4
+1 -1 -1 20
+1 -1 1 1
+1 1 -1 4
+1 1 1 7
+minor 8 1
+minor 16 1
+total degree 46 30
+0 -1 -1 1
+0 -1 1 1
+0 1 -1 1
+0 1 1 1
+1 -1 -1 1
+1 -1 1 1
+1 1 -1 1
+1 1 1 1
+minor 8 1
+minor 16 1
+total degree 46 30
+0 -1 -1 1
+0 -1 1 1
+0 1 -1 1
+0 1 1 1
+1 -1 -1 1
+1 -1 1 1
+1 1 -1 1
+1 1 1 1
+minor 8 1
+minor 16 1
+total degree 46 30
+0 -1 -1 1
+0 -1 1 1
+0 1 -1 1
+0 1 1 1
+1 -1 -1 1
+1 -1 1 1
+1 1 -1 1
+1 1 1 1

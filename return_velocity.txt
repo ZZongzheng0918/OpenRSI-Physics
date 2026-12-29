@@ -1,0 +1,3 @@
+forward, lateral s 1 1 1
+d coefficients 1 1 1 1
+PASS: |d-a s_dot| > .085

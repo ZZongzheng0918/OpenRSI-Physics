@@ -7,3 +7,11 @@
 - 03:49–03:51. An independent Codex review checked the phase derivative, the coordinate reflection, the proof from the weak equations and the exact resistance formulas. Added a lateral determinant check and the finite-order contact lemma. The listed three commands reproduce the finite checks. No proof that the surviving class is empty is asserted.
 
 OpenAI Codex (GPT-6) assisted with research, verification and writing. This is a selected research summary.
+
+## Completion of the pure-translation argument, 29 December 2026 UTC
+
+- The earlier necessary conditions above are retained as the first stage of the proof. The [trial construction](trial.md) gave a sharper ceiling. Its two upper bounds alone give no strict comparison.
+- [The residual and area inequalities](pure_log.md) localized the repeated half-stroke to an ellipse with a rigorously bounded tail. During review we corrected the ordering of a transposed matrix product in the Young estimate and repeated the tests.
+- Working with the almost rotating variable s+i d/K enabled a short-arc estimate for all heading zeros. A single first-harmonic bound on the arc endpoints was too weak. Interpolating their values reduced the error norm through the harmonics 2–4. This gives the lower bound in [the return argument](returns.md).
+- The independent velocity estimate initially assumed a multiplier interval. Two signed radial inequalities, retaining the lateral displacement in the adjoint, verified a strictly smaller interval. The coefficient signs, displacement boundary terms and the contact condition were rechecked separately.
+- Cross-checks tightened the two Fourier sums, explicitly covered the last sine interval, and verified the physical resistance and both curvature conventions as polynomial identities. The [full replay](reproduction.txt) passed all eleven stages. The optional stronger first-integral estimates are not used in the contradiction.

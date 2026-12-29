@@ -62,4 +62,4 @@ $$
 $$
 A box is discarded only if **one fixed** signed inequality fails strictly at all four corners. Bilinearity then makes it fail throughout that box. All other boxes require positive Bernstein coefficients, with exact bisection until certified. Each of the two tests of bidegree $(20,20)$ uses nine positive and five excluded rectangles. See [output](angle_results.txt). All scalar tangent bounds use upper sine and lower cosine Taylor polynomials.
 
-The conditions exclude many repeated strokes as possible unrestricted minimizers. We have not excluded every analytic, purely translating half-stroke satisfying the conditions above.
+The remaining purely translating case is excluded in [the complete argument, §§3–4](SOLUTION.md).

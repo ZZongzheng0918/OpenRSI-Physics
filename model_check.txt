@@ -1,0 +1,4 @@
+PASS rigid determinant, denominator ratio and connection basis
+PASS 6 rigid equations and 4 Schur complement identities
+PASS all 3 components of F_sd = -2 F_ab
+PASS F_sd(0,0) = (10/81, 0, 0)
