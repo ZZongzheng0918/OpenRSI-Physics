@@ -1,0 +1,21 @@
+{
+  "id": "PC-091294",
+  "no": 91294,
+  "title": "Can a single dead-time scan separate two unresolved thermal spectra?",
+  "statement": "In dimensionless time let $Z_1,Z_2$ be independent stationary zero-mean proper complex Gaussian fields in orthogonal polarizations, each with zero unconjugated covariance and\n$$\n \\mathbb E[Z_j(t)\\overline{Z_j(s)}]=\\int_{-1}^1 e^{i(t-s)x}\\,d\\mu_j(x).\n$$\nHere $\\mu_j$ are even probability measures on $[-1,1]$ in angular frequency offsets about zero. Allow atoms, continuous parts and mixtures. Each ideal mean flux is one.\n\nGiven the fields, incident arrivals are Poisson with intensity $I(t)=|Z_1(t)|^2+|Z_2(t)|^2$. Use one paralyzable counter: an event is recorded only if there was no incident arrival in the preceding interval of length $h$. Even missed arrivals restart this interval. The only data are the stationary ensemble rates\n$$\n R(h)=\\mathbb E\\left[I(0)\\exp\\left(-\\int_{-h}^0 I(s)\\,ds\\right)\\right],\n \\qquad 0<h<1 .\n$$\n\n**Does identical $R$ on this interval imply identical unordered pairs of spectral measures, counting multiplicity?** There is no polarization resolution, attenuation scan, separate time correlation data or assumption that a single trajectory represents the ensemble.",
+  "field": "optics_photonics",
+  "type": "conjecture",
+  "verification": "expert",
+  "proposers": [
+    {
+      "name": "Xinglang Zhang",
+      "affiliation": "Independent Researcher"
+    },
+    {
+      "name": "Zhiqing Cui",
+      "affiliation": "HKUST"
+    }
+  ],
+  "community_issue": 11318,
+  "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/11318"
+}

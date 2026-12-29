@@ -1,0 +1,26 @@
+## audit_check.py
+PASS 225 cycle integrals in reduction section 4
+PASS 2304 Cauchy projection residuals including empty higher set
+
+## spectral21_check.py
+PASS exact Cauchy coefficients 62 and normalized adjugate entries 396
+PASS odd Schur identities with a reflecting tail 36
+PASS finite recurrence constants, interpolation basis sums and power margins
+These finite checks do not certify infinite-support recovery by themselves.
+
+## spectral21_all_check.py
+PASS reflected contractions and both differentiated inverse identities 28
+PASS 20 confluent sampling determinants including mesh resonances up to size 20
+PASS dyadic summation and central scale factors
+Finite algebra checks only. Infinite estimates are proved in the notes.
+
+## gmore94_check.py
+zero line False y 1 rate 0.1796366042 limit 1.5
+zero line False y 8 rate 0.5296691307 limit 1.5
+zero line False y 40 rate 1.202745904 limit 1.5
+zero line False y 100 rate 1.381100089 limit 1.5
+zero line True y 1 rate 0.1787071099 limit 1.5
+zero line True y 8 rate 0.5161342824 limit 1.5
+zero line True y 40 rate 1.199019297 limit 1.5
+zero line True y 100 rate 1.388060299 limit 1.5
+PASS

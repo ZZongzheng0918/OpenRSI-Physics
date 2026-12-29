@@ -1,0 +1,10 @@
+# Research record for PC-91294
+
+2026-12-29, UTC. This technical summary accompanies [selected timestamped tool events](trace/session.jsonl). The event subset includes intermediate files and failed checks. It omits several prerequisites, unrelated work and later editing.
+
+* The [proposal](https://github.com/OpenRSI-Foundation/physics-commons/issues/11318) already handles finite spectra, including line coincidences. This is a starting theorem. The objective here was to reach infinitely many positive lines and allow unrestricted competitors. [#13040](https://github.com/OpenRSI-Foundation/physics-commons/issues/13040) gives a different sufficient condition for uniqueness based on saturation.
+* The determinant on imaginary time has a growth rate given by the sum of distinct positive locations. The growth bound first restricts every alternative decomposition. Zero rows then supply the multiset of radii and offsets. A row position alone does not separate two copies of a common line with coincident offsets.
+* At 15:30–15:41 the selected events cover endpoint identities, normalized odd blocks, and the move from a restricted scale argument to the summable case. A weighted scale selection controls both the tail and the derivative cost. Comparing samples on actual rows separates support changes from mass changes. The sampling argument uses confluent comparisons at resonances. The sum of both measures is recovered before the unordered pair, removing the need to label all rows consistently.
+* The release audit separated the endpoint and row lemmas, verified the links between the four proofs and restored explicit attribution for the entire finite case. An independent program checks Cauchy projection residuals and the known-sum integral coefficients. Four checks were replayed at 16:25, with [results](check_output.txt).
+
+The theorem is analytic. The finite checks exercise the identities and are not a formal verification of the infinite passage. Questions involving nonsummable positive support sums are outside this submission.
