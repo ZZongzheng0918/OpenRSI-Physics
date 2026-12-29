@@ -1,0 +1,4 @@
+quadrant -1 -1 degree (20, 20) positive coefficients 441 floor(10^6 min / max) 213223
+quadrant -1 1 degree (20, 20) positive coefficients 441 floor(10^6 min / max) 229943
+quadrant 1 -1 degree (20, 20) positive coefficients 441 floor(10^6 min / max) 229943
+quadrant 1 1 degree (20, 20) positive coefficients 441 floor(10^6 min / max) 213223

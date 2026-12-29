@@ -1,0 +1,4 @@
+angle c=3/500 Bernstein leaves 1 1
+lateral and heading determinant 1
+wedge -1 degree 20 (positive, excluded) (9, 5)
+wedge 1 degree 20 (positive, excluded) (9, 5)

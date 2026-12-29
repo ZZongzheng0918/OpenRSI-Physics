@@ -1,0 +1,7 @@
+global Bernstein leaves 16 16
+local Bernstein leaves 1 1
+radial (Fraction(1, 1), Fraction(1, 1)) Bernstein leaves 1 1
+radial (Fraction(1, 1), Fraction(10, 9)) Bernstein leaves 1 1
+radial (Fraction(10, 9), Fraction(1, 1)) Bernstein leaves 1 1
+radial (Fraction(10, 9), Fraction(10, 9)) Bernstein leaves 1 1
+PASS: absolute joint angles < 3/5 and positive radial cost derivative
