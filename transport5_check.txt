@@ -1,0 +1,2 @@
+PASS 5994 lifted permutations including ties and windings
+PASS exact reanchoring and the conditional variance identity

@@ -1,0 +1,57 @@
+{
+  "id": "PC-091312",
+  "no": 91312,
+  "title": "What is the sharp Landauer erasure cost with only two spin gaps?",
+  "summary": "Erasing a fair qubit heats a finite bath. If there are only **two settings** for the one-spin energy gaps, what is the sharp leading cost beyond the Landauer limit? Take inverse temperature and Boltzmann's constant equal to one",
+  "statement": "Erasing a fair qubit heats a finite bath. If there are only **two settings** for the one-spin energy gaps, what is the sharp leading cost beyond the Landauer limit?\n\nTake inverse temperature and Boltzmann's constant equal to one and natural logs. Let $S$ be a qubit and $B$ a bath of $n$ qubits with\n\n$$\n H=\\sum_{j=1}^n x_j |1\\rangle\\langle1|_j,\\qquad\n x_j\\ge0,\\quad \\#\\{x_1,\\ldots,x_n\\}\\le d,\\qquad\n \\tau=e^{-H}/\\operatorname{Tr}(e^{-H}).\n$$\n\nApply an arbitrary joint unitary to $I_2/2\\otimes\\tau$ and call the output $\\sigma$. No energy conservation restriction, extra system or bath refresh. Require $\\langle1|\\sigma_S|1\\rangle\\le n^{-4}$. Let\n\n$$\n Q=\\operatorname{Tr}[H(\\sigma_B-\\tau)],\\qquad\n L_d(n)=\\inf n(Q-\\log 2).\n$$\n\nTake the infimum over the allowed gaps, multiplicities and unitaries, separately for each $n$, with value $+\\infty$ if infeasible. In particular the two gaps need not stay fixed, separated, bounded or in fixed proportions. The remaining system entropy is uniformly $O(n^{-4}\\log n)$, so using entropy production gives the same limiting question.\n\n**Does $L_2(n)$ converge? Determine the limit, or both the lower and upper limits if they differ.** An exact variational characterization independent of $n$ that uniquely fixes the values would count.",
+  "best_known": "Lipka-Bartosik and Perarnau-Llobet give an order $1/n$ obstruction for noninteracting baths. The smooth heat-capacity benchmark here is $(\\log 2)^2/(2c_*)$, where $c_*=\\max_{x\\ge0}x^2/(4\\cosh^2(x/2))$. Optimizing general spectra or restricting the unitary to sequential swaps changes the feasible set.\n\n**Our partial results for review**, with proofs in the note:\n\n$$\n L_1(n)\\to\\infty,\\qquad\n 0.6485\\le\\liminf L_2(n)\\le\\limsup L_2(n)<\\infty,\\qquad\n L_3(n)\\to(\\log 2)^2/(2c_*)=0.54692789\\ldots .\n$$\n\nFor two **fixed positive** gaps with both fractions bounded below, the optimum scaled excess stays bounded over all sufficiently large sizes exactly when their ratio $\\rho$ satisfies $\\inf_{m\\ge1} m\\,\\mathrm{dist}(m\\rho,\\mathbb Z)>0$.",
+  "field": "statistical",
+  "sub": "other",
+  "also": [],
+  "tags": [],
+  "status": "open",
+  "type": "numerical_bound",
+  "tier": "open_problem",
+  "evidence": "N",
+  "checked": "2026-12-29",
+  "verification": "expert",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2411.00944",
+      "title": "Minimizing Dissipation via Interacting Environments: Quadratic Convergence to Landauer Bound",
+      "role": "background"
+    },
+    {
+      "url": "https://arxiv.org/abs/2506.10059",
+      "title": "Cooling a Qubit using n Others",
+      "role": "background"
+    },
+    {
+      "url": "https://arxiv.org/abs/1702.03357",
+      "title": "Finite-bath corrections to the second law of thermodynamics",
+      "role": "background"
+    },
+    {
+      "url": "https://zenodo.org/records/25345168",
+      "title": "The finite-size heat of erasure: a returned memory and a fixed memory",
+      "role": "background"
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.22885062",
+      "title": "Sharp heat bounds for erasure with a finite reservoir",
+      "role": "background"
+    }
+  ],
+  "proposers": [
+    {
+      "name": "Xinglang Zhang",
+      "affiliation": "Independent Researcher"
+    },
+    {
+      "name": "Zhiqing Cui",
+      "affiliation": "HKUST"
+    }
+  ],
+  "community_issue": 12090,
+  "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/12090"
+}
