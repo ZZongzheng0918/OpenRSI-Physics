@@ -1,0 +1,8 @@
+16 quaternion maps, 256 exact inner products
+volume degree 11 terms/min/max/sum (1800, 1, 8664, 1036800)
+first area degree 10 terms/min/max/sum (1017, 1, 865, 69120)
+five-block energy excess greater than 332427203/3072000000000
+14 positive intervals, all 84 bath words checked, 63 nonscalar coefficients zero
+Moment and area polynomial identities hold exactly.
+D: degree 10, 1515 nonzero coefficients, all negative, range [-2252,-1].
+D(1,1,1,1,1,1) = -207360.
