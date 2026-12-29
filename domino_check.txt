@@ -1,0 +1,2 @@
+All exact constant checks passed.
+Final linear margin after quadratic losses exceeds 0.0209: True

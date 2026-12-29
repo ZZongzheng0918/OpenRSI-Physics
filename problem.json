@@ -1,0 +1,47 @@
+{
+  "id": "PC-091313",
+  "no": 91313,
+  "title": "Can patterned spacing beat the fastest uniform wave in a hinged domino cascade?",
+  "summary": "Can repeated groups of closely and widely spaced domino pendulums carry a gravity-driven front faster than the best uniform arrangement? Consider the following **dense limit**. Let $p$ be a periodic piecewise constant gap profile",
+  "statement": "Can repeated groups of closely and widely spaced domino pendulums carry a gravity-driven front faster than the best uniform arrangement?\n\nConsider the following **dense limit**. Let $p$ be a periodic piecewise constant gap profile with any period $P>0$, finitely many intervals per period and all values strictly above $4/9$. There is no fixed mean constraint. At each front position $x$, solve in distance $t\\ge0$ back into the moving row:\n\n$$\n u_{tt}(x,t)=p(x-t)u(x,t),\\qquad u(x,0)=1,\\quad u_t(x,0)=0.\n$$\n\nContinue $u,u_t$ continuously through jumps. Set\n\n$$\n L(x)=\\int_0^\\infty u(x,t)^{-2}\\,dt,\\qquad\n J(x)=\\int_0^\\infty u(x,t)^{-4}\\,dt .\n$$\n\nUse the unique positive absolutely continuous $P$-periodic solution of\n\n$$\n W'(x)=p(x)(3-2L(x))-W(x)/J(x).\n$$\n\nHere $L\\le 1/\\sqrt{\\min p}<3/2$ by comparison. The source is positive, and the homogeneous equation contracts. Define the dimensionless mean travel time\n\n$$\n C[p]=\\frac1P\\int_0^P p(x)\\sqrt{J(x)/W(x)}\\,dx.\n$$\n\n**Is $C[p]\\ge1$ for every such profile?** One example with $C[p]<1$ would exhibit faster propagation.\n\nMechanical meaning: pendulums have the mass distribution of rectangular dominoes of height $H$ and thickness $dH$, on fixed lower leading pivots. The pitch at site $i$ is $H(d+\\tfrac92 d^3 p_i)$, with profile cell width $3d^2/2$ in $x$. An upper pin pushes on a straight guide on the following pendulum. Use frictionless persistent contact and perfectly plastic velocity projection at impact. Separate axial lanes prevent other contacts. Ordinary solid tiles in a common plane could interfere as gaps change.\n\nFor the developed wave (not the starting push), $J$ is a scaled inertia and $W$ the kinetic energy in units of $mgH/2$. The note derives the following limit for speed $V$ in gravity $g$, uniformly in the number of sites per repeat for gap settings in any fixed compact subinterval of $(4/9,\\infty)$:\n\n$$\n \\frac{dV}{\\sqrt{3gH/(1+d^2)}}=\\frac{\\sqrt{2/27}}{C[p]}+O(d^2).\n$$",
+  "best_known": "The uniform plastic train is motivated by van Leeuwen's contact and collision laws. Here $p=r^2$ constant gives $C^2=r^3/(3r-2)$, minimized at $r=1$.\n\n**Partial results for review.** In addition to the mechanical limit and the signs of the contact forces and impulses, we obtain a positive quadratic time penalty along every fixed nonzero bounded periodic perturbation of the optimum (nonzero in mean square). The coefficient for a cosine at nonzero frequency $k$ exceeds $1/[32(1+k^2)]$ and is asymptotic to $1/(16k^2)$.",
+  "field": "nonlinear_dynamics",
+  "sub": "other",
+  "also": [],
+  "tags": [],
+  "status": "open",
+  "type": "conjecture",
+  "tier": "open_problem",
+  "evidence": "N",
+  "checked": "2026-12-29",
+  "verification": "expert",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/physics/0401018",
+      "title": "The Domino Effect",
+      "role": "background"
+    },
+    {
+      "url": "https://arxiv.org/abs/1301.0615",
+      "title": "Domino Magnification",
+      "role": "background"
+    },
+    {
+      "url": "https://arxiv.org/abs/2204.07997",
+      "title": "How Fast are Domino Waves?",
+      "role": "background"
+    }
+  ],
+  "proposers": [
+    {
+      "name": "Xinglang Zhang",
+      "affiliation": "Independent Researcher"
+    },
+    {
+      "name": "Zhiqing Cui",
+      "affiliation": "HKUST"
+    }
+  ],
+  "community_issue": 12102,
+  "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/12102"
+}
