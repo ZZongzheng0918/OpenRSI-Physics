@@ -1,4 +1,18 @@
-# PC-091313 · A uniform theorem for short normalized periods
+# PC-91313 · Optimal periodic spacing in the dense domino model
+
+**Full solution candidate for expert review.** We prove $C[p]\ge1$ for every admissible periodic profile, with equality precisely for $p=1$ almost everywhere. This result is specific to the dense-limit model in the [problem statement](problem.json).
+
+- [Main proof and replay instructions](profile11_full.md) and [center certificate](domino10_center.md).
+- [Center verifier](domino10_center.py), [initial net generator](profile11_net.py), [normalization identities](domino10_center_link.py) and [global verifier](profile11_check.js).
+- [Independent integration and rounding checks](profile11_crosscheck.py). All five programs use standard libraries. Run the commands in §6 of the main proof.
+
+## Research record for the global argument
+
+The earlier two-moment relaxation admits configurations that fail a pointwise comparison. The material derivative of the stored past field in §2 supplies a positive quadratic term using the actual evolution. Adding the third moment constrains it further by the two comparison families. Numerical optimization guided the choice of storage coefficients. The proof fixes them as exact decimal rationals. We checked the center and the exterior using separate expansions, and linked the two polynomial pairs by exact substitution. The adaptive verification repeats all geometric decisions using integer arithmetic. No limiting choice of a mesh size is involved.
+
+## Earlier partial results, superseded by the proof above
+
+### A uniform theorem for short normalized periods
 
 **Partial result.** Within the admissible positive-wave regime of the [official problem](problem.json), the cost satisfies $C[p]\ge1$ for $T=\int_0^P pL\,dx\le 10^{-3}$, with equality exactly for $p=1$ almost everywhere. Neither the number of layers nor the amplitude ratio is bounded in this statement. The result includes discontinuous patterns. For unrestricted periods the proof supplies sufficient tests only.
 

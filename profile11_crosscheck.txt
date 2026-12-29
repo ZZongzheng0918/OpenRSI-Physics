@@ -1,0 +1,2 @@
+PASS envelope integrals, tangency and upper graph identities
+PASS all 840 directed roundings by direct tensor summation

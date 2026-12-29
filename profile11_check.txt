@@ -1,0 +1,1 @@
+PASS complete tree 75655 Bernstein leaves 14115 geometric exclusions 23687 central boxes 26 maximum depth 37

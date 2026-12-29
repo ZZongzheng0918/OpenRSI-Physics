@@ -1,0 +1,4 @@
+terms 223 4835
+PASS X(0)=1 and X>0 throughout the full box
+patches and maximum depth [197, 5]
+PASS X-Z^3>0 off the origin, zero at the origin

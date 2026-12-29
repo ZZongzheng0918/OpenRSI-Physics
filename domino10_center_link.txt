@@ -1,0 +1,2 @@
+PASS center X = L^3 times exterior X
+PASS center X-Z^3 = L^3 times exterior X-Z^3
