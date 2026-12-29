@@ -8,7 +8,7 @@ $$
 $$
 A putative common minimizer would force $\max |d-.28583\dot s|>.085$ by its returns to the starting heading, and $\max |d-.28583\dot s|<.083$ by its Euler–Lagrange equation. These bounds concern the same half-period of the same stroke. They do not measure the energy gap. The proof allows arbitrary $H^1$ shapes and free timing in the problem's time parametrization.
 
-[Proposers and scope](https://github.com/OpenRSI-Foundation/physics-commons/issues/11659) · [Zhang and Cui's original results](https://github.com/DelicateNorman/odd-swimmer-locking/blob/866f232b5812b29cb4871fe5a170659f90ea574c/proof.md) · [Main proof](SOLUTION.md) · [Research record](log.md)
+[Proposers and scope](https://github.com/OpenRSI-Foundation/physics-commons/issues/11659) · [Zhang and Cui's original results](https://github.com/DelicateNorman/odd-swimmer-locking/blob/866f232b5812b29cb4871fe5a170659f90ea574c/proof.md) · [Concurrent partial result #13107](https://github.com/OpenRSI-Foundation/physics-commons/issues/13107) · [Main proof](SOLUTION.md) · [Research record](log.md)
 
 ## Reproduction
 
