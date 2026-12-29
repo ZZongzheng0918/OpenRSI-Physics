@@ -1,0 +1,9 @@
+# Selected research record
+
+All times are UTC on 2026-12-29. This summary records research steps and corrections, with times rounded to minutes. It omits private conversation and is not a complete transcript.
+
+- **03:02** Read [the official catalog record](https://github.com/OpenRSI-Foundation/openrsi-physics/blob/main/data/commons/p/4564.json) and [proposal #11306](https://github.com/OpenRSI-Foundation/physics-commons/issues/11306). The catalog listed an open expert-review problem. Searches for the padded and unpadded number and qutrit design keywords found no separate solution to the 20-ray question.
+- **03:03** Investigated the projection of rank 18 described in the proposal. The complementary vectors need not have real pairings. Tensoring their conjugates with the qutrits gives real pairings. The resulting symmetric unitary gives a polynomial determinant of the same bidegree as the evaluation space. The first argument applied only when all complementary vectors were nonzero.
+- **03:03–03:04** Checked the missing case. Two saturated weights imply incompatible intersection masses or counts. A single saturated ray leaves a possible kernel term. Comparing coefficients gives the diagonal entries 18, −12, −12, forcing its coefficient to vanish. Jointly rotating the two block rows and columns proves tensor factorization.
+- **03:04–03:05** Checked the literature and the 21-point upper bound in [Bilyk et al., §5.2.11](https://arxiv.org/pdf/1908.00885#page=28). Wrote the analytic proof, including the measurement reduction, all lower-dimensional cases, and the phase sums for the attaining example.
+- **03:06–03:07** Checked the exact identities in Python. The first run failed on an older interpreter lacking math.prod. Replacing it by three explicit factorial factors made the script compatible with Python 3.7. The rerun passed. See [output](check_output.txt). No numerical fitting was used.

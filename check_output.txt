@@ -1,0 +1,4 @@
+Reproducing kernel: all 324 entries of C G = I_18.
+Saturated pairs: common orthogonal masses 1/16 and 1/48, both excluded.
+Diagonal sums are nonzero. The final lower bound 17/18 exceeds 1/2.
+Attainment: 21 distinct weighted rays, 210 pair tests, 100 Haar moments.
