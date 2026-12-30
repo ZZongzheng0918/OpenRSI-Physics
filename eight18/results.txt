@@ -1,0 +1,6 @@
+p ['46.43', '52.36', '-47.71']
+empty quotient degree 5 cells/depth (1, 0)
+occupied quotient degree 12 cells/depth (5, 4)
+p ['44.30', '94.04', '-183.45', '101.22']
+empty quotient degree 6 cells/depth (1, 0)
+occupied quotient degree 14 cells/depth (7, 4)

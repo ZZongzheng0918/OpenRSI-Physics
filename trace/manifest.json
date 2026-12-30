@@ -1,0 +1,101 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-91370",
+  "models": [
+    "GPT-6"
+  ],
+  "harness": "OpenAI Codex",
+  "started": "2026-12-30T02:08:14Z",
+  "ended": "2026-12-30T02:54:19Z",
+  "events": 36,
+  "events_with_time": 36,
+  "kind": "log",
+  "complete": false,
+  "omitted": [
+    "Curated research log assembled from saved local artifacts and actual replay outputs. Times are UTC last-write times of artifacts and replay output files. Explanations and command descriptions are retrospective. Some earlier research, exploratory code and raw invocations are omitted. No full chat export.",
+    "Conversations, unrelated work, private metadata, machine paths and large exploratory arrays are excluded."
+  ],
+  "removed": {},
+  "sources": [
+    {
+      "file": "walks.py",
+      "sha256": "f7693a481d39773b2580e5e84cda50a6d8856ff7c1b38d7024f7e55ece7480c0"
+    },
+    {
+      "file": "proof.md",
+      "sha256": "c041dbad38e50f38bbd17c02d492465cb789a478a9a5040f9de8d3f57162935a"
+    },
+    {
+      "file": "local.md",
+      "sha256": "6b56a89b3b90086064e6391bfb3581c97649ce8ee8331905e6934c9b8f7ac361"
+    },
+    {
+      "file": "eight18/scalar.py",
+      "sha256": "ecc2e1a67942b1eb30668cd352277a337b0a38c0914b4c21a289f157fa719804"
+    },
+    {
+      "file": "eight18/results.txt",
+      "sha256": "181cf4ff5990143ceb46a0015abb5f976f51993959b0b7c2c4097ac15e6f5dfc"
+    },
+    {
+      "file": "eight18/adverse.py",
+      "sha256": "fcfc5cf24cc998841daaf72028118bcad66f7a3bc8638cd9ac7f16fcdfc3e98e"
+    },
+    {
+      "file": "twelve18/fit.py",
+      "sha256": "50c685288cbaa9cda4145d44d9851c126e9e348cb02de825e3ac627b9eb11b2f"
+    },
+    {
+      "file": "sos18/search.py",
+      "sha256": "acde2883319b837731785fa41274369ab9d2e99f04f6375972bf817e2967f31a"
+    },
+    {
+      "file": "sos18/sol8_7.npz",
+      "sha256": "63eb64c9be952ba989fc671e4db35e8f6bd1c02b25c08ab3a1d0bae3d04a4f15"
+    },
+    {
+      "file": "sos18/twelve.py",
+      "sha256": "257bf7c541bbd24709e8e3bd43be42430ae133e2468b603017be2dcff5c66142"
+    },
+    {
+      "file": "sos18/solve12.py",
+      "sha256": "7e9b7717d5f80a5e46ec36b5abf0b42f678076d02e807d114ec511b274d4150d"
+    },
+    {
+      "file": "sos18/extend.py",
+      "sha256": "f6a20ae83052ebdf8fbe99c9ca6952b32c6ebdb78569a401784818d3f61fe2d3"
+    },
+    {
+      "file": "sos18/ext12.npz",
+      "sha256": "4431a0ed587f7effce80fab4c849e1440d69e3d813731be8bbb81530e540122c"
+    },
+    {
+      "file": "sos18/project.py",
+      "sha256": "1ef6ac9aa961f13a537fe47d0b7c2018e70d6e6e0d9ec39098b552dcf4fb24c2"
+    },
+    {
+      "file": "sos18/new5.npz",
+      "sha256": "42145ce0cbeaf53880cf49a6ddc3cc51a20af9ecaf62fbb59b79ccfe92bdd260"
+    },
+    {
+      "file": "sos18/lift.py",
+      "sha256": "fdaeaf85f32f1555b74380d917f060ab87045bf7596d689f026a1a8058e4eb2e"
+    },
+    {
+      "file": "sos18/make.py",
+      "sha256": "de7c3e735fb3df16952cde23b356f2235f63900471c3f15c9513de2604ba2214"
+    },
+    {
+      "file": "sos18/side8.json",
+      "sha256": "dd5353f7180cf5834718eec0b57c67c0c5ebd3fdb1d07409d44d5c8c0022dfcc"
+    },
+    {
+      "file": "sos18/side12.json",
+      "sha256": "d720604c8716a4bb1eb5fb50d9c6b74d0db798f57dd6fd0e7dd3453a3ccecc35"
+    },
+    {
+      "file": "twelve18/cross.txt",
+      "sha256": "cc66383a68e72b99b5633ac760e35c516e437a74a133d641e6cc3729fe5ddcb5"
+    }
+  ]
+}

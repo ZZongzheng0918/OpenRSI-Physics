@@ -2,7 +2,7 @@
 
 Research draft for [PC-91370](problem.json). The new argument is the finite-volume comparison below. It uses the published online **proof ingredients** of Qiwei Zhang, with the dependencies specified here. It does not assume the desired finite-volume result at any size.
 
-**Result.** For $L=4m$, $4\le m\le127$, the minimum over all fields is attained at uniform quarter flux. In fact the minimizing fields have a common face phase $i$ or $-i$, and both straight cycle products are $\xi=(-1)^{m-1}$. Such fields exist by taking unit horizontal hops and vertical hops $i^x$ with constant extra phases in each direction to realize the cycle products. Complex conjugation supplies the other orientation. This leaves $L=8,12$ open.
+**Result.** For $L=4m$, $4\le m\le127$, the minimum over all fields is attained at uniform quarter flux. In fact the minimizing fields have a common face phase $i$ or $-i$, and both straight cycle products are $\xi=(-1)^{m-1}$. Such fields exist by taking unit horizontal hops and vertical hops $i^x$ with constant extra phases in each direction to realize the cycle products. Complex conjugation supplies the other orientation. A separate [finite Laurent certificate](sos18/proof.md) proves the same conclusion for $m=2,3$.
 
 ## 1. Precise inputs from the plane comparison
 

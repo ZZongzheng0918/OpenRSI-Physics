@@ -1,0 +1,8 @@
+L 8 Gram blocks 6 orders [119, 110, 110, 112, 84, 68]
+central identity passed, minimum eigenvalue > 1/100000
+exact directions 0 norm cost <= 0 nonconstant orbits 775
+PASS 8
+L 12 Gram blocks 26 orders [311, 285, 162, 84, 294, 216, 104, 248, 131, 54, 138, 54, 68, 2, 2, 2, 2, 2, 2, 2, 2, 13, 13, 13, 13, 13]
+central identity passed, minimum eigenvalue > 1/100000
+exact directions 12 norm cost <= 3199/30000000000000000000000 nonconstant orbits 2769
+PASS 12
