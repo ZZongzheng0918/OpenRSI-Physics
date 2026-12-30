@@ -1,6 +1,6 @@
 # A six-site pressure bound with an exact alternating mode
 
-This proves (4) of [the energy comparison](energy.md). Throughout, all decimals are exact. Sites are $1,\ldots,6$, edges $(i,j)$ are in lexicographic order with $k=j-i$. Let $D_{ij}$ be the sum of the reference gaps on the edge. We only use this section at unit reference gaps. Statements below on persistence by continuity are unnecessary for the main proof, which uses quantitative transport instead. Actual consecutive axial gaps are arbitrary nonnegative numbers, with sums $z_{ij}$. Let $Y_i$ be arbitrary vectors and $v_i=(-1)^{i-1}$. Use the edge weights
+This proves (4) of [the energy comparison](energy.md). Throughout, all decimals are exact. Sites are $1,\ldots,6$, edges $(i,j)$ are in lexicographic order with $k=j-i$. Let $D_{ij}$ be the sum of the reference gaps on the edge. The certificate used here is at unit reference gaps, $D_{ij}=k$. Throughout this note every statement about nearby references is restricted to **normalized** reference gaps $\ell_s\ge1$, so $D_{ij}=\sum_{s=i}^{j-1}\ell_s\ge k$. This restriction concerns the reference only. Actual consecutive axial gaps are arbitrary nonnegative numbers, with sums $z_{ij}$. Let $Y_i$ be arbitrary vectors and $v_i=(-1)^{i-1}$. Use the edge weights
 $$
  1000p=(110,232,230,500,1000,239,268,540,500,302,268,230,239,232,110).
 $$
@@ -14,6 +14,12 @@ $$
  10000 A=(260,260,78,0,0,-48,-260,-156,0,-424,-260,78,-48,260,260).
 $$
 The $A$ terms sum to zero at each rank. They redistribute the local cost without changing the sum over translated windows. The two remaining corrections pay for the Fourier tail.
+
+**Scope of the reference estimates.** The inequality $L_D\preceq L$ below follows term by term from $D_{ij}\ge k$ and $p_{ij}>0$. There is no two-sided neighborhood assertion at unit spacing. In [the transport argument](transport.md) one divides by the shortest reference gap. The path starts at unit gaps and has $\ell_s=1+\theta h_s$ with $0\le h_s\le1$ and $0\le\theta\le e$. The proof uses quantitative transport from the unit certificate, independently of the continuity remarks below. For the enlarged tolerance $e\le .0086$ use [the weighted extension](advance18.md), including its longer-edge estimate. Indeed for $i\le s<j$,
+$$
+ \frac{\ell_s}{D_{ij}}\le\frac{\ell_s}{k-1+\ell_s}\le\frac{1+e}{k+e}.
+$$
+This keeps the contribution of the selected gap in the denominator.
 
 The desired bound is
 $$
