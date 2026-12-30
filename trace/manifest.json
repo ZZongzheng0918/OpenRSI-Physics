@@ -5,53 +5,46 @@
     "GPT-6"
   ],
   "harness": "OpenAI Codex",
-  "started": "2026-12-30T02:04:03Z",
-  "ended": "2026-12-30T02:53:46Z",
-  "events": 17,
-  "events_with_time": 17,
-  "kind": "log",
+  "kind": "session",
   "complete": false,
-  "omitted": [
-    "Curated research log assembled from saved local artifacts and actual replay outputs. Times are UTC last-write times of artifacts and replay output files. Explanations and command descriptions are retrospective. Some earlier research, exploratory code and raw invocations are omitted. No full chat export.",
-    "Conversations, unrelated work, private metadata, machine paths and large exploratory arrays are excluded."
-  ],
-  "removed": {},
+  "started": "2026-12-30T01:57:56Z",
+  "ended": "2026-12-30T02:54:20Z",
+  "events": 132,
+  "events_with_time": 132,
+  "unreadable_lines": 0,
   "sources": [
     {
-      "file": "proof.md",
-      "sha256": "76c2bcbc9f71396af4768026ec86d4fecc14d22fc1c3111d69657a92f8b04e87"
+      "file": "redacted-main",
+      "events": 5
     },
     {
-      "file": "log.md",
-      "sha256": "028fc651c7d483ab10fecaa5054c29530339ab937ff90bdf93232b5fd1a92aae"
+      "file": "redacted-preliminary",
+      "events": 53
     },
     {
-      "file": "phases18/curves.md",
-      "sha256": "1fd154933cad4fdb21c013a4069f882f4ce9aa4715cf86c2a123d283ab910dc9"
+      "file": "redacted-construction",
+      "events": 34
     },
     {
-      "file": "phases18/solution.md",
-      "sha256": "ae79b476d0c79c4a302b01a110e0d0b83b44d74c8a81ec9453a164505c685a64"
-    },
-    {
-      "file": "phases18/results.txt",
-      "sha256": "088370f79f9ad80228b5fe1c0d059fcee5eeb3799b97dc308c886ed78a009970"
-    },
-    {
-      "file": "phases18/illustration.txt",
-      "sha256": "b13bbe812e29b97b442b5f32acff1e268f5bdbb3704cac17e42d7ff8102a6fcb"
-    },
-    {
-      "file": "audit18/circle.md",
-      "sha256": "016c594e5563b7d89eed093f0bddbc1ccfe2b5cc8b16383cf96137ad350c59f9"
-    },
-    {
-      "file": "audit18/results.txt",
-      "sha256": "c99712740eb955ffa15f4a3b70bb8df23a2fbb27157abca365bf27b2c7720e26"
-    },
-    {
-      "file": "audit18/review.md",
-      "sha256": "a3a0b8d6e80a89cd2353b72a9933303e7eb5da3cd2c013f456320788cbde9991"
+      "file": "redacted-crosscheck",
+      "events": 40
     }
+  ],
+  "removed": {
+    "other tasks": 3,
+    "other task": 3,
+    "interface inspection": 3,
+    "workspace": 27,
+    "source or interface excerpt": 24,
+    "cell": 20,
+    "interpreter": 9,
+    "local job": 8,
+    "environment warning": 12,
+    "job": 8
+  },
+  "omitted": [
+    "Selected original Codex response events from the main conversation and three research sessions, restricted to PC-91374. Local paths, account details, system metadata and original identifiers are excluded. Agent, call, job and cell labels are pseudonyms.",
+    "Excluded other tasks, private context, duplicated history, orchestration traffic, tool interface descriptions and bulk third-party or repeated source output. Bracketed redactions indicate omissions. Text blocks in tool results are joined by line breaks. Line endings are normalized.",
+    "Timestamps are from the actual recorded events. The t field uses whole UTC seconds. timestamps.tsv preserves the original fractional seconds. The accompanying guide is a later index and is separate from the event stream."
   ]
 }
