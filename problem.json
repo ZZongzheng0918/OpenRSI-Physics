@@ -1,0 +1,43 @@
+{
+  "id": "PC-091370",
+  "no": 91370,
+  "title": "Is uniform quarter flux optimal at quarter filling on small square tori of side divisible by four?",
+  "summary": "Put noninteracting spinless fermions on the square torus $(\\mathbb Z/L\\mathbb Z)^2$, where $8\\le L\\le508$ and $4\\mid L$. For each directed nearest-neighbor bond $x\\to y$, choose a phase $\\theta_{xy}$ modulo $2\\pi$, with",
+  "statement": "Put noninteracting spinless fermions on the square torus $(\\mathbb Z/L\\mathbb Z)^2$, where $8\\le L\\le508$ and $4\\mid L$. For each directed nearest-neighbor bond $x\\to y$, choose a phase $\\theta_{xy}$ modulo $2\\pi$, with $\\theta_{yx}=-\\theta_{xy}$. The hopping matrix $T$ has entries $T_{xy}=e^{i\\theta_{xy}}$ on those bonds and zero elsewhere. At quarter filling, the ground-state energy $E_L(\\theta)$ is the sum of its lowest $L^2/4$ eigenvalues, counting multiplicities.\n\nLet $\\Phi_f$ be the counterclockwise sum of the phases around the elementary square $f$, modulo $2\\pi$. Is it true for **every** one of these 126 sizes that\n$$\n\\min_{\\theta} E_L(\\theta)\n= \\min_{\\theta:\\ \\Phi_f=\\pi/2\\ \\text{for all } f} E_L(\\theta)?\n$$\nBoth minima allow arbitrary twists around the two noncontractible cycles. Complex conjugation gives the same minimum for uniform flux $-\\pi/2$. The question asks only whether a uniform field attains the minimum.",
+  "best_known": "Zhang [1, Theorem 1.1] reports that every minimizer has uniform flux $\\pi/2$ or $-\\pi/2$ for $4\\mid L$ and $L\\ge512$. The same preprint finds a lower-energy modulation for sufficiently large $L\\equiv2\\pmod4$. The December 2026 review [2] lists the smaller multiples of four as open.\n\nThe first multiple, $L=4$, can be settled directly. Bipartiteness pairs opposite energies, and $\\operatorname{Tr}T^2=64$. The sum of the squares of the four lowest eigenvalues is at most 32. Cauchy–Schwarz then gives $E_4\\ge-8\\sqrt{2}$. With hopping 1 to the right and $i^x$ upwards in column $x$, Fourier transformation in the vertical direction gives four blocks, each with characteristic polynomial $\\lambda^2(\\lambda^2-8)$. This attains the bound, so the question starts at $L=8$.",
+  "field": "condensed_matter",
+  "sub": "other",
+  "also": [],
+  "tags": [],
+  "status": "open",
+  "type": "conjecture",
+  "tier": "open_problem",
+  "evidence": "E3",
+  "checked": "2026-12-29",
+  "verification": "expert",
+  "sources": [
+    {
+      "url": "https://arxiv.org/abs/2612.30156",
+      "title": "Lieb's optimal flux problem at quarter filling on the square lattice",
+      "role": "background"
+    },
+    {
+      "url": "https://openquantumproblems.com/p/B29",
+      "title": "B29: Optimal flux for the quarter-filled band (Open Quantum Problems)",
+      "role": "background"
+    },
+    {
+      "url": "https://github.com/wildfew/square-lattice-flux",
+      "title": "Flux rigidity and finite-size ground states of square-lattice fermions (repository)",
+      "role": "background"
+    }
+  ],
+  "proposers": [
+    {
+      "name": "Xiaotian Li",
+      "affiliation": "Peking University"
+    }
+  ],
+  "community_issue": 13439,
+  "url": "https://github.com/OpenRSI-Foundation/physics-commons/issues/13439"
+}

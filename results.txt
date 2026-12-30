@@ -1,0 +1,9 @@
+L 16 defect cost x 1e9 <= 1061364 twist cost / |S_m| x 1e6 <= 101368
+L 20 defect cost x 1e9 <= 169201 twist cost / |S_m| x 1e6 <= 31960
+L 24 defect cost x 1e9 <= 23915 twist cost / |S_m| x 1e6 <= 10340
+L 28 defect cost x 1e9 <= 3233 twist cost / |S_m| x 1e6 <= 3396
+L 32 defect cost x 1e9 <= 422 twist cost / |S_m| x 1e6 <= 1127
+L 36 defect cost x 1e9 <= 54 twist cost / |S_m| x 1e6 <= 377
+L 40 defect cost x 1e9 <= 7 twist cost / |S_m| x 1e6 <= 127
+L 508 defect cost x 1e9 <= 1 twist cost / |S_m| x 1e6 <= 1
+PASS 124 sizes. Maximum scaled costs 1061364 101368
