@@ -99,4 +99,6 @@ Let $v$ be the real vector indexed by $J$ with $v_b=1$, $v_H=-C_{HH}^{-1} C_{Hb}
 $$
              B_\mu(z)=h m_b+\frac{z}{i}\, v^T L^0_{JJ}(z)v          \tag{13}
 $$
-for each channel $\mu$ being compared. The vector is common to all these channels.
+for each channel $\mu$ containing $b$, with its own $H_\mu=\{a\in\operatorname{supp}\mu:a>b\}$, $J_\mu=H_\mu\cup\{b\}$, $h_\mu$ from (3), and $v_\mu$ as above. In particular $m_b=1/p_{\mu,b}$ in this formula.
+
+**When can we use the same vector?** In a comparison with $H_\mu=H_\nu$, index both sets in the same order. The Cauchy matrix depends only on these radii and $b$. Its invertible $HH$ block therefore gives $v_\mu=v_\nu$, and (3) also gives $h_\mu=h_\nu$. For $H=\varnothing$ we simply have $v_b=1$. Equality of the row $(b,h)$ alone does not imply equality of the higher sets. In [the main proof, §3](proof.md), the mass comparison (H) uses channels with the same positive support. The different-support test (I) compares their uncorrected series separately and never needs a common vector in (13).
