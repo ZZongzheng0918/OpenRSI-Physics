@@ -1,0 +1,15 @@
+PASS rescaled Chebyshev identities 3078
+PASS dilation budgets and exact guard identities 5720
+PASS conjugate reflection preserves frequency support, direct conjugation fails
+signed tensor k 1 silence times 10^12 rounded down 493270184272
+signed tensor k 2 silence times 10^12 rounded down 454090779205
+signed tensor k 4 silence times 10^12 rounded down 599293220252
+signed tensor k 8 silence times 10^12 rounded down 627383618860
+signed tensor k 16 silence times 10^12 rounded down 707443669649
+signed tensor k 32 silence times 10^12 rounded down 821466392898
+signed tensor k 64 silence times 10^12 rounded down 901948056806
+signed tensor k 128 silence times 10^12 rounded down 961401971825
+signed tensor k 256 silence times 10^12 rounded down 991939237748
+signed tensor k 512 silence times 10^12 rounded down 999273382340
+PASS signed-power regression, negative variance and threshold controls
+PASS all finite tests
